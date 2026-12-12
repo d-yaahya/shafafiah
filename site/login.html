@@ -25,8 +25,8 @@
     <div class="auth-main">
       <div class="auth-box stack" style="--gap:22px">
         <div>
-          <h1 style="font-size:var(--text-2xl)">تسجيل الدخول للجهات</h1>
-          <p class="muted">المواطن لا يحتاج حساباً لاستعراض المشاريع أو رفع البلاغات.</p>
+          <h1 style="font-size:var(--text-2xl)">تسجيل الدخول</h1>
+          <p class="muted">للمواطن والجهات. يستطيع المواطن استعراض المشاريع ورفع البلاغات دون حساب، والدخول يتيح له متابعة بلاغاته والمشاريع التي تهمه.</p>
         </div>
 
         <button class="btn btn-primary btn-lg btn-block" type="button" data-toast="سيُربط لاحقاً بالهوية الرقمية الوطنية (تجريبي)"><i data-icon="shield"></i> الدخول عبر الهوية الرقمية الوطنية</button>
@@ -39,8 +39,8 @@
             <div class="choices" id="roles" style="grid-template-columns:1fr 1fr"></div>
           </fieldset>
           <div class="field">
-            <label for="user">البريد الإلكتروني للجهة</label>
-            <input class="input" id="user" type="email" dir="ltr" value="demo@example.sa" autocomplete="username">
+            <label for="user">البريد الإلكتروني أو رقم الجوال</label>
+            <input class="input" id="user" type="text" dir="ltr" value="demo@example.sa" autocomplete="username">
           </div>
           <div class="field">
             <label for="pass">كلمة المرور</label>
@@ -59,9 +59,9 @@
   <script src="../js/layout.js"></script>
   <script>
     (function () {
-      var targets = { contractor: '../contractor/index.html', inspector: '../inspector/index.html', municipality: '../municipality/index.html', ministry: '../ministry/index.html', admin: '../admin/users.html' };
-      UI.mount('#roles', DATA.ROLES.filter(function (r) { return r.key !== 'citizen'; }).map(function (r, i) {
-        return '<label class="choice"><input type="radio" name="role" value="' + r.key + '"' + (i === 2 ? ' checked' : '') + '><span style="flex-direction:column;align-items:flex-start;gap:0"><b>' + r.name + '</b><span class="xs muted" style="display:block;min-height:0;padding:0;border:0;background:none">' + r.desc + '</span></span></label>';
+      var targets = { citizen: 'account.html', contractor: '../contractor/index.html', inspector: '../inspector/index.html', municipality: '../municipality/index.html', ministry: '../ministry/index.html', admin: '../admin/users.html' };
+      UI.mount('#roles', DATA.ROLES.map(function (r, i) {
+        return '<label class="choice"><input type="radio" name="role" value="' + r.key + '"' + (i === 0 ? ' checked' : '') + '><span style="flex-direction:column;align-items:flex-start;gap:0"><b>' + r.name + '</b><span class="xs muted" style="display:block;min-height:0;padding:0;border:0;background:none">' + r.desc + '</span></span></label>';
       }).join(''));
       document.getElementById('login').addEventListener('submit', function (e) {
         e.preventDefault();

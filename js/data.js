@@ -129,7 +129,7 @@ window.DATA = (function () {
   ];
 
   var ROLES = [
-    { key: 'citizen', name: 'مواطن', desc: 'استعراض المشاريع ورفع البلاغات' },
+    { key: 'citizen', name: 'مواطن', desc: 'بلاغاتي والمشاريع التي أتابعها' },
     { key: 'contractor', name: 'مقاول', desc: 'تقارير الإنجاز وطلبات التمديد' },
     { key: 'inspector', name: 'مفتش', desc: 'مهام التفتيش والتقييم الميداني' },
     { key: 'municipality', name: 'بلدية', desc: 'متابعة مشاريع النطاق والبلاغات' },

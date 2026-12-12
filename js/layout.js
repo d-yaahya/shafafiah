@@ -177,7 +177,7 @@
     var nav = r.nav.map(function (it) {
       return '<li>' + link(it[0], icon(it[3]) + '<span>' + it[1] + '</span>', it[2]) + '</li>';
     }).join('');
-    var switcher = Object.keys(ROLES).filter(function (k) { return k !== ROLE; }).map(function (k) {
+    var switcher = '<li>' + link('site/account.html', icon('users') + '<span>المواطن</span>') + '</li>' + Object.keys(ROLES).filter(function (k) { return k !== ROLE; }).map(function (k) {
       var o = ROLES[k];
       return '<li>' + link(o.nav[0][0], icon('users') + '<span>' + o.name + '</span>') + '</li>';
     }).join('');
