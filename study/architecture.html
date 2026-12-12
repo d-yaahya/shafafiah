@@ -23,9 +23,9 @@
       </header>
 
       <section class="grid grid-4" aria-label="الحجم المتوقع">
-        <div class="card stat"><span class="stat-icon"><i data-icon="route"></i></span><span class="stat-label">مسارات صفحات</span><span class="stat-value">18</span><span class="stat-delta muted">5 عامة + 13 محمية</span></div>
-        <div class="card stat"><span class="stat-icon info"><i data-icon="send"></i></span><span class="stat-label">نقاط خدمة (API)</span><span class="stat-value">~24</span><span class="stat-delta muted">+ 3 مهام مجدولة</span></div>
-        <div class="card stat"><span class="stat-icon warn"><i data-icon="database"></i></span><span class="stat-label">جداول بيانات</span><span class="stat-value">15</span><span class="stat-delta muted">قاعدة واحدة مركزية</span></div>
+        <div class="card stat"><span class="stat-icon"><i data-icon="route"></i></span><span class="stat-label">مسارات صفحات</span><span class="stat-value">23</span><span class="stat-delta muted">9 عامة + 1 للمواطن + 13 محمية</span></div>
+        <div class="card stat"><span class="stat-icon info"><i data-icon="send"></i></span><span class="stat-label">نقاط خدمة (API)</span><span class="stat-value">~31</span><span class="stat-delta muted">+ 4 مهام مجدولة</span></div>
+        <div class="card stat"><span class="stat-icon warn"><i data-icon="database"></i></span><span class="stat-label">جداول بيانات</span><span class="stat-value">21</span><span class="stat-delta muted">قاعدة واحدة مركزية</span></div>
         <div class="card stat"><span class="stat-icon danger"><i data-icon="shield"></i></span><span class="stat-label">أدوار</span><span class="stat-value">6</span><span class="stat-delta muted">صلاحيات حسب الجهة</span></div>
       </section>
 
@@ -73,7 +73,7 @@
       </section>
 
       <section id="routes" class="card card-flush" aria-labelledby="h-routes">
-        <div class="card-head"><h2 id="h-routes" class="card-title" style="font-size:var(--text-xl)">مسارات الصفحات (18)</h2><span class="xs muted">ISR = صفحة مخزنة تتحدث دورياً · SSR = تُبنى لكل طلب</span></div>
+        <div class="card-head"><h2 id="h-routes" class="card-title" style="font-size:var(--text-xl)">مسارات الصفحات (23)</h2><span class="xs muted">ISR = صفحة مخزنة تتحدث دورياً · SSR = تُبنى لكل طلب</span></div>
         <div class="table-wrap"><table class="table">
           <thead><tr><th scope="col">المسار</th><th scope="col">الصفحة</th><th scope="col">الوصول</th><th scope="col">البناء</th><th scope="col">في النموذج</th></tr></thead>
           <tbody id="routes-rows"></tbody>
@@ -89,7 +89,7 @@
       </section>
 
       <section id="model" aria-labelledby="h-model">
-        <h2 id="h-model" class="card-title" style="font-size:var(--text-xl);margin-block-end:14px">نموذج البيانات (15 جدولاً)</h2>
+        <h2 id="h-model" class="card-title" style="font-size:var(--text-xl);margin-block-end:14px">نموذج البيانات (21 جدولاً)</h2>
         <div class="grid grid-3" id="tables"></div>
       </section>
 
@@ -119,7 +119,12 @@
         ['/projects', 'دليل المشاريع', 'عام', 'ISR', 'site/projects.html'],
         ['/p/[id]', 'صفحة المشروع (هدف QR، رابط قصير)', 'عام', 'ISR · 5 دقائق', 'site/project.html?id=PRJ-2F9A'],
         ['/report', 'رفع بلاغ', 'عام', 'عميل', 'site/report.html'],
+        ['/companies', 'دليل الشركات والجهات', 'عام', 'ISR', 'site/companies.html'],
+        ['/companies/[id]', 'ملف الشركة', 'عام', 'ISR · يومياً', 'site/company.html?id=CMP-101'],
+        ['/people/[id]', 'الملف المهني للشخص', 'عام', 'ISR · يومياً', 'site/person.html?id=PER-01'],
+        ['/score', 'منهجية مؤشر الأداء', 'عام', 'ثابتة', 'site/score.html'],
         ['/login', 'تسجيل الدخول', 'عام', 'SSR', 'site/login.html'],
+        ['/me', 'حسابي', 'مواطن', 'SSR', 'site/account.html'],
         ['/contractor', 'لوحة مشاريعي', 'مقاول', 'SSR', 'contractor/index.html'],
         ['/contractor/reports/new', 'تقرير أسبوعي', 'مقاول', 'SSR', 'contractor/report.html'],
         ['/contractor/extensions/new', 'طلب تمديد', 'مقاول', 'SSR', 'contractor/extension.html'],
@@ -143,6 +148,13 @@
         ['GET', '/api/public/projects/[id]', 'بيانات صفحة المشروع', 'الجميع'],
         ['POST', '/api/public/reports', 'رفع بلاغ (مع حماية من الإساءة)', 'المواطن'],
         ['GET', '/api/public/reports/[code]', 'متابعة حالة البلاغ', 'المواطن'],
+        ['GET', '/api/public/companies', 'بحث وتصفية الشركات', 'الجميع'],
+        ['GET', '/api/public/companies/[id]', 'ملف الشركة ومؤشرها ومشاريعها', 'الجميع'],
+        ['GET', '/api/public/people/[id]', 'الملف المهني (بيانات مهنية فقط)', 'الجميع'],
+        ['POST', '/api/me/otp', 'دخول المواطن برمز يصل للجوال', 'المواطن'],
+        ['GET', '/api/me', 'بلاغاتي ومتابعاتي وتنبيهاتي', 'المواطن'],
+        ['POST', '/api/me/follows', 'متابعة مشروع أو شركة', 'المواطن'],
+        ['POST', '/api/companies/[id]/replies', 'رد الشركة أو اعتراضها (يُراجع قبل النشر)', 'مقاول، استشاري'],
         ['POST', '/api/progress-reports', 'تقرير الإنجاز الأسبوعي', 'مقاول'],
         ['POST', '/api/extensions', 'طلب تمديد', 'مقاول'],
         ['PATCH', '/api/extensions/[id]', 'اعتماد أو رفض التمديد', 'استشاري، بلدية'],
@@ -165,7 +177,8 @@
         ['GET', '/api/notifications', 'إشعارات المستخدم', 'كل الجهات'],
         ['CRON', 'كل ليلة', 'حساب احتمال التعثر لكل مشروع', 'النظام'],
         ['CRON', 'كل ساعة', 'تصعيد البلاغات المتجاوزة للمهلة', 'النظام'],
-        ['CRON', 'كل أسبوع', 'تذكير المقاولين بالتقارير المستحقة', 'النظام']
+        ['CRON', 'كل أسبوع', 'تذكير المقاولين بالتقارير المستحقة', 'النظام'],
+        ['CRON', 'كل ربع سنة', 'حساب مؤشر الأداء العام لكل شركة وحفظه تاريخياً', 'النظام']
       ];
       var tone = { GET: 'info', POST: 'success', PATCH: 'warning', CRON: 'primary' };
       UI.mount('#api-rows', A.map(function (a) {
@@ -173,7 +186,13 @@
       }).join(''));
 
       var T = [
-        ['organizations', 'الجهات', 'النوع (وزارة/بلدية/مقاول/استشاري)، المنطقة'],
+        ['organizations', 'الجهات', 'النوع (وزارة/بلدية/مقاول رئيسي/مقاول باطن/استشاري)، التصنيف، السجل التجاري'],
+        ['people', 'الأشخاص المهنيون', 'الاسم، الدور، الجهة، الاعتماد المهني، الخبرة (بلا بيانات شخصية)'],
+        ['project_parties', 'أطراف المشروع', 'المشروع، الجهة أو الشخص، الدور، نطاق العمل، الفترة'],
+        ['workforce_snapshots', 'العمالة', 'لقطة شهرية: الإجمالي، السعوديون، المهندسون، في المواقع'],
+        ['company_scores', 'مؤشر الأداء', 'الربع، قيمة كل مكوّن، النتيجة، إصدار المنهجية'],
+        ['follows', 'المتابعات', 'المواطن، المشروع أو الشركة، قنوات الإشعار'],
+        ['company_replies', 'ردود الشركات', 'النص، المستندات، حالة المراجعة، اعتراض أم رد'],
         ['profiles', 'المستخدمون', 'الجهة، الدور، الجوال، التحقق الثنائي'],
         ['projects', 'المشاريع', 'المعرّف، الأطراف، القيمة، التواريخ، حدود الموقع (PostGIS)'],
         ['milestones', 'المراحل', 'الاسم، الوزن، الترتيب'],

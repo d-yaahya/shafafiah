@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الشركات والجهات المنفذة — شفافية</title>
+  <meta name="description" content="دليل المقاولين والاستشاريين ومقاولي الباطن مع مؤشر الأداء العام لكل جهة.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="site" data-root="../" data-page="companies">
+  <main id="main" class="page">
+    <div class="container">
+      <header class="page-head">
+        <div>
+          <nav aria-label="مسار التنقل"><ol class="crumbs"><li><a href="home.html">الرئيسية</a></li><li aria-current="page">الشركات والجهات</li></ol></nav>
+          <h1>الشركات والجهات المنفذة</h1>
+          <p>من ينفذ المشاريع ومن يشرف عليها، وكيف كان أداؤه. لكل جهة ملف عام يعرض مشاريعها وعمالتها ومؤشر أدائها.</p>
+        </div>
+        <a class="btn btn-outline" href="score.html"><i data-icon="chart"></i> كيف يُحسب مؤشر الأداء؟</a>
+      </header>
+
+      <form class="card" role="search" aria-label="تصفية الجهات" id="filters" style="margin-block-end:20px">
+        <div class="grid grid-4" style="--gap:14px">
+          <div class="field span-2">
+            <label for="q">بحث</label>
+            <input class="input" id="q" type="search" placeholder="اسم الشركة أو المكتب" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="region">منطقة العمل</label>
+            <select class="select" id="region"><option value="">كل المناطق</option></select>
+          </div>
+          <div class="field">
+            <label for="sort">ترتيب حسب</label>
+            <select class="select" id="sort">
+              <option value="score">الأعلى في مؤشر الأداء</option>
+              <option value="low">الأدنى في مؤشر الأداء</option>
+              <option value="projects">الأكثر مشاريع</option>
+              <option value="workforce">الأكبر عمالة</option>
+            </select>
+          </div>
+        </div>
+        <fieldset style="margin-block-start:14px">
+          <legend>نوع الجهة</legend>
+          <div class="cluster" style="--gap:8px">
+            <label class="choice"><input type="radio" name="kind" value="" checked><span>الكل</span></label>
+            <label class="choice"><input type="radio" name="kind" value="main"><span>مقاول رئيسي</span></label>
+            <label class="choice"><input type="radio" name="kind" value="sub"><span>مقاول باطن</span></label>
+            <label class="choice"><input type="radio" name="kind" value="consultant"><span>استشاري مشرف</span></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <details class="card" style="margin-block-end:20px">
+        <summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600">ما الفرق بين المقاول الرئيسي ومقاول الباطن والاستشاري المشرف؟</summary>
+        <div class="grid grid-3" style="margin-block-start:12px;--gap:12px">
+          <div><b>مقاول رئيسي</b><p class="small muted">الشركة المتعاقدة مع الجهة الحكومية، والمسؤولة أمامها عن تنفيذ المشروع كاملاً وفي موعده.</p></div>
+          <div><b>مقاول باطن</b><p class="small muted">شركة يتعاقد معها المقاول الرئيسي لتنفيذ جزء متخصص، مثل الكهرباء أو التشجير أو الهياكل المعدنية.</p></div>
+          <div><b>استشاري مشرف</b><p class="small muted">مكتب هندسي مستقل تعيّنه الجهة الحكومية لمراقبة جودة التنفيذ واعتماد المراحل نيابةً عنها.</p></div>
+        </div>
+      </details>
+
+      <p id="count" class="small muted" aria-live="polite" style="margin-block-end:14px"></p>
+      <div class="grid grid-3" id="results"></div>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var D = DATA;
+      var regions = [];
+      D.companies.forEach(function (c) { c.regions.forEach(function (r) { if (regions.indexOf(r) < 0) regions.push(r); }); });
+      regions.forEach(function (r) { document.getElementById('region').insertAdjacentHTML('beforeend', '<option>' + r + '</option>'); });
+
+      function render() {
+        var q = document.getElementById('q').value.trim();
+        var region = document.getElementById('region').value;
+        var kind = document.querySelector('input[name=kind]:checked').value;
+        var sort = document.getElementById('sort').value;
+        var list = D.companies.filter(function (c) {
+          return (!q || c.name.indexOf(q) > -1) && (!region || c.regions.indexOf(region) > -1) && (!kind || c.kind === kind);
+        });
+        function s(c) { var v = D.score(c); return v == null ? -1 : v; }
+        list.sort(function (a, b) {
+          if (sort === 'low') return (s(a) < 0 ? 999 : s(a)) - (s(b) < 0 ? 999 : s(b));
+          if (sort === 'projects') return b.stats.total - a.stats.total;
+          if (sort === 'workforce') return b.workforce.total - a.workforce.total;
+          return s(b) - s(a);
+        });
+        document.getElementById('count').textContent = 'عدد النتائج: ' + list.length + ' من ' + D.companies.length + ' جهة';
+        UI.mount('#results', list.length
+          ? list.map(function (c) { return UI.companyCard(c, 'company.html?id=' + c.id); }).join('')
+          : '<div class="card span-all" style="text-align:center"><p class="muted">لا توجد جهات مطابقة. جرّب تغيير معايير البحث.</p></div>');
+      }
+      document.getElementById('filters').addEventListener('input', render);
+      document.getElementById('filters').addEventListener('submit', function (e) { e.preventDefault(); });
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -137,6 +137,185 @@ window.DATA = (function () {
     { key: 'admin', name: 'مدير النظام', desc: 'المستخدمون والمشاريع والإعدادات' }
   ];
 
+  /* ============================================================
+     الشركات والأشخاص (ملفات عامة)
+     kind: main = مقاول رئيسي، sub = مقاول باطن، consultant = استشاري مشرف
+     comp: مكونات مؤشر الأداء العام (0–100) — الأوزان في SCORE.weights
+     ============================================================ */
+  var KINDS = {
+    main:       { label: 'مقاول رئيسي', tone: 'primary' },
+    sub:        { label: 'مقاول باطن', tone: 'info' },
+    consultant: { label: 'استشاري مشرف', tone: 'warning' }
+  };
+
+  var SCORE = {
+    min: 3, /* أقل عدد مشاريع مقيّمة لإظهار المؤشر */
+    parts: [
+      { key: 'schedule',  w: 35, label: 'الالتزام بالجدول الزمني', labelC: 'التزام المشاريع المشرف عليها بالجدول',
+        how: 'متوسط (الإنجاز المعتمد ÷ المخطط) لكل مشروع جارٍ، ونسبة المشاريع المسلّمة في موعدها.' },
+      { key: 'accuracy',  w: 20, label: 'دقة التصريح', labelC: 'دقة تقارير الإشراف',
+        how: 'مدى تطابق النسب المرفوعة مع تقييم المفتش الميداني. كل نقطة فجوة متكررة تخصم من المكوّن.' },
+      { key: 'quality',   w: 20, label: 'الجودة والسلامة', labelC: 'الجودة والسلامة في المواقع',
+        how: 'نتائج قوائم التحقق في زيارات التفتيش، وعدد الملاحظات الحرجة، وحوادث السلامة المسجلة.' },
+      { key: 'response',  w: 15, label: 'الاستجابة لبلاغات المواطنين', labelC: 'سرعة اعتماد الطلبات والرد',
+        how: 'نسبة البلاغات المغلقة خلال المهلة المحددة، ومتوسط زمن الرد.' },
+      { key: 'reporting', w: 10, label: 'الانتظام في التقارير', labelC: 'الانتظام في تقارير الإشراف',
+        how: 'نسبة التقارير الأسبوعية المرفوعة في موعدها خلال آخر 12 أسبوعاً.' }
+    ],
+    grades: [
+      { min: 85, label: 'ممتاز', tone: 'success' },
+      { min: 70, label: 'جيد', tone: 'primary' },
+      { min: 55, label: 'مقبول', tone: 'warning' },
+      { min: 0,  label: 'يحتاج إلى تحسين', tone: 'danger' }
+    ]
+  };
+
+  var companies = [
+    { id: 'CMP-101', name: 'شركة الأفق للإنشاءات', kind: 'main', cls: 'الدرجة الأولى — مبانٍ وطرق', hq: 'الرياض', founded: 2004, cr: '1010XXXX21',
+      about: 'شركة مقاولات عامة تنفذ مشاريع الطرق والجسور والمباني العامة في المنطقة الوسطى.',
+      workforce: { total: 1240, saudi: 31, engineers: 86, onsite: 412 },
+      stats: { total: 17, active: 5, done: 12, onTime: 10, delayed: 3 },
+      comp: { schedule: 77, accuracy: 88, quality: 85, response: 90, reporting: 92 }, trend: [79, 82, 86, 84],
+      regions: ['الرياض', 'القصيم'],
+      certs: ['نظام إدارة الجودة ISO 9001', 'نظام السلامة المهنية ISO 45001'],
+      achievements: [['2026', 'تسليم نفق تقاطع الملقا قبل موعده بـ 45 يوماً'], ['2025', 'صفر حوادث مسجلة في 1.2 مليون ساعة عمل'], ['2023', 'أفضل مقاول في الالتزام بتقارير الإنجاز على مستوى البلدية']],
+      reply: { date: '2026-12-08', text: 'التأخر في محور الواحة الشمالي سببه نقل خطوط مرافق لم تكن في المخططات، وقدّمنا طلب تمديد موثقاً. نتوقع استعادة الجدول خلال الربع الأول من 2027.' } },
+    { id: 'CMP-102', name: 'مؤسسة الروابي للمقاولات', kind: 'main', cls: 'الدرجة الثالثة — مبانٍ ومرافق', hq: 'الرياض', founded: 2012, cr: '1010XXXX58',
+      about: 'مؤسسة متخصصة في الحدائق العامة والمرافق الصغيرة والمتوسطة.',
+      workforce: { total: 210, saudi: 24, engineers: 14, onsite: 96 },
+      stats: { total: 9, active: 2, done: 7, onTime: 7, delayed: 0 },
+      comp: { schedule: 90, accuracy: 91, quality: 84, response: 86, reporting: 88 }, trend: [84, 86, 87, 88],
+      regions: ['الرياض'], certs: ['نظام إدارة الجودة ISO 9001'],
+      achievements: [['2025', 'تسليم 3 حدائق أحياء في موعدها تماماً']] },
+    { id: 'CMP-103', name: 'شركة سواحل البناء', kind: 'main', cls: 'الدرجة الأولى — بنية تحتية', hq: 'جدة', founded: 1998, cr: '4030XXXX07',
+      about: 'شركة بنية تحتية تعمل في شبكات المياه والتصريف والطرق في المنطقة الغربية.',
+      workforce: { total: 1870, saudi: 22, engineers: 104, onsite: 380 },
+      stats: { total: 23, active: 11, done: 12, onTime: 6, delayed: 9 },
+      comp: { schedule: 44, accuracy: 59, quality: 68, response: 62, reporting: 78 }, trend: [66, 63, 61, 58],
+      regions: ['مكة المكرمة', 'المدينة المنورة'], certs: ['نظام إدارة الجودة ISO 9001'],
+      achievements: [['2021', 'تنفيذ شبكة تصريف بطول 40 كم']] },
+    { id: 'CMP-104', name: 'مجموعة الخليج المتحدة', kind: 'main', cls: 'الدرجة الأولى — مبانٍ عامة', hq: 'الدمام', founded: 1991, cr: '2050XXXX33',
+      about: 'مجموعة مقاولات للمباني التعليمية والصحية والأسواق العامة في عدة مناطق.',
+      workforce: { total: 2950, saudi: 35, engineers: 172, onsite: 1180 },
+      stats: { total: 31, active: 9, done: 22, onTime: 21, delayed: 2 },
+      comp: { schedule: 93, accuracy: 95, quality: 91, response: 92, reporting: 96 }, trend: [90, 91, 92, 93],
+      regions: ['المنطقة الشرقية', 'المدينة المنورة', 'الرياض'],
+      certs: ['نظام إدارة الجودة ISO 9001', 'نظام السلامة المهنية ISO 45001', 'نظام الإدارة البيئية ISO 14001'],
+      achievements: [['2026', 'تسليم مدرسة الشاطئ النموذجية في موعدها بنسبة رضا 96%'], ['2024', 'أعلى نسبة توطين وظائف هندسية بين مقاولي المنطقة']] },
+    { id: 'CMP-105', name: 'شركة قمم الجنوب', kind: 'main', cls: 'الدرجة الثانية — مبانٍ', hq: 'أبها', founded: 2009, cr: '5850XXXX14',
+      about: 'شركة مقاولات للمباني الصحية والخدمية في منطقة عسير والجنوب.',
+      workforce: { total: 540, saudi: 29, engineers: 38, onsite: 140 },
+      stats: { total: 12, active: 3, done: 9, onTime: 7, delayed: 1 },
+      comp: { schedule: 80, accuracy: 84, quality: 80, response: 78, reporting: 84 }, trend: [76, 78, 80, 81],
+      regions: ['عسير', 'الباحة'], certs: ['نظام إدارة الجودة ISO 9001'], achievements: [['2024', 'تنفيذ 4 مراكز صحية في المناطق الجبلية']] },
+    { id: 'CMP-106', name: 'مؤسسة المرجان للمقاولات', kind: 'main', cls: 'الدرجة الثالثة — مرافق', hq: 'جازان', founded: 2014, cr: '5900XXXX40',
+      about: 'مؤسسة متخصصة في الواجهات البحرية والممشيات والمرافق العامة.',
+      workforce: { total: 260, saudi: 27, engineers: 16, onsite: 118 },
+      stats: { total: 8, active: 2, done: 6, onTime: 6, delayed: 0 },
+      comp: { schedule: 88, accuracy: 90, quality: 82, response: 84, reporting: 86 }, trend: [80, 83, 85, 86],
+      regions: ['جازان'], certs: [], achievements: [['2025', 'تسليم ممشى صبيا البحري قبل موعده']] },
+    { id: 'CMP-107', name: 'شركة النور للطاقة', kind: 'main', cls: 'الدرجة الثانية — أعمال كهربائية', hq: 'بريدة', founded: 2011, cr: '1131XXXX09',
+      about: 'شركة متخصصة في إنارة الطرق ومحطات التوزيع الكهربائية.',
+      workforce: { total: 380, saudi: 26, engineers: 22, onsite: 64 },
+      stats: { total: 11, active: 5, done: 6, onTime: 4, delayed: 4 },
+      comp: { schedule: 54, accuracy: 70, quality: 76, response: 68, reporting: 80 }, trend: [72, 70, 68, 66],
+      regions: ['القصيم', 'حائل'], certs: ['نظام إدارة الجودة ISO 9001'], achievements: [] },
+    { id: 'CMP-108', name: 'شركة الشمال للطرق', kind: 'main', cls: 'الدرجة الثانية — طرق', hq: 'تبوك', founded: 2006, cr: '3550XXXX26',
+      about: 'شركة متخصصة في رصف وسفلتة الطرق الداخلية والسريعة في المنطقة الشمالية.',
+      workforce: { total: 620, saudi: 30, engineers: 34, onsite: 210 },
+      stats: { total: 14, active: 3, done: 11, onTime: 10, delayed: 0 },
+      comp: { schedule: 89, accuracy: 92, quality: 86, response: 88, reporting: 90 }, trend: [85, 87, 88, 89],
+      regions: ['تبوك', 'الجوف'], certs: ['نظام إدارة الجودة ISO 9001'], achievements: [['2026', 'رصف 60 كم من الطرق الداخلية خلال عام واحد']] },
+
+    { id: 'CMP-201', name: 'مكتب المدار الهندسي', kind: 'consultant', cls: 'مكتب استشاري — إشراف وتصميم', hq: 'الرياض', founded: 2001, cr: '1010XXXX77',
+      about: 'مكتب استشارات هندسية يتولى الإشراف على مشاريع الطرق والمباني والحدائق.',
+      workforce: { total: 140, saudi: 46, engineers: 92, onsite: 38 },
+      stats: { total: 26, active: 4, done: 22, onTime: 18, delayed: 1 },
+      comp: { schedule: 82, accuracy: 92, quality: 88, response: 86, reporting: 94 }, trend: [84, 85, 86, 87],
+      regions: ['الرياض', 'القصيم'], certs: ['نظام إدارة الجودة ISO 9001'], achievements: [['2025', 'اعتماد كل طلبات الاستلام خلال 5 أيام عمل كمتوسط']] },
+    { id: 'CMP-202', name: 'دار الأسس للاستشارات', kind: 'consultant', cls: 'مكتب استشاري — بنية تحتية وجسور', hq: 'جدة', founded: 1996, cr: '4030XXXX65',
+      about: 'دار استشارات هندسية متخصصة في الجسور وشبكات البنية التحتية والطرق.',
+      workforce: { total: 230, saudi: 41, engineers: 150, onsite: 54 },
+      stats: { total: 34, active: 4, done: 30, onTime: 23, delayed: 1 },
+      comp: { schedule: 68, accuracy: 86, quality: 84, response: 80, reporting: 88 }, trend: [81, 80, 80, 79],
+      regions: ['مكة المكرمة', 'الرياض', 'جازان', 'تبوك'], certs: ['نظام إدارة الجودة ISO 9001'],
+      achievements: [['2024', 'الإشراف على أطول جسر معلّق في المنطقة الغربية'], ['2022', 'تدريب 60 مهندساً سعودياً حديث التخرج']] },
+    { id: 'CMP-203', name: 'مكتب الرؤية الهندسي', kind: 'consultant', cls: 'مكتب استشاري — مبانٍ عامة', hq: 'الدمام', founded: 2008, cr: '2050XXXX90',
+      about: 'مكتب إشراف هندسي على المباني التعليمية والصحية والأسواق.',
+      workforce: { total: 96, saudi: 52, engineers: 64, onsite: 22 },
+      stats: { total: 19, active: 3, done: 16, onTime: 15, delayed: 0 },
+      comp: { schedule: 90, accuracy: 93, quality: 90, response: 88, reporting: 96 }, trend: [88, 89, 90, 91],
+      regions: ['المنطقة الشرقية', 'عسير', 'المدينة المنورة'], certs: ['نظام إدارة الجودة ISO 9001'], achievements: [] },
+
+    { id: 'CMP-301', name: 'مؤسسة الإتقان للأعمال الكهربائية', kind: 'sub', cls: 'الدرجة الرابعة — كهرباء', hq: 'الرياض', founded: 2015, cr: '1010XXXX12',
+      about: 'مقاول باطن للإنارة والأنظمة الكهربائية الذكية.',
+      workforce: { total: 120, saudi: 21, engineers: 9, onsite: 46 },
+      stats: { total: 15, active: 2, done: 13, onTime: 11, delayed: 0 },
+      comp: { schedule: 80, accuracy: 86, quality: 82, response: 78, reporting: 84 }, trend: [78, 80, 81, 82],
+      regions: ['الرياض'], certs: [], achievements: [] },
+    { id: 'CMP-302', name: 'مؤسسة متانة للهياكل المعدنية', kind: 'sub', cls: 'الدرجة الرابعة — هياكل معدنية', hq: 'الرياض', founded: 2022, cr: '1010XXXX03',
+      about: 'مقاول باطن حديث للهياكل المعدنية وجسور المشاة.',
+      workforce: { total: 64, saudi: 19, engineers: 5, onsite: 30 },
+      stats: { total: 2, active: 2, done: 0, onTime: 0, delayed: 0 },
+      comp: null, trend: null, regions: ['الرياض'], certs: [], achievements: [] },
+    { id: 'CMP-303', name: 'مؤسسة الواحات للتشجير', kind: 'sub', cls: 'الدرجة الرابعة — تشجير وري', hq: 'الرياض', founded: 2010, cr: '1010XXXX44',
+      about: 'مقاول باطن للتشجير وأنظمة الري والمسطحات الخضراء.',
+      workforce: { total: 150, saudi: 18, engineers: 6, onsite: 70 },
+      stats: { total: 10, active: 2, done: 8, onTime: 8, delayed: 0 },
+      comp: { schedule: 92, accuracy: 90, quality: 88, response: 86, reporting: 90 }, trend: [86, 88, 89, 90],
+      regions: ['الرياض', 'جازان'], certs: [], achievements: [] },
+    { id: 'CMP-304', name: 'مؤسسة الأرض الصلبة للحفريات', kind: 'sub', cls: 'الدرجة الرابعة — حفريات', hq: 'جدة', founded: 2013, cr: '4030XXXX88',
+      about: 'مقاول باطن لأعمال الحفر وتمديد الأنابيب.',
+      workforce: { total: 180, saudi: 15, engineers: 7, onsite: 0 },
+      stats: { total: 7, active: 1, done: 6, onTime: 4, delayed: 1 },
+      comp: { schedule: 52, accuracy: 64, quality: 66, response: 60, reporting: 72 }, trend: [66, 64, 62, 60],
+      regions: ['مكة المكرمة'], certs: [], achievements: [] }
+  ];
+
+  /* أطراف كل مشروع: مدير المشروع (من المقاول)، المهندس المشرف (من الاستشاري)، مقاولو الباطن */
+  var PARTIES = {
+    'PRJ-2F9A': { pm: 'PER-01', eng: 'PER-03', subs: [['CMP-301', 'الإنارة الذكية'], ['CMP-302', 'جسر المشاة المعدني']] },
+    'PRJ-7C21': { pm: 'PER-07', eng: 'PER-03', subs: [['CMP-303', 'التشجير وأنظمة الري']] },
+    'PRJ-5A42': { pm: 'PER-02', eng: 'PER-04', subs: [['CMP-302', 'الدرابزين والهياكل المعدنية']] },
+    'PRJ-0R12': { pm: 'PER-01', eng: 'PER-03', subs: [['CMP-301', 'الأنظمة الكهربائية']] },
+    'PRJ-4B10': { pm: 'PER-05', eng: 'PER-04', subs: [['CMP-304', 'الحفر وتمديد الأنابيب']] },
+    'PRJ-9D03': { pm: 'PER-08', eng: 'PER-06', subs: [] },
+    'PRJ-1E77': { pm: 'PER-09', eng: 'PER-06', subs: [] },
+    'PRJ-3F58': { pm: 'PER-10', eng: 'PER-04', subs: [['CMP-303', 'التشجير والمظلات']] },
+    'PRJ-8K66': { pm: 'PER-11', eng: 'PER-03', subs: [] },
+    'PRJ-6M14': { pm: 'PER-08', eng: 'PER-06', subs: [] },
+    'PRJ-2H90': { pm: 'PER-12', eng: 'PER-04', subs: [] }
+  };
+
+  /* الأشخاص: بيانات مهنية فقط، بلا جوال أو هوية */
+  var people = [
+    { id: 'PER-01', name: 'م. خالد الحربي', role: 'مدير مشروع', company: 'CMP-101', years: 14, done: 9, spec: 'هندسة مدنية — طرق', accredited: 'مهندس محترف' },
+    { id: 'PER-02', name: 'م. ياسر العنزي', role: 'مدير مشروع', company: 'CMP-101', years: 11, done: 6, spec: 'هندسة إنشائية — جسور', accredited: 'مهندس محترف' },
+    { id: 'PER-03', name: 'م. منى الغامدي', role: 'مهندسة مشرفة', company: 'CMP-201', years: 9, done: 14, spec: 'هندسة مدنية — إشراف', accredited: 'مهندس محترف' },
+    { id: 'PER-04', name: 'م. عمر باوزير', role: 'مهندس مشرف', company: 'CMP-202', years: 17, done: 21, spec: 'هندسة إنشائية — بنية تحتية', accredited: 'مهندس استشاري' },
+    { id: 'PER-05', name: 'م. سلطان الشمري', role: 'مدير مشروع', company: 'CMP-103', years: 8, done: 4, spec: 'هندسة مدنية — مياه', accredited: 'مهندس' },
+    { id: 'PER-06', name: 'م. هيفاء الدوسري', role: 'مهندسة مشرفة', company: 'CMP-203', years: 12, done: 16, spec: 'هندسة معمارية — إشراف', accredited: 'مهندس محترف' },
+    { id: 'PER-07', name: 'م. بدر السلمي', role: 'مدير مشروع', company: 'CMP-102', years: 7, done: 6, spec: 'هندسة مدنية', accredited: 'مهندس' },
+    { id: 'PER-08', name: 'م. أحمد الجهني', role: 'مدير مشروع', company: 'CMP-104', years: 19, done: 17, spec: 'إدارة مشاريع — مبانٍ', accredited: 'مهندس استشاري' },
+    { id: 'PER-09', name: 'م. علي عسيري', role: 'مدير مشروع', company: 'CMP-105', years: 10, done: 7, spec: 'هندسة مدنية — مبانٍ', accredited: 'مهندس محترف' },
+    { id: 'PER-10', name: 'م. حسن مدخلي', role: 'مدير مشروع', company: 'CMP-106', years: 6, done: 5, spec: 'هندسة مدنية', accredited: 'مهندس' },
+    { id: 'PER-11', name: 'م. تركي الرشيدي', role: 'مدير مشروع', company: 'CMP-107', years: 9, done: 4, spec: 'هندسة كهربائية', accredited: 'مهندس محترف' },
+    { id: 'PER-12', name: 'م. فيصل البلوي', role: 'مدير مشروع', company: 'CMP-108', years: 13, done: 10, spec: 'هندسة طرق', accredited: 'مهندس محترف' }
+  ];
+
+  /* حساب المواطن التجريبي (خاص به وحده) */
+  var citizen = {
+    name: 'محمد', since: '2026-03-14',
+    reports: ['BLG-1042', 'BLG-1024', 'BLG-1028'],
+    follows: ['PRJ-2F9A', 'PRJ-7C21', 'PRJ-5A42'],
+    alerts: [
+      ['2026-12-11', 'PRJ-2F9A', 'استلمت الجهة المشرفة بلاغك BLG-1042 وأُسند للمقاول للمعالجة خلال 24 ساعة.'],
+      ['2026-12-10', 'PRJ-2F9A', 'تقييم ميداني جديد: الإنجاز المعتمد 49%.'],
+      ['2026-12-09', 'PRJ-7C21', 'تقييم ميداني جديد: الإنجاز المعتمد 86%.'],
+      ['2026-11-30', 'PRJ-7C21', 'عولج بلاغك BLG-1028 عن تشققات البلاط، مع صور بعد الإصلاح.']
+    ]
+  };
+
   /* ---------- دوال مساعدة ---------- */
   function project(id) {
     for (var i = 0; i < projects.length; i++) if (projects[i].id === id) return projects[i];
@@ -195,6 +374,46 @@ window.DATA = (function () {
     return { points: pts, total: total, elapsed: elapsed };
   }
 
+
+  /* ---------- الشركات والأشخاص ---------- */
+  function findById(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  function company(id) { return findById(companies, id); }
+  function companyByName(name) { for (var i = 0; i < companies.length; i++) if (companies[i].name === name) return companies[i]; return null; }
+  function person(id) { return findById(people, id); }
+  /* مؤشر الأداء العام = مجموع (المكوّن × وزنه) ÷ 100، ولا يظهر قبل اكتمال الحد الأدنى من المشاريع */
+  function score(c) {
+    if (!c.comp || c.stats.total < SCORE.min) return null;
+    var t = 0;
+    SCORE.parts.forEach(function (pt) { t += c.comp[pt.key] * pt.w; });
+    return Math.round(t / 100);
+  }
+  function grade(s) {
+    if (s == null) return { label: "بيانات غير كافية", tone: "plain" };
+    for (var i = 0; i < SCORE.grades.length; i++) if (s >= SCORE.grades[i].min) return SCORE.grades[i];
+  }
+  function parties(p) {
+    var x = PARTIES[p.id] || { subs: [] };
+    return {
+      contractor: companyByName(p.contractor), consultant: companyByName(p.consultant),
+      pm: x.pm ? person(x.pm) : null, eng: x.eng ? person(x.eng) : null,
+      subs: x.subs.map(function (s) { return { company: company(s[0]), scope: s[1] }; })
+    };
+  }
+  /* مشاريع الشركة في العينة مع دورها في كل مشروع */
+  function companyProjects(c) {
+    var out = [];
+    projects.forEach(function (p) {
+      if (p.contractor === c.name) out.push({ p: p, role: "مقاول رئيسي" });
+      else if (p.consultant === c.name) out.push({ p: p, role: "استشاري مشرف" });
+      else (PARTIES[p.id] || { subs: [] }).subs.forEach(function (s) { if (s[0] === c.id) out.push({ p: p, role: "مقاول باطن — " + s[1] }); });
+    });
+    return out;
+  }
+  function personProjects(per) {
+    return projects.filter(function (p) { var x = PARTIES[p.id] || {}; return x.pm === per.id || x.eng === per.id; });
+  }
+  function companyPeople(c) { return people.filter(function (x) { return x.company === c.id; }); }
+
   return {
     TODAY: TODAY, STATUS: STATUS, REPORT_STATUS: REPORT_STATUS, ROLES: ROLES,
     projects: projects, regions: regions, reports: reports, inspections: inspections,
@@ -202,6 +421,9 @@ window.DATA = (function () {
     project: project, byContractor: byContractor, byRegion: byRegion,
     date: date, daysLeft: daysLeft, daysBetween: daysBetween, money: money, gap: gap,
     milestones: milestones, curve: curve,
+    KINDS: KINDS, SCORE: SCORE, companies: companies, people: people, citizen: citizen,
+    company: company, companyByName: companyByName, person: person, score: score, grade: grade,
+    parties: parties, companyProjects: companyProjects, personProjects: personProjects, companyPeople: companyPeople,
     CONTRACTOR: 'شركة الأفق للإنشاءات'
   };
 })();

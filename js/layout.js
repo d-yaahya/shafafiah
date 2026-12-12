@@ -72,8 +72,9 @@
   var SITE_NAV = [
     ['site/home.html', 'الرئيسية', 'home'],
     ['site/projects.html', 'دليل المشاريع', 'projects'],
+    ['site/companies.html', 'الشركات والجهات', 'companies'],
     ['site/report.html', 'رفع بلاغ', 'report'],
-    ['site/home.html#how', 'كيف تعمل', '']
+    ['site/account.html', 'حسابي', 'account']
   ];
   var STUDY_NAV = [
     ['study/sitemap.html', 'خريطة الصفحات', 'sitemap'],
@@ -87,7 +88,8 @@
       nav: [
         ['contractor/index.html', 'لوحة مشاريعي', 'c-dash', 'grid'],
         ['contractor/report.html', 'تقرير الإنجاز الأسبوعي', 'c-report', 'file'],
-        ['contractor/extension.html', 'طلب تمديد', 'c-ext', 'clock']
+        ['contractor/extension.html', 'طلب تمديد', 'c-ext', 'clock'],
+        ['site/company.html?id=CMP-101', 'ملف شركتي العام', 'c-profile', 'eye']
       ]
     },
     inspector: {
@@ -149,7 +151,9 @@
         '<nav aria-label="للمواطن"><h2>للمواطن</h2><ul>' +
           '<li>' + link('site/projects.html', 'دليل المشاريع') + '</li>' +
           '<li>' + link('site/project.html?id=PRJ-2F9A', 'مثال: صفحة مشروع') + '</li>' +
-          '<li>' + link('site/report.html', 'رفع بلاغ') + '</li></ul></nav>' +
+          '<li>' + link('site/companies.html', 'الشركات والجهات') + '</li>' +
+          '<li>' + link('site/report.html', 'رفع بلاغ') + '</li>' +
+          '<li>' + link('site/account.html', 'حسابي') + '</li></ul></nav>' +
         '<nav aria-label="للجهات"><h2>للجهات</h2><ul>' +
           '<li>' + link('site/login.html', 'تسجيل الدخول') + '</li>' +
           '<li>' + link('municipality/index.html', 'لوحة البلدية') + '</li>' +
@@ -157,6 +161,7 @@
         '<nav aria-label="عن النموذج"><h2>عن النموذج</h2><ul>' +
           '<li>' + link('index.html', 'دليل العرض') + '</li>' +
           '<li>' + link('study/sitemap.html', 'خريطة الصفحات') + '</li>' +
+          '<li>' + link('site/score.html', 'منهجية مؤشر الأداء') + '</li>' +
           '<li>' + link('study/roadmap.html', 'المراحل والمخاطر') + '</li></ul></nav>' +
       '</div>' +
       '<p class="footer-note">نسخة تجريبية للعرض والنقاش. الأسماء والأرقام والجهات الظاهرة افتراضية ولا تمثل جهات حقيقية.</p>' +

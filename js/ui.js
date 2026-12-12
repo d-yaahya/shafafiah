@@ -170,9 +170,74 @@ window.UI = (function () {
     return out;
   }
 
+
+  /* ---------- الشركات والأشخاص ---------- */
+  var STOP = ["شركة", "مؤسسة", "مجموعة", "مكتب", "دار", "م."];
+  function monogram(name, opts) {
+    opts = opts || {};
+    var w = name.split(" ").filter(function (x) { return STOP.indexOf(x) < 0; });
+    var t = w.slice(0, 2).map(function (x) { return x.replace(/^ال/, "").charAt(0); }).join(" ");
+    return "<span class=\"monogram" + (opts.round ? " round" : "") + (opts.lg ? " lg" : "") + "\" aria-hidden=\"true\">" + t + "</span>";
+  }
+  function scoreRing(sc, lg) {
+    var g = D.grade(sc);
+    var lbl = sc == null ? "مؤشر الأداء غير متاح: بيانات غير كافية" : "مؤشر الأداء العام " + sc + " من 100، " + g.label;
+    return "<div class=\"score-ring tone-" + g.tone + (lg ? " lg" : "") + "\" style=\"--v:" + (sc || 0) + "\" role=\"img\" aria-label=\"" + lbl + "\"><b class=\"num\">" + (sc == null ? "—" : sc) + "</b>" + (lg ? "<span>من 100</span>" : "") + "</div>";
+  }
+  function gradePill(sc) {
+    var g = D.grade(sc);
+    return "<span class=\"pill " + (g.tone === "plain" ? "plain" : "pill-" + g.tone) + "\">" + g.label + "</span>";
+  }
+  function kindPill(kind) {
+    var k = D.KINDS[kind];
+    return "<span class=\"pill plain pill-" + k.tone + "\">" + k.label + "</span>";
+  }
+  function n(v) { return v.toLocaleString("en-US"); }
+
+  function companyCard(c, href) {
+    var sc = D.score(c);
+    return "<article class=\"card card-link company-card\"><a href=\"" + href + "\">" +
+      "<div class=\"cluster between\" style=\"align-items:flex-start;flex-wrap:nowrap\"><div class=\"cluster\" style=\"--gap:12px;flex-wrap:nowrap;min-width:0\">" + monogram(c.name) +
+      "<div style=\"min-width:0\"><h3>" + c.name + "</h3><div class=\"xs muted\">" + c.cls + "</div></div></div>" + scoreRing(sc) + "</div>" +
+      "<div class=\"cluster\" style=\"--gap:6px\">" + kindPill(c.kind) + gradePill(sc) + "</div>" +
+      "<dl class=\"facts\"><div><dt>المشاريع</dt><dd class=\"num\">" + c.stats.total + "</dd></div><div><dt>في موعدها</dt><dd class=\"num\">" + (c.stats.done ? Math.round(c.stats.onTime / c.stats.done * 100) + "%" : "—") + "</dd></div><div><dt>العمالة</dt><dd class=\"num\">" + n(c.workforce.total) + "</dd></div></dl>" +
+      "</a></article>";
+  }
+
+  /* أشرطة مكونات المؤشر (الأرقام ظاهرة كنص، والشريط زخرفي) */
+  function compBars(c) {
+    if (!c.comp) return "";
+    return "<div class=\"hbars\">" + D.SCORE.parts.map(function (pt) {
+      var v = c.comp[pt.key], t = v >= 85 ? "success" : v >= 65 ? "warn" : "danger";
+      return "<div class=\"hbar comp-bar\"><span>" + (c.kind === "consultant" ? pt.labelC : pt.label) + " <span class=\"xs muted\">(" + pt.w + "%)</span></span>" +
+        "<div class=\"progress\" aria-hidden=\"true\"><div class=\"progress-fill " + t + "\" style=\"width:" + v + "%\"></div></div><b class=\"num\">" + v + "</b></div>";
+    }).join("") + "</div>";
+  }
+
+  /* خط صغير لاتجاه المؤشر في آخر 4 أرباع */
+  function spark(values) {
+    if (!values) return "";
+    var W = 160, H = 44, min = Math.min.apply(null, values) - 4, max = Math.max.apply(null, values) + 4;
+    function x(i) { return 6 + i * (W - 12) / (values.length - 1); }
+    function y(v) { return H - 6 - (v - min) / (max - min) * (H - 12); }
+    var d = values.map(function (v, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); }).join("");
+    var last = values.length - 1;
+    return "<svg class=\"chart spark\" viewBox=\"0 0 " + W + " " + H + "\" role=\"img\" aria-label=\"اتجاه المؤشر في آخر 4 أرباع: " + values.join("، ") + "\"><g direction=\"ltr\"><path class=\"line-actual\" d=\"" + d + "\"/><circle class=\"dot\" cx=\"" + x(last) + "\" cy=\"" + y(values[last]) + "\" r=\"4\"/></g></svg>";
+  }
+
+  /* عنصر طرف في قائمة «الجهات المسؤولة» */
+  function party(opts) {
+    var inner = (opts.person ? monogram(opts.name, { round: true }) : monogram(opts.name)) +
+      "<div class=\"party-body\"><span class=\"xs muted\">" + opts.role + "</span><strong>" + opts.name + "</strong>" + (opts.sub ? "<span class=\"xs muted\">" + opts.sub + "</span>" : "") + "</div>" +
+      (opts.score !== undefined ? scoreRing(opts.score) : "");
+    return "<li>" + (opts.href ? "<a class=\"party\" href=\"" + opts.href + "\">" + inner + "<span class=\"party-go\">" + ic("arrow", "i-sm") + "</span></a>" : "<div class=\"party\">" + inner + "</div>") + "</li>";
+  }
+
   return {
     $: $, mount: mount, param: param, pill: pill, reportPill: reportPill, progress: progress,
     projectCard: projectCard, projectsTable: projectsTable, sCurve: sCurve, tileMap: tileMap, heat: heat,
-    cityMap: cityMap, qr: qr, counts: counts, donut: donut, photos: photos, ROOT: ROOT
+    cityMap: cityMap, qr: qr, counts: counts, donut: donut, photos: photos, ROOT: ROOT,
+    monogram: monogram, scoreRing: scoreRing, gradePill: gradePill, kindPill: kindPill, companyCard: companyCard,
+    compBars: compBars, spark: spark, party: party, n: n
   };
 })();

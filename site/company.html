@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ملف الشركة — شفافية</title>
+  <meta name="description" content="الملف العام للشركة المنفذة: مؤشر الأداء، المشاريع، حجم العمالة، الإنجازات، ورد الشركة.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="site" data-root="../" data-page="companies">
+  <main id="main" class="page">
+    <div class="container" id="company">
+      <p class="muted">جارٍ تحميل ملف الشركة…</p>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var D = DATA;
+      var c = D.company(UI.param('id') || 'CMP-101') || D.company('CMP-101');
+      document.title = c.name + ' — شفافية';
+      var sc = D.score(c), g = D.grade(sc), st = c.stats, w = c.workforce;
+      var onTimePct = st.done ? Math.round(st.onTime / st.done * 100) : null;
+      var isC = c.kind === 'consultant';
+
+      /* المؤشر */
+      var scoreBody;
+      if (sc == null) {
+        scoreBody = '<div class="notice">' + icon('clock') + '<div><strong>لا يظهر المؤشر بعد</strong><span class="small">يُحسب المؤشر بعد تقييم ' + D.SCORE.min + ' مشاريع على الأقل حتى لا تُظلم الشركات الجديدة بنتيجة مبنية على عينة صغيرة. لدى هذه الشركة ' + st.total + ' مشروع حتى الآن.</span></div></div>';
+      } else {
+        var delta = sc - c.trend[c.trend.length - 2];
+        scoreBody = '<div class="cluster" style="--gap:24px;align-items:center;margin-block-end:18px">' + UI.scoreRing(sc, true) +
+          '<div class="stack" style="--gap:8px;flex:1;min-width:200px"><div class="cluster" style="--gap:8px">' + UI.gradePill(sc) +
+          '<span class="small ' + (delta >= 0 ? 'text-success' : 'text-danger') + '"><b>' + (delta >= 0 ? '▲ ' : '▼ ') + Math.abs(delta) + '</b> عن الربع السابق</span></div>' +
+          UI.spark(c.trend) + '<p class="xs muted">آخر 4 أرباع: ' + c.trend.join(' ← ') + '</p></div></div>' +
+          '<h3 class="small" style="margin-block-end:10px">مكوّنات المؤشر</h3>' + UI.compBars(c);
+      }
+
+      /* المشاريع */
+      var rows = D.companyProjects(c).map(function (x) {
+        var p = x.p;
+        return '<tr><td><a href="project.html?id=' + p.id + '">' + p.name + '</a><div class="xs muted">' + p.city + ' · <span class="mono">' + p.id + '</span></div></td>' +
+          '<td class="small">' + x.role + '</td>' +
+          '<td>' + UI.progress(p.inspected, p.planned) + '<div class="xs muted num" style="margin-block-start:4px">' + p.inspected + '% / ' + p.planned + '%</div></td>' +
+          '<td>' + UI.pill(p.status) + '</td></tr>';
+      }).join('');
+
+      var ach = c.achievements.length
+        ? '<ol class="timeline">' + c.achievements.map(function (a) { return '<li class="done"><div class="cluster between"><b>' + a[1] + '</b><span class="xs muted num">' + a[0] + '</span></div></li>'; }).join('') + '</ol>'
+        : '<p class="small muted">لم تُضف إنجازات موثقة بعد.</p>';
+      var certs = c.certs.length ? '<div class="cluster" style="--gap:8px;margin-block-start:14px">' + c.certs.map(function (x) { return '<span class="pill plain">' + icon('shield', 'i-sm') + ' ' + x + '</span>'; }).join('') + '</div>' : '';
+
+      var reply = c.reply
+        ? '<blockquote class="small" style="margin:0;padding-inline-start:14px;border-inline-start:3px solid var(--c-accent)">' + c.reply.text + '</blockquote><p class="xs muted" style="margin-block-start:8px">أُضيف في ' + D.date(c.reply.date) + ' · يُنشر بعد مراجعة الجهة المشرفة ولا يغيّر الأرقام المعتمدة.</p>'
+        : '<p class="small muted">لم تُضف الشركة رداً. لكل شركة حق التعليق على أرقامها، ويظهر ردها هنا بجانب الأرقام دون أن يغيّرها.</p>';
+
+      var team = D.companyPeople(c).map(function (per) {
+        return UI.party({ person: true, name: per.name, role: per.role, sub: D.personProjects(per).length + ' مشروع في المنصة', href: 'person.html?id=' + per.id });
+      }).join('');
+
+      function wbar(label, v, of, note) {
+        var pc = Math.round(v / of * 100);
+        return '<div class="hbar comp-bar"><span>' + label + '</span><div class="progress" aria-hidden="true"><div class="progress-fill success" style="width:' + pc + '%"></div></div><b class="num">' + (note || UI.n(v)) + '</b></div>';
+      }
+
+      UI.mount('#company',
+        '<nav aria-label="مسار التنقل"><ol class="crumbs"><li><a href="home.html">الرئيسية</a></li><li><a href="companies.html">الشركات والجهات</a></li><li aria-current="page">' + c.name + '</li></ol></nav>' +
+
+        '<header class="card profile-head" style="margin-block-end:20px">' + UI.monogram(c.name, { lg: true }) +
+          '<div class="profile-id"><div class="cluster" style="--gap:8px">' + UI.kindPill(c.kind) + '<span class="pill plain">' + c.cls + '</span></div>' +
+          '<h1>' + c.name + '</h1><p class="muted">' + c.about + '</p>' +
+          '<div class="project-meta small"><span>' + icon('pin', 'i-sm') + 'المقر: ' + c.hq + '</span><span>' + icon('calendar', 'i-sm') + 'تأسست ' + c.founded + '</span><span>' + icon('file', 'i-sm') + 'سجل تجاري <span class="mono ltr">' + c.cr + '</span></span></div></div>' +
+          '<div class="cluster"><button class="btn btn-outline" type="button" data-toast="سنرسل لك إشعاراً عند كل مشروع جديد لهذه الشركة (تجريبي)">' + icon('bell') + ' تابع الشركة</button>' +
+          '<button class="icon-btn" type="button" aria-label="مشاركة الرابط" data-toast="نُسخ رابط ملف الشركة">' + icon('send') + '</button></div>' +
+        '</header>' +
+
+        '<section class="grid grid-4" aria-label="أرقام رئيسية" style="margin-block-end:20px">' +
+          '<div class="card stat"><span class="stat-icon">' + icon('layers') + '</span><span class="stat-label">' + (isC ? 'مشاريع أشرف عليها' : 'إجمالي المشاريع') + '</span><span class="stat-value">' + st.total + '</span><span class="stat-delta muted">' + st.active + ' جارية · ' + st.done + ' منتهية</span></div>' +
+          '<div class="card stat"><span class="stat-icon info">' + icon('check') + '</span><span class="stat-label">سُلّمت في موعدها</span><span class="stat-value">' + (onTimePct == null ? '—' : onTimePct + '%') + '</span><span class="stat-delta muted">' + (st.done ? st.onTime + ' من ' + st.done + ' منتهية' : 'لا مشاريع منتهية بعد') + '</span></div>' +
+          '<div class="card stat"><span class="stat-icon ' + (st.delayed ? 'danger' : '') + '">' + icon('alert') + '</span><span class="stat-label">متأخرة حالياً</span><span class="stat-value">' + st.delayed + '</span><span class="stat-delta muted">من ' + st.active + ' جارية</span></div>' +
+          '<div class="card stat"><span class="stat-icon warn">' + icon('users') + '</span><span class="stat-label">حجم العمالة</span><span class="stat-value">' + UI.n(w.total) + '</span><span class="stat-delta muted">' + w.engineers + ' مهندساً</span></div>' +
+        '</section>' +
+
+        '<div class="grid grid-main-side">' +
+          '<div class="stack" style="--gap:16px">' +
+            '<section class="card" aria-labelledby="h-score"><div class="card-head"><h2 class="card-title" id="h-score">مؤشر الأداء العام</h2><a class="small" href="score.html">كيف يُحسب؟</a></div>' + scoreBody + '</section>' +
+
+            '<section class="card card-flush" aria-labelledby="h-prj"><div class="card-head"><h2 class="card-title" id="h-prj">مشاريعها على المنصة</h2><span class="xs muted">الإنجاز المعتمد / المخطط</span></div>' +
+              '<div class="table-wrap"><table class="table"><thead><tr><th scope="col">المشروع</th><th scope="col">دورها</th><th scope="col">الإنجاز</th><th scope="col">الحالة</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+              '<p class="xs muted" style="padding:12px 16px">تعرض النسخة التجريبية المشاريع الموجودة في العينة فقط؛ الأرقام الإجمالية أعلاه تشمل كل مشاريع الشركة.</p></section>' +
+
+            '<section class="card" aria-labelledby="h-ach"><h2 class="card-title" id="h-ach" style="margin-block-end:14px">الإنجازات والشهادات</h2>' + ach + certs + '</section>' +
+
+            '<section class="card" aria-labelledby="h-reply" style="background:var(--c-accent-soft);border-color:transparent"><div class="card-head"><h2 class="card-title" id="h-reply">رد الشركة</h2><span class="pill plain">حق الرد</span></div>' + reply + '</section>' +
+          '</div>' +
+
+          '<aside class="stack" style="--gap:16px" aria-label="معلومات الشركة">' +
+            '<section class="card" aria-labelledby="h-work"><h2 class="card-title" id="h-work" style="margin-block-end:4px">العمالة</h2><p class="xs muted" style="margin-block-end:14px">تُحدَّث شهرياً من أنظمة التأمينات والعمل (مصدر مقترح).</p>' +
+              '<div class="stat-value" style="margin-block-end:12px">' + UI.n(w.total) + ' <span class="small muted" style="font-weight:500">موظفاً</span></div>' +
+              '<div class="hbars">' + wbar('نسبة السعوديين', w.saudi, 100, w.saudi + '%') + wbar('المهندسون', w.engineers, w.total) + wbar('في المواقع اليوم', w.onsite, w.total) + '</div></section>' +
+
+            '<section class="card" aria-labelledby="h-reg"><h2 class="card-title" id="h-reg" style="margin-block-end:12px">مناطق العمل</h2><div class="cluster" style="--gap:8px">' +
+              c.regions.map(function (r) { return '<span class="pill plain">' + icon('pin', 'i-sm') + ' ' + r + '</span>'; }).join('') + '</div></section>' +
+
+            (team ? '<section class="card" aria-labelledby="h-team"><h2 class="card-title" id="h-team" style="margin-block-end:12px">' + (isC ? 'المهندسون المشرفون' : 'مديرو المشاريع') + '</h2><ul class="party-list">' + team + '</ul></section>' : '') +
+
+            '<section class="card" aria-labelledby="h-off"><h2 class="card-title" id="h-off" style="margin-block-end:12px">البيانات الرسمية</h2><dl class="kv">' +
+              '<dt>نوع الجهة</dt><dd>' + D.KINDS[c.kind].label + '</dd><dt>التصنيف</dt><dd>' + c.cls + '</dd>' +
+              '<dt>السجل التجاري</dt><dd><span class="mono ltr">' + c.cr + '</span></dd><dt>سنة التأسيس</dt><dd>' + c.founded + '</dd></dl>' +
+              '<p class="xs muted">تُسحب هذه البيانات من الأنظمة الرسمية ولا تستطيع الشركة تعديلها بنفسها.</p></section>' +
+
+            '<section class="card" style="background:var(--c-primary-soft);border-color:transparent"><h2 class="card-title">لاحظت مشكلة في أحد مواقعها؟</h2><p class="small muted" style="margin-block:6px 12px">البلاغ يُربط بالمشروع ويُحتسب في مؤشر الاستجابة للشركة.</p><a class="btn btn-primary btn-block" href="report.html">رفع بلاغ</a></section>' +
+          '</aside>' +
+        '</div>');
+    })();
+  </script>
+</body>
+</html>

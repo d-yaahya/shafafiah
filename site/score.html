@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>منهجية مؤشر الأداء العام — شفافية</title>
+  <meta name="description" content="كيف يُحسب مؤشر الأداء العام للشركات: المكونات والأوزان والمصادر وقواعد العدالة وحق الاعتراض.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="site" data-root="../" data-page="companies">
+  <main id="main" class="page">
+    <div class="container stack" style="--gap:20px">
+      <header class="page-head" style="margin:0">
+        <div>
+          <nav aria-label="مسار التنقل"><ol class="crumbs"><li><a href="home.html">الرئيسية</a></li><li><a href="companies.html">الشركات والجهات</a></li><li aria-current="page">منهجية المؤشر</li></ol></nav>
+          <h1>كيف نحسب مؤشر الأداء العام؟</h1>
+          <p>رقم من 0 إلى 100 يلخّص أداء الشركة في كل مشاريعها الحكومية. يُحدَّث كل ربع سنة، ويُبنى فقط على بيانات موثقة في المنصة: تقييمات المفتشين وتقارير المقاول وبلاغات المواطنين.</p>
+        </div>
+        <span class="pill plain">إصدار المنهجية 1.0 · مقترح للنقاش</span>
+      </header>
+
+      <section aria-labelledby="h-parts">
+        <div class="cluster between" style="margin-block-end:12px"><h2 class="card-title" id="h-parts">المكونات الخمسة وأوزانها</h2><span class="xs muted">مجموع الأوزان 100%</span></div>
+        <div class="grid grid-3" id="parts"></div>
+      </section>
+
+      <div class="grid grid-2">
+        <section class="card" aria-labelledby="h-formula">
+          <h2 class="card-title" id="h-formula" style="margin-block-end:12px">المعادلة</h2>
+          <p class="small muted" style="margin-block-end:12px">يُقاس كل مكوّن من 100، ثم يُضرب في وزنه وتُجمع النتائج:</p>
+          <div class="formula">Score = Σ (component × weight) ÷ 100</div>
+          <h3 class="small" style="margin-block:18px 10px">مثال محسوب: <a id="ex-link" href="company.html?id=CMP-101"></a></h3>
+          <div class="table-wrap"><table class="table table-compact">
+            <thead><tr><th scope="col">المكوّن</th><th scope="col">القيمة</th><th scope="col">× الوزن</th><th scope="col">= النقاط</th></tr></thead>
+            <tbody id="example"></tbody>
+          </table></div>
+        </section>
+
+        <section class="card" aria-labelledby="h-grades">
+          <h2 class="card-title" id="h-grades" style="margin-block-end:12px">التقديرات</h2>
+          <ul class="list" id="grades"></ul>
+          <p class="small muted" style="margin-block-start:10px">يظهر بجانب الرقم اتجاهه في آخر 4 أرباع، لأن شركة تتحسن من 60 إلى 75 تختلف عن شركة تتراجع من 90 إلى 75.</p>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="h-fair">
+        <h2 class="card-title" id="h-fair" style="margin-block-end:14px">قواعد العدالة</h2>
+        <div class="grid grid-2" style="--gap:14px">
+          <div class="notice">
+            <i data-icon="layers"></i>
+            <div><strong>حد أدنى للبيانات</strong><span class="small">لا يظهر المؤشر قبل تقييم <b id="min"></b> مشاريع على الأقل، حتى لا تُظلم شركة جديدة بنتيجة مبنية على مشروع واحد. <a href="company.html?id=CMP-302">مثال: شركة بلا مؤشر بعد</a>.</span></div>
+          </div>
+          <div class="notice">
+            <i data-icon="clock"></i>
+            <div><strong>التمديد المعتمد ليس تأخراً</strong><span class="small">إذا اعتمدت الجهة المشرفة تمديداً لأسباب خارجة عن المقاول (نقل مرافق، أمطار استثنائية، تعديل في التصميم)، يُقاس الالتزام على الجدول الجديد.</span></div>
+          </div>
+          <div class="notice">
+            <i data-icon="calendar"></i>
+            <div><strong>الأحدث أهم</strong><span class="small">يُحسب المؤشر من آخر 4 أرباع، ووزن الربع الأخير ضعف وزن الأقدم، ليعكس الأداء الحالي لا التاريخ البعيد.</span></div>
+          </div>
+          <div class="notice">
+            <i data-icon="shield"></i>
+            <div><strong>الشركات فقط، لا الأفراد</strong><span class="small">لا يُعطى مدير المشروع أو المهندس مؤشراً شخصياً. تعرض ملفاتهم البيانات المهنية والمشاريع فقط.</span></div>
+          </div>
+          <div class="notice">
+            <i data-icon="file"></i>
+            <div><strong>حق الرد</strong><span class="small">تستطيع الشركة إضافة رد مكتوب يظهر بجانب أرقامها بعد مراجعة الجهة المشرفة، دون أن يغيّر الأرقام المعتمدة.</span></div>
+          </div>
+          <div class="notice">
+            <i data-icon="flag"></i>
+            <div><strong>حق الاعتراض</strong><span class="small">خلال 30 يوماً من نشر المؤشر الربعي، يمكن للشركة الاعتراض على أي رقم بمستندات. إذا قُبل الاعتراض يُعاد الحساب ويُسجَّل التصحيح في سجل التدقيق.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-consult" style="background:var(--c-accent-soft);border-color:transparent">
+        <h2 class="card-title" id="h-consult" style="margin-block-end:8px">للاستشاريين: نفس المعادلة بمعنى مختلف</h2>
+        <p class="small">المكوّنات نفسها، لكنها تقيس دور الإشراف: التزام المشاريع التي يشرف عليها بالجدول، ودقة تقارير الإشراف مقارنة بتقييم المفتش، وسرعة اعتماد طلبات الاستلام والتمديد.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-open">
+        <h2 class="card-title" id="h-open" style="margin-block-end:10px">أسئلة مفتوحة للنقاش مع الفريق</h2>
+        <ul class="small" style="padding-inline-start:18px;display:grid;gap:6px">
+          <li>من يعتمد الأوزان رسمياً؟ وهل تختلف حسب نوع المشروع (طرق، مبانٍ، بنية تحتية)؟</li>
+          <li>هل يُستخدم المؤشر في تأهيل المناقصات؟ إن كان كذلك فيحتاج مراجعة قانونية قبل النشر للعموم.</li>
+          <li>مصدر بيانات العمالة: ربط مباشر بأنظمة التأمينات والعمل، أم إقرار من الشركة يُدقَّق دورياً؟</li>
+          <li>هل نعرض المؤشر للعموم من اليوم الأول، أم نبدأ بعرضه للجهات فقط لفترة تجريبية؟</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var D = DATA;
+      var SRC = {
+        schedule: 'تقييمات المفتش + الجدول المعتمد',
+        accuracy: 'تقارير المقاول مقابل تقييمات المفتش',
+        quality: 'قوائم التحقق في زيارات التفتيش',
+        response: 'بلاغات المواطنين ومهل المعالجة',
+        reporting: 'سجل رفع التقارير الأسبوعية'
+      };
+      UI.mount('#parts', D.SCORE.parts.map(function (pt) {
+        return '<article class="card stack" style="--gap:8px"><div class="cluster between" style="flex-wrap:nowrap;align-items:flex-start"><h3 class="card-title" style="font-size:var(--text-base)">' + pt.label + '</h3><span class="pill pill-primary plain num">' + pt.w + '%</span></div>' +
+          '<div class="progress" aria-hidden="true"><div class="progress-fill success" style="width:' + (pt.w / 35 * 100) + '%"></div></div>' +
+          '<p class="small">' + pt.how + '</p><p class="xs muted cluster" style="--gap:6px;flex-wrap:nowrap">' + icon('database', 'i-sm') + '<span>المصدر: ' + SRC[pt.key] + '</span></p></article>';
+      }).join(''));
+
+      var c = D.company('CMP-101');
+      document.getElementById('ex-link').textContent = c.name;
+      var total = 0;
+      UI.mount('#example', D.SCORE.parts.map(function (pt) {
+        var v = c.comp[pt.key] * pt.w / 100; total += v;
+        return '<tr><td class="small">' + pt.label + '</td><td class="num">' + c.comp[pt.key] + '</td><td class="num">' + pt.w + '%</td><td class="num">' + v.toFixed(2) + '</td></tr>';
+      }).join('') + '<tr><td><b>المؤشر</b></td><td></td><td></td><td class="num"><b>' + total.toFixed(2) + ' ≈ ' + D.score(c) + '</b></td></tr>');
+
+      UI.mount('#grades', D.SCORE.grades.map(function (g, i) {
+        var hi = i === 0 ? 100 : D.SCORE.grades[i - 1].min - 1;
+        var mid = Math.round((g.min + hi) / 2);
+        return '<li style="align-items:center">' + UI.scoreRing(mid) + '<div class="list-body"><div class="list-title">' + g.label + '</div><div class="small muted num">' + g.min + ' – ' + hi + '</div></div></li>';
+      }).join(''));
+      document.getElementById('min').textContent = D.SCORE.min;
+    })();
+  </script>
+</body>
+</html>

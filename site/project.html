@@ -52,13 +52,25 @@
         ? '<div class="notice ' + (p.risk >= 60 ? 'danger' : 'warn') + '">' + icon('alert') + '<div><strong>تنبيه مبكر: احتمال التعثر ' + p.risk + '%</strong><span class="small">بناءً على وتيرة الإنجاز في آخر 8 أسابيع والفجوة بين تصريح المقاول وتقييم المفتش. أُبلغت الجهة المشرفة.</span></div></div>'
         : '<div class="notice success">' + icon('check') + '<div><strong>المشروع يسير وفق الخطة</strong><span class="small">لا توجد مؤشرات تعثر حالياً (الاحتمال ' + p.risk + '%).</span></div></div>';
 
+      var pt = D.parties(p);
+      var partyList = [
+        UI.party({ name: pt.contractor.name, role: "المقاول الرئيسي — المنفّذ", sub: pt.contractor.cls, href: "company.html?id=" + pt.contractor.id, score: D.score(pt.contractor) }),
+        UI.party({ person: true, name: pt.pm.name, role: "مدير المشروع", sub: pt.pm.years + " سنة خبرة · " + pt.pm.accredited, href: "person.html?id=" + pt.pm.id }),
+        UI.party({ name: pt.consultant.name, role: "الاستشاري المشرف", sub: "يراقب الجودة ويعتمد المراحل", href: "company.html?id=" + pt.consultant.id, score: D.score(pt.consultant) }),
+        UI.party({ person: true, name: pt.eng.name, role: pt.eng.role, sub: pt.eng.years + " سنة خبرة · " + pt.eng.accredited, href: "person.html?id=" + pt.eng.id })
+      ].concat(pt.subs.map(function (x) {
+        return UI.party({ name: x.company.name, role: "مقاول باطن — " + x.scope, sub: x.company.cls, href: "company.html?id=" + x.company.id, score: D.score(x.company) });
+      })).concat([UI.party({ name: p.owner, role: "الجهة المالكة", sub: "الجهة الحكومية صاحبة المشروع" })]).join("");
+      var partiesBox = "<section class=\"card\" aria-labelledby=\"h-parties\" id=\"parties\"><div class=\"card-head\"><h2 class=\"card-title\" id=\"h-parties\">الجهات المسؤولة عن المشروع</h2><a class=\"small\" href=\"score.html\">ما مؤشر الأداء؟</a></div>" +
+        "<p class=\"small muted\" style=\"margin-block-end:12px\">اضغط على أي جهة أو شخص لعرض ملفه: المشاريع السابقة، حجم العمالة، ومؤشر الأداء.</p><ul class=\"party-list\">" + partyList + "</ul></section>";
+
       UI.mount('#project',
         '<nav aria-label="مسار التنقل"><ol class="crumbs"><li><a href="home.html">الرئيسية</a></li><li><a href="projects.html">دليل المشاريع</a></li><li aria-current="page">' + p.name + '</li></ol></nav>' +
 
         '<header class="page-head"><div class="stack" style="--gap:6px">' +
           '<div class="cluster" style="--gap:8px"><span class="pill plain mono ltr">' + p.id + '</span>' + UI.pill(p.status) + '<span class="pill plain">' + p.type + '</span></div>' +
           '<h1>' + p.name + '</h1><p>' + p.summary + '</p>' +
-          '<div class="project-meta small"><span>' + icon('pin', 'i-sm') + p.city + ' — ' + p.district + '</span><span>' + icon('building', 'i-sm') + 'الجهة المشرفة: ' + p.owner + '</span></div></div>' +
+          '<div class="project-meta small"><span>' + icon('pin', 'i-sm') + p.city + ' — ' + p.district + '</span><span>' + icon('building', 'i-sm') + 'المنفّذ: <a href="#parties">' + p.contractor + '</a></span><span>' + icon('shield', 'i-sm') + 'الجهة المالكة: ' + p.owner + '</span></div></div>' +
           '<div class="cluster"><a class="btn btn-primary" href="report.html?project=' + p.id + '">' + icon('flag') + ' أبلغ عن ملاحظة</a>' +
           '<button class="btn btn-outline" type="button" data-toast="سنرسل لك إشعاراً عند كل تحديث (تجريبي)">' + icon('bell') + ' تابع المشروع</button>' +
           '<button class="icon-btn" type="button" aria-label="مشاركة الرابط" data-toast="نُسخ رابط المشروع">' + icon('send') + '</button></div>' +
@@ -81,6 +93,8 @@
 
             riskBox +
 
+            partiesBox +
+
             '<section class="card" aria-labelledby="h-curve"><div class="card-head"><h2 class="card-title" id="h-curve">مسار الإنجاز منذ البداية</h2></div>' + UI.sCurve(p) + '</section>' +
 
             '<section class="card" aria-labelledby="h-photos"><div class="card-head"><h2 class="card-title" id="h-photos">صور من الموقع</h2><span class="xs muted">مختومة بالموقع والوقت</span></div>' +
@@ -93,8 +107,8 @@
               '<dl class="kv" style="margin-block-start:14px"><dt>تاريخ البدء</dt><dd>' + D.date(p.start) + '</dd><dt>موعد التسليم</dt><dd>' + D.date(p.end) + '</dd></dl></section>' +
 
             '<section class="card"><h2 class="card-title" style="margin-block-end:12px">التفاصيل</h2><dl class="kv">' +
-              '<dt>المقاول</dt><dd>' + p.contractor + '</dd>' +
-              '<dt>الاستشاري المشرف</dt><dd>' + p.consultant + '</dd>' +
+              '<dt>المقاول</dt><dd><a href="company.html?id=' + pt.contractor.id + '">' + p.contractor + '</a></dd>' +
+              '<dt>الاستشاري المشرف</dt><dd><a href="company.html?id=' + pt.consultant.id + '">' + p.consultant + '</a></dd>' +
               '<dt>الجهة المالكة</dt><dd>' + p.owner + '</dd>' +
               '<dt>قيمة العقد</dt><dd>' + D.money(p.budget) + '</dd>' +
               '<dt>المصروف حتى الآن</dt><dd>' + D.money(p.spent) + ' (' + pctBudget + '%)</dd></dl>' +

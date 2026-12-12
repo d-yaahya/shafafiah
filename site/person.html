@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الملف المهني — شفافية</title>
+  <meta name="description" content="الملف المهني العام لمدير المشروع أو المهندس المشرف: الجهة، الخبرة، المشاريع.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="site" data-root="../" data-page="companies">
+  <main id="main" class="page">
+    <div class="container" id="person">
+      <p class="muted">جارٍ تحميل الملف…</p>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var D = DATA;
+      var per = D.person(UI.param('id') || 'PER-01') || D.person('PER-01');
+      var c = D.company(per.company);
+      document.title = per.name + ' — شفافية';
+      var list = D.personProjects(per);
+      var isPm = per.role === 'مدير مشروع';
+      var onPlan = list.filter(function (p) { return p.status === 'on-track' || p.status === 'done'; }).length;
+
+      UI.mount('#person',
+        '<nav aria-label="مسار التنقل"><ol class="crumbs"><li><a href="home.html">الرئيسية</a></li><li><a href="companies.html">الشركات والجهات</a></li><li><a href="company.html?id=' + c.id + '">' + c.name + '</a></li><li aria-current="page">' + per.name + '</li></ol></nav>' +
+
+        '<header class="card profile-head" style="margin-block-end:20px">' + UI.monogram(per.name, { round: true, lg: true }) +
+          '<div class="profile-id"><div class="cluster" style="--gap:8px"><span class="pill pill-primary plain">' + per.role + '</span><span class="pill plain">' + icon('shield', 'i-sm') + ' ' + per.accredited + ' — اعتماد مهني ساري</span></div>' +
+          '<h1>' + per.name + '</h1><p class="muted">' + per.spec + ' · ' + per.years + ' سنة خبرة</p>' +
+          '<div class="project-meta small"><span>' + icon('building', 'i-sm') + 'يعمل لدى <a href="company.html?id=' + c.id + '">' + c.name + '</a> (' + D.KINDS[c.kind].label + ')</span></div></div>' +
+        '</header>' +
+
+        '<section class="grid grid-3" aria-label="أرقام" style="margin-block-end:20px">' +
+          '<div class="card stat"><span class="stat-icon">' + icon('layers') + '</span><span class="stat-label">مشاريع حالية على المنصة</span><span class="stat-value">' + list.length + '</span></div>' +
+          '<div class="card stat"><span class="stat-icon info">' + icon('check') + '</span><span class="stat-label">مشاريع سابقة منجزة</span><span class="stat-value">' + per.done + '</span></div>' +
+          '<div class="card stat"><span class="stat-icon warn">' + icon('chart') + '</span><span class="stat-label">الحالية ضمن الخطة</span><span class="stat-value">' + onPlan + ' من ' + list.length + '</span></div>' +
+        '</section>' +
+
+        '<div class="grid grid-main-side">' +
+          '<section class="stack" style="--gap:16px" aria-labelledby="h-prj"><h2 class="card-title" id="h-prj">' + (isPm ? 'المشاريع التي يديرها' : 'المشاريع التي يشرف عليها') + '</h2>' +
+            '<div class="grid grid-2">' + list.map(function (p) { return UI.projectCard(p, 'project.html?id=' + p.id); }).join('') + '</div></section>' +
+
+          '<aside class="stack" style="--gap:16px" aria-label="معلومات إضافية">' +
+            '<section class="card"><h2 class="card-title" style="margin-block-end:12px">الجهة</h2><ul class="party-list">' +
+              UI.party({ name: c.name, role: D.KINDS[c.kind].label, sub: c.cls, href: 'company.html?id=' + c.id, score: D.score(c) }) + '</ul></section>' +
+            '<section class="card"><h2 class="card-title" style="margin-block-end:12px">البيانات المهنية</h2><dl class="kv">' +
+              '<dt>الدور</dt><dd>' + per.role + '</dd><dt>التخصص</dt><dd>' + per.spec + '</dd><dt>سنوات الخبرة</dt><dd>' + per.years + '</dd><dt>درجة الاعتماد المهني</dt><dd>' + per.accredited + '</dd></dl></section>' +
+            '<div class="notice">' + icon('eye') + '<div><strong>ما الذي لا نعرضه؟</strong><span class="small">تعرض صفحات الأشخاص البيانات المهنية فقط. لا يظهر رقم الجوال أو الهوية أو أي بيانات شخصية، ولا يُعطى الأفراد مؤشر أداء؛ المؤشر للشركات فقط. للتواصل بشأن مشروع استخدم <a href="report.html">رفع بلاغ</a>.</span></div></div>' +
+          '</aside>' +
+        '</div>');
+    })();
+  </script>
+</body>
+</html>

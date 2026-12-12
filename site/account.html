@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حسابي — شفافية</title>
+  <meta name="description" content="صفحة المواطن الخاصة: بلاغاته وحالتها، والمشاريع التي يتابعها، والتنبيهات.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="site" data-root="../" data-page="account">
+  <main id="main" class="page">
+    <div class="container" id="account">
+      <p class="muted">جارٍ تحميل حسابك…</p>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var D = DATA, me = D.citizen;
+      var mine = D.reports.filter(function (r) { return me.reports.indexOf(r.id) > -1; });
+      var resolved = mine.filter(function (r) { return r.status === 'resolved'; }).length;
+      var follows = me.follows.map(D.project);
+
+      var reports = mine.map(function (r) {
+        var p = D.project(r.project);
+        return '<li><span class="stat-icon ' + (r.status === 'resolved' ? '' : r.status === 'new' ? 'danger' : 'warn') + '" style="margin:0;width:38px;height:38px">' + icon('flag', 'i-sm') + '</span>' +
+          '<div class="list-body"><div class="cluster between" style="--gap:6px"><span class="list-title"><span class="mono">' + r.id + '</span> · ' + r.type + '</span>' + UI.reportPill(r.status) + '</div>' +
+          '<div class="small muted">' + r.text + '</div>' +
+          '<div class="xs muted" style="margin-block-start:4px"><a href="project.html?id=' + p.id + '">' + p.name + '</a> · ' + D.date(r.date) + '</div></div></li>';
+      }).join('');
+
+      var alerts = me.alerts.map(function (a) {
+        var p = D.project(a[1]);
+        return '<li><div class="list-body"><div class="small">' + a[2] + '</div><div class="xs muted" style="margin-block-start:2px"><a href="project.html?id=' + p.id + '">' + p.name + '</a> · <time datetime="' + a[0] + '">' + D.date(a[0]) + '</time></div></div></li>';
+      }).join('');
+
+      UI.mount('#account',
+        '<div class="notice success" style="margin-block-end:20px">' + icon('shield') + '<div><strong>هذه الصفحة خاصة بك</strong><span class="small">لا يراها أحد غيرك. بلاغاتك تصل للجهة المشرفة، وتُعرض للعموم دون اسمك أو رقم جوالك.</span></div></div>' +
+
+        '<header class="page-head"><div><p class="small muted">أهلاً ' + me.name + ' · عضو منذ ' + D.date(me.since) + '</p><h1>حسابي</h1></div>' +
+          '<a class="btn btn-primary" href="report.html">' + icon('flag') + ' بلاغ جديد</a></header>' +
+
+        '<section class="grid grid-3" aria-label="ملخص" style="margin-block-end:20px">' +
+          '<div class="card stat"><span class="stat-icon warn">' + icon('flag') + '</span><span class="stat-label">بلاغاتي</span><span class="stat-value">' + mine.length + '</span><span class="stat-delta muted">' + (mine.length - resolved) + ' قيد المتابعة</span></div>' +
+          '<div class="card stat"><span class="stat-icon">' + icon('check') + '</span><span class="stat-label">عولجت</span><span class="stat-value">' + resolved + '</span><span class="stat-delta muted">متوسط المعالجة 3 أيام</span></div>' +
+          '<div class="card stat"><span class="stat-icon info">' + icon('eye') + '</span><span class="stat-label">مشاريع أتابعها</span><span class="stat-value">' + follows.length + '</span><span class="stat-delta muted">تصلك تحديثاتها</span></div>' +
+        '</section>' +
+
+        '<div class="grid grid-main-side">' +
+          '<div class="stack" style="--gap:16px">' +
+            '<section class="card" aria-labelledby="h-rep"><div class="card-head"><h2 class="card-title" id="h-rep">بلاغاتي</h2><span class="xs muted">الأحدث أولاً</span></div><ul class="list">' + reports + '</ul></section>' +
+            '<section class="stack" style="--gap:12px" aria-labelledby="h-fol"><h2 class="card-title" id="h-fol">المشاريع التي أتابعها</h2>' +
+              '<div class="grid grid-2">' + follows.map(function (p) { return UI.projectCard(p, 'project.html?id=' + p.id); }).join('') + '</div></section>' +
+          '</div>' +
+
+          '<aside class="stack" style="--gap:16px" aria-label="التنبيهات والإعدادات">' +
+            '<section class="card" aria-labelledby="h-al"><h2 class="card-title" id="h-al" style="margin-block-end:4px">آخر التنبيهات</h2><ul class="list">' + alerts + '</ul></section>' +
+
+            '<form class="card" aria-labelledby="h-set" data-demo="حُفظت تفضيلاتك (تجريبي)"><h2 class="card-title" id="h-set" style="margin-block-end:8px">الإشعارات</h2>' +
+              '<fieldset><legend class="sr-only">متى نرسل لك إشعاراً</legend>' +
+              '<label class="check"><input type="checkbox" checked> <span>عند تغيّر حالة بلاغاتي</span></label>' +
+              '<label class="check"><input type="checkbox" checked> <span>عند كل تقييم ميداني لمشروع أتابعه</span></label>' +
+              '<label class="check"><input type="checkbox"> <span>عند تأخر مشروع أتابعه عن الخطة</span></label>' +
+              '<label class="check"><input type="checkbox"> <span>مشاريع جديدة في حيّي</span></label></fieldset>' +
+              '<button class="btn btn-outline btn-block" type="submit" style="margin-block-start:8px">حفظ</button></form>' +
+
+            '<section class="card" aria-labelledby="h-priv"><h2 class="card-title" id="h-priv" style="margin-block-end:8px">الخصوصية</h2>' +
+              '<p class="small muted" style="margin-block-end:12px">نحتفظ برقم جوالك للتحقق ومتابعة البلاغات فقط، ولا نشاركه مع المقاول أو أي جهة أخرى.</p>' +
+              '<div class="cluster" style="--gap:8px"><button class="btn btn-ghost" type="button" data-toast="سيصلك ملف ببياناتك خلال 24 ساعة (تجريبي)">' + icon('download') + ' تنزيل بياناتي</button>' +
+              '<button class="btn btn-ghost text-danger" type="button" data-toast="أُرسل طلب حذف الحساب (تجريبي)">' + icon('x') + ' حذف الحساب</button></div></section>' +
+          '</aside>' +
+        '</div>');
+    })();
+  </script>
+</body>
+</html>
