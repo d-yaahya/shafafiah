@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الإعدادات — مدير النظام — شفافية</title>
+  <meta name="description" content="إعدادات المنظومة: قواعد التنبيه المبكر، المهل، الإشعارات، البيانات المفتوحة، الهوية والتكاملات.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="app" data-role="admin" data-root="../" data-page="a-settings">
+  <main id="main">
+    <header class="page-head">
+      <div>
+        <h1>الإعدادات</h1>
+        <p>كل تغيير هنا يُسجَّل في سجل التدقيق ويسري على كل المشاريع.</p>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="أقسام الإعدادات" style="margin-block-end:20px">
+      <a href="#rules" aria-current="page">قواعد التنبيه</a>
+      <a href="#sla">مهل المعالجة</a>
+      <a href="#notify">الإشعارات</a>
+      <a href="#open">البيانات المفتوحة</a>
+      <a href="#brand">الهوية</a>
+      <a href="#integrations">التكاملات</a>
+    </nav>
+
+    <form class="stack" style="--gap:16px;max-width:960px" data-demo="حُفظت الإعدادات وسُجّل التغيير">
+      <section class="card form" id="rules" aria-labelledby="h-rules">
+        <h2 class="card-title" id="h-rules">قواعد التنبيه المبكر</h2>
+        <div class="grid grid-2" style="--gap:20px">
+          <div class="field"><div class="cluster between"><label for="r1">الفجوة المقبولة بين المقاول والمفتش</label><output for="r1" class="num"><b>2</b> نقطة</output></div><input class="range" id="r1" type="range" min="0" max="10" value="2" data-unit="نقطة"><span class="hint">ما يتجاوزها يرفع تنبيهاً ويخفض مؤشر الموثوقية.</span></div>
+          <div class="field"><div class="cluster between"><label for="r2">التأخر عن الخطة الذي يرفع التنبيه</label><output for="r2" class="num"><b>10</b> نقاط</output></div><input class="range" id="r2" type="range" min="2" max="30" value="10" data-unit="نقاط"></div>
+          <div class="field"><div class="cluster between"><label for="r3">احتمال التعثر الذي يُعدّ «عالي الخطورة»</label><output for="r3" class="num"><b>60</b>%</output></div><input class="range" id="r3" type="range" min="20" max="90" step="5" value="60" data-unit="%"></div>
+          <div class="field"><div class="cluster between"><label for="r4">أسابيع الوتيرة البطيئة قبل التنبيه</label><output for="r4" class="num"><b>4</b> أسابيع</output></div><input class="range" id="r4" type="range" min="1" max="12" value="4" data-unit="أسابيع"></div>
+        </div>
+        <fieldset>
+          <legend>أوزان عوامل نموذج التعثر</legend>
+          <div class="hbars small">
+            <div class="hbar"><span>وتيرة الإنجاز</span><div class="progress"><div class="progress-fill" style="width:40%"></div></div><b class="num">40%</b></div>
+            <div class="hbar"><span>فجوة التصريح</span><div class="progress"><div class="progress-fill" style="width:25%"></div></div><b class="num">25%</b></div>
+            <div class="hbar"><span>الصرف مقابل الإنجاز</span><div class="progress"><div class="progress-fill" style="width:20%"></div></div><b class="num">20%</b></div>
+            <div class="hbar"><span>البلاغات المفتوحة</span><div class="progress"><div class="progress-fill" style="width:15%"></div></div><b class="num">15%</b></div>
+          </div>
+          <p class="hint" style="margin-block-start:8px">في المرحلة الأولى قواعد ثابتة؛ لاحقاً نموذج يتعلم من المشاريع المكتملة.</p>
+        </fieldset>
+      </section>
+
+      <section class="card form" id="sla" aria-labelledby="h-sla">
+        <h2 class="card-title" id="h-sla">مهل المعالجة المعلنة للعموم</h2>
+        <div class="table-wrap"><table class="table">
+          <thead><tr><th scope="col">نوع البلاغ</th><th scope="col">المهلة</th><th scope="col">عند التجاوز يُرفع إلى</th></tr></thead>
+          <tbody>
+            <tr><td>خطر على السلامة</td><td><select class="select" aria-label="مهلة خطر السلامة"><option>24 ساعة</option><option>12 ساعة</option></select></td><td>مدير إدارة المشاريع</td></tr>
+            <tr><td>توقف الأعمال</td><td><select class="select" aria-label="مهلة توقف الأعمال"><option>5 أيام عمل</option><option>3 أيام عمل</option></select></td><td>البلدية</td></tr>
+            <tr><td>جودة التنفيذ</td><td><select class="select" aria-label="مهلة جودة التنفيذ"><option>5 أيام عمل</option><option>10 أيام عمل</option></select></td><td>الاستشاري المشرف</td></tr>
+            <tr><td>أخرى</td><td><select class="select" aria-label="مهلة أخرى"><option>10 أيام عمل</option></select></td><td>البلدية</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="card form" id="notify" aria-labelledby="h-notify">
+        <h2 class="card-title" id="h-notify">الإشعارات</h2>
+        <div class="table-wrap"><table class="table">
+          <thead><tr><th scope="col">الحدث</th><th scope="col">داخل المنصة</th><th scope="col">البريد</th><th scope="col">رسالة نصية</th></tr></thead>
+          <tbody id="notify-rows"></tbody>
+        </table></div>
+      </section>
+
+      <section class="card form" id="open" aria-labelledby="h-open">
+        <h2 class="card-title" id="h-open">ما يظهر للعموم</h2>
+        <div class="grid grid-2" style="--gap:4px 20px">
+          <label class="check"><input type="checkbox" checked> <span>نسبة الإنجاز المعتمدة والمخططة</span></label>
+          <label class="check"><input type="checkbox" checked> <span>نسبة المقاول المصرّح بها</span></label>
+          <label class="check"><input type="checkbox" checked> <span>اسم المقاول والاستشاري</span></label>
+          <label class="check"><input type="checkbox" checked> <span>قيمة العقد والمصروف</span></label>
+          <label class="check"><input type="checkbox" checked> <span>صور الموقع</span></label>
+          <label class="check"><input type="checkbox"> <span>احتمال التعثر</span></label>
+          <label class="check"><input type="checkbox" checked> <span>أسباب التمديد المعتمدة</span></label>
+          <label class="check"><input type="checkbox" checked> <span>ملف البيانات المفتوحة (CSV)</span></label>
+        </div>
+        <div class="notice warn small"><i data-icon="alert"></i><div><strong>قرار يحتاج نقاشاً</strong>هل نعرض احتمال التعثر للمواطن؟ يرفع الشفافية لكنه قد يُفهم حكماً نهائياً على المقاول.</div></div>
+      </section>
+
+      <section class="card form" id="brand" aria-labelledby="h-brand">
+        <h2 class="card-title" id="h-brand">الهوية البصرية</h2>
+        <div class="grid grid-2" style="--gap:20px">
+          <div class="field"><span class="label">شعار الجهة المشغلة</span><label class="upload" for="logo"><i data-icon="image" class="i-lg"></i><strong>رفع الشعار (SVG)</strong><span class="xs">يظهر في الترويسة واللوحات الميدانية</span></label><input class="sr-only" id="logo" type="file" accept=".svg"></div>
+          <fieldset><legend>اللون الرئيسي</legend>
+            <div class="cluster" style="--gap:10px">
+              <label class="choice"><input type="radio" name="clr" checked><span><span style="width:22px;height:22px;border-radius:50%;background:var(--c-primary);display:inline-block;min-height:0;padding:0;border:0"></span> فيروزي</span></label>
+              <label class="choice"><input type="radio" name="clr"><span><span style="width:22px;height:22px;border-radius:50%;background:var(--c-success);display:inline-block;min-height:0;padding:0;border:0"></span> أخضر</span></label>
+              <label class="choice"><input type="radio" name="clr"><span><span style="width:22px;height:22px;border-radius:50%;background:var(--c-info);display:inline-block;min-height:0;padding:0;border:0"></span> أزرق</span></label>
+            </div>
+            <p class="hint" style="margin-block-start:8px">كل الألوان مصدرها ملف المتغيرات، فتغيير اللون يسري على كل الواجهات.</p>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="card" id="integrations" aria-labelledby="h-int">
+        <h2 class="card-title" id="h-int" style="margin-block-end:8px">التكاملات</h2>
+        <ul class="list">
+          <li><span class="stat-icon" style="margin:0"><i data-icon="shield"></i></span><div class="list-body"><div class="list-title">الهوية الرقمية الوطنية</div><div class="small muted">تسجيل دخول الجهات والتحقق من الأفراد</div></div><span class="pill pill-warning">المرحلة 2</span></li>
+          <li><span class="stat-icon" style="margin:0"><i data-icon="database"></i></span><div class="list-body"><div class="list-title">منصة العقود والمشتريات</div><div class="small muted">استيراد بيانات العقد والمقاول تلقائياً</div></div><span class="pill pill-warning">المرحلة 3</span></li>
+          <li><span class="stat-icon" style="margin:0"><i data-icon="map"></i></span><div class="list-body"><div class="list-title">خدمة الخرائط</div><div class="small muted">حدود المشاريع والاتجاهات للمفتشين</div></div><span class="pill pill-warning">المرحلة 2</span></li>
+          <li><span class="stat-icon" style="margin:0"><i data-icon="send"></i></span><div class="list-body"><div class="list-title">بوابة الرسائل النصية</div><div class="small muted">تحديثات البلاغات للمواطنين</div></div><span class="pill pill-warning">المرحلة 2</span></li>
+        </ul>
+      </section>
+
+      <div class="form-actions"><button class="btn btn-primary btn-lg" type="submit"><i data-icon="check"></i> حفظ الإعدادات</button></div>
+    </form>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      document.querySelectorAll('.range[data-unit]').forEach(function (r) {
+        r.addEventListener('input', function () { document.querySelector('output[for="' + r.id + '"]').innerHTML = '<b>' + r.value + '</b> ' + r.getAttribute('data-unit'); });
+      });
+      var ev = [['تنبيه تعثر جديد', 1, 1, 0], ['فجوة تتجاوز الحد', 1, 1, 0], ['بلاغ سلامة', 1, 1, 1], ['طلب تمديد', 1, 1, 0], ['تحديث بلاغ (للمواطن)', 0, 0, 1], ['تقرير متأخر (للمقاول)', 1, 1, 1]];
+      UI.mount('#notify-rows', ev.map(function (e, i) {
+        return '<tr><th scope="row" style="background:none;font-weight:500;color:var(--c-ink)">' + e[0] + '</th>' + [1, 2, 3].map(function (k) {
+          return '<td><label class="check"><input type="checkbox"' + (e[k] ? ' checked' : '') + '><span class="sr-only">' + ['داخل المنصة', 'البريد', 'رسالة نصية'][k - 1] + ' — ' + e[0] + '</span></label></td>';
+        }).join('') + '</tr>';
+      }).join(''));
+    })();
+  </script>
+</body>
+</html>

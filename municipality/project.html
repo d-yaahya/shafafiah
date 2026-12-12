@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ملف مشروع — البلدية — شفافية</title>
+  <meta name="description" content="ملف المشروع الداخلي: مقارنة تصريح المقاول بتقييم المفتش، عوامل الخطر، السجل.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="app" data-role="municipality" data-root="../" data-page="m-project">
+  <main id="main">
+    <h1 class="sr-only">ملف مشروع</h1>
+    <div id="file"></div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var D = DATA;
+      var p = D.project(UI.param('id') || 'PRJ-2F9A') || D.project('PRJ-2F9A');
+      document.title = p.name + ' — ملف المشروع — شفافية';
+      var options = D.byRegion('الرياض').map(function (x) { return '<option value="' + x.id + '"' + (x.id === p.id ? ' selected' : '') + '>' + x.id + ' · ' + x.name + '</option>'; }).join('');
+
+      var factors = [
+        ['وتيرة الإنجاز مقارنة بالخطة', Math.min(40, Math.max(0, (p.planned - p.actual) * 2))],
+        ['الفجوة بين المقاول والمفتش', Math.min(20, D.gap(p) * 5)],
+        ['البلاغات المفتوحة', D.reports.filter(function (r) { return r.project === p.id && r.status !== 'resolved'; }).length * 6],
+        ['الصرف مقابل الإنجاز', Math.max(0, Math.round((p.spent / p.budget * 100 - p.inspected) / 2))]
+      ];
+
+      var weeks = [];
+      for (var i = 0; i < 6; i++) {
+        var dec = Math.max(0, p.actual - i * 2), ins = Math.max(0, p.inspected - i * 2 + (i === 2 ? 1 : 0));
+        weeks.push('<tr><td>الأسبوع ' + (49 - i) + '</td><td class="num">' + dec + '%</td><td class="num">' + ins + '%</td><td class="num ' + (dec - ins > 2 ? 'text-danger' : '') + '">' + (dec - ins) + '</td><td>' + (i % 3 === 0 ? 'م. سارة القحطاني' : 'م. فهد الدوسري') + '</td><td>' + (dec - ins > 2 ? '<span class="pill pill-warning">فجوة</span>' : '<span class="pill pill-success">مطابق</span>') + '</td></tr>');
+      }
+
+      var reps = D.reports.filter(function (r) { return r.project === p.id; });
+      var log = [
+        ['08:58 · 10 ديسمبر', 'م. سارة القحطاني', 'رفعت تقييماً ميدانياً (' + p.inspected + '%) مع 6 صور'],
+        ['14:20 · 7 ديسمبر', 'خالد الحربي', 'رفع تقرير الأسبوع 49 (' + p.actual + '%)'],
+        ['09:05 · 7 ديسمبر', 'النظام', 'رفع احتمال التعثر من 61% إلى ' + p.risk + '%'],
+        ['11:42 · 29 نوفمبر', 'نورة الشهري', 'أغلقت البلاغ BLG-1024 بعد التحقق'],
+        ['10:10 · 14 مايو', 'نورة الشهري', 'اعتمدت تمديداً 30 يوماً']
+      ];
+
+      UI.mount('#file',
+        '<header class="page-head"><div class="stack" style="--gap:6px">' +
+          '<nav aria-label="مسار التنقل"><ol class="crumbs"><li><a href="index.html">لوحة المؤشرات</a></li><li aria-current="page">' + p.id + '</li></ol></nav>' +
+          '<div class="cluster" style="--gap:8px">' + UI.pill(p.status) + '<span class="pill plain">' + p.type + '</span><span class="pill plain">' + p.owner + '</span></div>' +
+          '<h2 style="font-size:clamp(22px,3.6vw,32px)">' + p.name + '</h2>' +
+          '<p class="muted small">' + p.contractor + ' · الاستشاري: ' + p.consultant + ' · ' + D.money(p.budget) + '</p></div>' +
+          '<div class="stack" style="--gap:10px"><label class="field small"><span class="sr-only">تبديل المشروع</span><select class="select" id="switch">' + options + '</select></label>' +
+          '<div class="cluster" style="--gap:8px"><button class="btn btn-primary" type="button" data-toast="أُسندت زيارة تفتيش عاجلة خلال 24 ساعة">' + icon('shield') + ' تفتيش عاجل</button>' +
+          '<button class="btn btn-danger" type="button" data-toast="أُرسل إنذار رسمي للمقاول (تجريبي)">' + icon('alert') + ' إنذار المقاول</button>' +
+          '<a class="icon-btn" href="../site/project.html?id=' + p.id + '" aria-label="الصفحة العامة">' + icon('eye') + '</a></div></div>' +
+        '</header>' +
+
+        '<nav class="tabs" aria-label="أقسام الملف" style="margin-block-end:20px"><a href="#overview" aria-current="page">نظرة عامة</a><a href="#reports">التقارير والتفتيش</a><a href="#citizens">البلاغات</a><a href="#log">السجل</a></nav>' +
+
+        '<div class="grid grid-3" id="overview" style="margin-block-end:20px">' +
+          '<section class="card span-2" aria-labelledby="h-cmp"><div class="card-head"><h3 class="card-title" id="h-cmp">ثلاثة أرقام للمشروع نفسه</h3><span class="xs muted">حتى ' + D.date(p.updated) + '</span></div>' +
+            '<div class="compare">' +
+              '<div class="compare-row"><span>المخطط</span>' + UI.progress(p.planned, null, { tone: 'info' }) + '<b class="num">' + p.planned + '%</b></div>' +
+              '<div class="compare-row"><span>المقاول</span>' + UI.progress(p.actual, null, { tone: 'warning' }) + '<b class="num">' + p.actual + '%</b></div>' +
+              '<div class="compare-row"><span>المفتش</span>' + UI.progress(p.inspected, null, { tone: 'success' }) + '<b class="num">' + p.inspected + '%</b></div></div>' +
+            '<div class="grid grid-2" style="margin-block-start:16px;--gap:10px">' +
+              '<div class="gap-box">التأخر عن الخطة: ' + (p.planned - p.inspected) + ' نقطة</div>' +
+              '<div class="gap-box" style="background:var(--c-warning-soft);color:var(--c-warning)">فجوة التصريح: ' + D.gap(p) + ' نقطة</div></div>' +
+          '</section>' +
+          '<section class="card" aria-labelledby="h-risk"><h3 class="card-title" id="h-risk" style="margin-block-end:12px">احتمال التعثر</h3>' +
+            '<div class="gauge ' + (p.risk >= 60 ? 'danger' : p.risk >= 35 ? 'warn' : '') + '" style="--v:' + p.risk + '"><div class="gauge-value num">' + p.risk + '%</div></div>' +
+            '<h4 class="small muted" style="margin-block:14px 8px">العوامل المساهمة</h4><div class="hbars small">' +
+            factors.map(function (f) { return '<div class="hbar" style="grid-template-columns:1fr 70px 28px"><span>' + f[0] + '</span><div class="progress"><div class="progress-fill danger" style="width:' + Math.min(100, f[1] * 2.5) + '%"></div></div><b class="num">' + f[1] + '</b></div>'; }).join('') +
+            '</div></section>' +
+        '</div>' +
+
+        '<div class="grid grid-main-side" style="margin-block-end:20px">' +
+          '<section class="card" aria-labelledby="h-curve"><div class="card-head"><h3 class="card-title" id="h-curve">منحنى الإنجاز</h3></div>' + UI.sCurve(p) + '</section>' +
+          '<section class="card" aria-labelledby="h-money"><h3 class="card-title" id="h-money" style="margin-block-end:12px">المالية</h3><dl class="kv">' +
+            '<dt>قيمة العقد</dt><dd>' + D.money(p.budget) + '</dd><dt>المصروف</dt><dd>' + D.money(p.spent) + '</dd>' +
+            '<dt>الصرف مقابل الإنجاز المعتمد</dt><dd>' + Math.round(p.spent / p.budget * 100) + '% مقابل ' + p.inspected + '%</dd></dl>' +
+            UI.progress(Math.round(p.spent / p.budget * 100), p.inspected, { tone: 'warning' }) +
+            '<p class="xs muted" style="margin-block-start:8px">العلامة الداكنة = الإنجاز المعتمد. الصرف الأعلى من الإنجاز إشارة خطر.</p>' +
+            '<h4 class="small" style="margin-block:16px 6px">التمديدات</h4><ul class="list small"><li><span class="list-body">30 يوماً · مايو 2026</span><span class="pill pill-success">معتمد</span></li></ul></section>' +
+        '</div>' +
+
+        '<section class="card card-flush" id="reports" style="margin-block-end:20px" aria-labelledby="h-weeks"><div class="card-head"><h3 class="card-title" id="h-weeks">التقارير الأسبوعية مقابل التفتيش</h3></div>' +
+          '<div class="table-wrap"><table class="table"><thead><tr><th scope="col">الأسبوع</th><th scope="col">المقاول</th><th scope="col">المفتش</th><th scope="col">الفجوة</th><th scope="col">المفتش المسؤول</th><th scope="col">النتيجة</th></tr></thead><tbody>' + weeks.join('') + '</tbody></table></div></section>' +
+
+        '<div class="grid grid-2">' +
+          '<section class="card" id="citizens" aria-labelledby="h-cit"><div class="card-head"><h3 class="card-title" id="h-cit">بلاغات المواطنين</h3><a class="small" href="reports.html">كل البلاغات</a></div>' +
+            (reps.length ? '<ul class="list">' + reps.map(function (r) { return '<li><div class="list-body"><div class="list-title">' + r.type + ' <span class="xs muted mono">' + r.id + '</span></div><div class="small muted">' + r.text + '</div></div>' + UI.reportPill(r.status) + '</li>'; }).join('') + '</ul>' : '<p class="muted small">لا توجد بلاغات.</p>') +
+          '</section>' +
+          '<section class="card" id="log" aria-labelledby="h-log"><div class="card-head"><h3 class="card-title" id="h-log">سجل التدقيق</h3><span class="pill plain">' + icon('shield', 'i-sm') + ' لا يُعدَّل</span></div>' +
+            '<ul class="list small">' + log.map(function (l) { return '<li><div class="list-body"><div><b>' + l[1] + '</b> ' + l[2] + '</div><div class="xs muted">' + l[0] + '</div></div></li>'; }).join('') + '</ul></section>' +
+        '</div>');
+
+      document.getElementById('switch').addEventListener('change', function (e) { location.search = '?id=' + e.target.value; });
+    })();
+  </script>
+</body>
+</html>

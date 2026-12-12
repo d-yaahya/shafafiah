@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>خريطة الصفحات — دراسة الفكرة — شفافية</title>
+  <meta name="description" content="شجرة صفحات منظومة شفافية المشاريع ورحلة كل مستخدم.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="study" data-root="../" data-page="sitemap">
+  <main id="main" class="page">
+    <div class="container">
+      <header class="page-head">
+        <div>
+          <span class="eyebrow">دراسة الفكرة · 1 من 4</span>
+          <h1 style="margin-block-start:10px">خريطة الصفحات ورحلات المستخدمين</h1>
+          <p>كيف تتصل الصفحات ببعضها، وما المسار الذي يسلكه كل مستخدم لإنجاز مهمته الأساسية.</p>
+        </div>
+      </header>
+
+      <section class="grid grid-4" aria-label="أرقام" style="margin-block-end:28px">
+        <div class="card stat"><span class="stat-label">صفحات المنتج</span><span class="stat-value">18</span><span class="stat-delta muted">+ 4 صفحات دراسة + دليل العرض</span></div>
+        <div class="card stat"><span class="stat-label">الأدوار</span><span class="stat-value">6</span><span class="stat-delta muted">واحد منها بلا تسجيل دخول</span></div>
+        <div class="card stat"><span class="stat-label">نماذج إدخال</span><span class="stat-value">8</span><span class="stat-delta muted">بلاغ، تقرير، تمديد، تقييم…</span></div>
+        <div class="card stat"><span class="stat-label">لوحات مؤشرات</span><span class="stat-value">4</span><span class="stat-delta muted">مقاول، مفتش، بلدية، وزارة</span></div>
+      </section>
+
+      <div class="grid grid-side-main" style="align-items:start">
+        <section class="card" aria-labelledby="h-tree">
+          <h2 class="card-title" id="h-tree" style="margin-block-end:14px">شجرة الصفحات</h2>
+          <ul class="sitemap-tree">
+            <li><strong>الموقع العام (بلا دخول)</strong>
+              <ul>
+                <li><a href="../site/home.html">الرئيسية</a></li>
+                <li><a href="../site/projects.html">دليل المشاريع</a>
+                  <ul><li><a href="../site/project.html?id=PRJ-2F9A">صفحة المشروع</a> ← هدف رمز QR</li></ul></li>
+                <li><a href="../site/report.html">رفع بلاغ</a></li>
+                <li><a href="../site/login.html">تسجيل الدخول</a></li>
+              </ul></li>
+            <li><strong>المقاول</strong>
+              <ul><li><a href="../contractor/index.html">لوحة مشاريعي</a></li><li><a href="../contractor/report.html">تقرير أسبوعي</a></li><li><a href="../contractor/extension.html">طلب تمديد</a></li></ul></li>
+            <li><strong>المفتش</strong>
+              <ul><li><a href="../inspector/index.html">مهام اليوم</a></li><li><a href="../inspector/inspection.html">تقييم ميداني</a></li></ul></li>
+            <li><strong>البلدية</strong>
+              <ul><li><a href="../municipality/index.html">لوحة المؤشرات</a></li><li><a href="../municipality/project.html">ملف مشروع</a></li><li><a href="../municipality/reports.html">البلاغات</a></li></ul></li>
+            <li><strong>الوزارة</strong>
+              <ul><li><a href="../ministry/index.html">المؤشرات الوطنية</a></li><li><a href="../ministry/reports.html">التقارير</a></li></ul></li>
+            <li><strong>مدير النظام</strong>
+              <ul><li><a href="../admin/users.html">المستخدمون والصلاحيات</a></li><li><a href="../admin/new-project.html">مشروع جديد ولوحة QR</a></li><li><a href="../admin/settings.html">الإعدادات</a></li></ul></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="h-journeys" class="stack" style="--gap:16px">
+          <h2 class="card-title" id="h-journeys">رحلات المستخدمين</h2>
+
+          <article class="card">
+            <div class="card-head"><h3 class="card-title">المواطن: «ما الذي يحدث في هذا الموقع؟»</h3><span class="pill pill-primary">أقل من دقيقة</span></div>
+            <ol class="journey">
+              <li><span>يرى اللوحة في الموقع ويمسح الرمز بكاميرا الجوال.</span></li>
+              <li><span>تفتح <a href="../site/project.html?id=PRJ-2F9A">صفحة المشروع</a> مباشرة دون تطبيق أو تسجيل.</span></li>
+              <li><span>يقرأ: الإنجاز المعتمد، الفرق عن الخطة، موعد التسليم، المقاول.</span></li>
+              <li><span>عند ملاحظة مشكلة: <a href="../site/report.html?project=PRJ-2F9A">رفع بلاغ</a> بصورة، ويحصل على رقم متابعة.</span></li>
+            </ol>
+          </article>
+
+          <article class="card">
+            <div class="card-head"><h3 class="card-title">المقاول: «أصرّح بإنجاز الأسبوع»</h3><span class="pill pill-primary">أسبوعياً</span></div>
+            <ol class="journey">
+              <li><span>يرى في <a href="../contractor/index.html">لوحته</a> أن التقرير مستحق، والفجوة مع المفتش.</span></li>
+              <li><span>يعبّئ <a href="../contractor/report.html">التقرير</a>: نسبة كل مرحلة، الموارد، العوائق، الصور.</span></li>
+              <li><span>يُحذَّر إذا كانت الزيادة غير منطقية مقارنة بآخر تقييم.</span></li>
+              <li><span>إن احتاج وقتاً إضافياً: <a href="../contractor/extension.html">طلب تمديد</a> بمستندات.</span></li>
+            </ol>
+          </article>
+
+          <article class="card">
+            <div class="card-head"><h3 class="card-title">المفتش: «أتحقق من الواقع»</h3><span class="pill pill-primary">يومياً</span></div>
+            <ol class="journey">
+              <li><span>يفتح <a href="../inspector/index.html">مهام اليوم</a> مرتبة حسب الأولوية والمسافة.</span></li>
+              <li><span>في الموقع: يثبت حضوره بالموقع الجغرافي.</span></li>
+              <li><span>يقيّم كل مرحلة <b>دون أن يرى نسبة المقاول</b>، ويلتقط صوراً موثقة.</span></li>
+              <li><span>عند الحفظ تظهر المقارنة، وتُرفع الفجوة الكبيرة تلقائياً للبلدية.</span></li>
+            </ol>
+          </article>
+
+          <article class="card">
+            <div class="card-head"><h3 class="card-title">البلدية: «أين أتدخل اليوم؟»</h3><span class="pill pill-primary">يومياً</span></div>
+            <ol class="journey">
+              <li><span>تبدأ من <a href="../municipality/index.html">لوحة المؤشرات</a>: التنبيهات المبكرة أولاً.</span></li>
+              <li><span>تفتح <a href="../municipality/project.html?id=PRJ-2F9A">ملف المشروع</a>: الأرقام الثلاثة وعوامل الخطر.</span></li>
+              <li><span>تتخذ إجراءً: تفتيش عاجل، إنذار، أو اعتماد تمديد.</span></li>
+              <li><span>تعالج <a href="../municipality/reports.html">البلاغات</a> وترد على المواطن.</span></li>
+            </ol>
+          </article>
+
+          <article class="card">
+            <div class="card-head"><h3 class="card-title">الوزارة: «كيف حال المشاريع وطنياً؟»</h3><span class="pill pill-primary">شهرياً</span></div>
+            <ol class="journey">
+              <li><span>تقارن المناطق في <a href="../ministry/index.html">المؤشرات الوطنية</a>.</span></li>
+              <li><span>تحدد المقاولين الأعلى خطراً لأخذهم في الاعتبار عند الترسية.</span></li>
+              <li><span>تصدّر <a href="../ministry/reports.html">تقريراً</a> أو تجدوله شهرياً.</span></li>
+            </ol>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+</body>
+</html>

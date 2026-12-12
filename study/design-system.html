@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نظام التصميم — دراسة الفكرة — شفافية</title>
+  <meta name="description" content="نظام تصميم منظومة شفافية المشاريع: المبادئ، الألوان، الخطوط، والمكونات.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="study" data-root="../" data-page="design">
+  <main id="main" class="page">
+    <div class="container stack" style="--gap:28px">
+      <header class="page-head" style="margin:0">
+        <div>
+          <span class="eyebrow">دراسة الفكرة · 2 من 4</span>
+          <h1 style="margin-block-start:10px">نظام التصميم</h1>
+          <p>مستلهم من روح رؤية 2030: وضوح، ثقة، وحداثة. كل قيمة هنا مصدرها ملف <code>css/tokens.css</code> فقط.</p>
+        </div>
+      </header>
+
+      <nav aria-label="أقسام الصفحة"><ul class="toc">
+        <li><a href="#principles">المبادئ</a></li><li><a href="#colors">الألوان</a></li><li><a href="#type">الخطوط</a></li>
+        <li><a href="#components">المكونات</a></li><li><a href="#data">عرض البيانات</a></li><li><a href="#themes">الطابعان</a></li><li><a href="#a11y">إتاحة الوصول</a></li>
+      </ul></nav>
+
+      <section id="principles" aria-labelledby="h-p">
+        <h2 id="h-p" class="card-title" style="font-size:var(--text-xl);margin-block-end:14px">المبادئ</h2>
+        <div class="grid grid-4">
+          <div class="card feature"><span class="stat-icon"><i data-icon="eye"></i></span><h3>الرقم أولاً</h3><p>النسبة المعتمدة أكبر عنصر في الشاشة. لا زخرفة تنافس البيانات.</p></div>
+          <div class="card feature"><span class="stat-icon warn"><i data-icon="shield"></i></span><h3>صدق البيانات</h3><p>نعرض المخطط بجانب الفعلي دائماً، ولا نخفي التأخر بألوان مطمئنة.</p></div>
+          <div class="card feature"><span class="stat-icon info"><i data-icon="phone"></i></span><h3>الجوال أولاً</h3><p>المواطن والمفتش في الموقع؛ كل صفحة تبدأ من شاشة 360 بكسل.</p></div>
+          <div class="card feature"><span class="stat-icon"><i data-icon="users"></i></span><h3>عربي أصيل</h3><p>من اليمين لليسار بخصائص منطقية، وخط عربي حديث مصمم للشاشات.</p></div>
+        </div>
+      </section>
+
+      <section id="colors" aria-labelledby="h-c">
+        <h2 id="h-c" class="card-title" style="font-size:var(--text-xl);margin-block-end:14px">الألوان</h2>
+        <h3 class="small muted" style="margin-block-end:8px">الهوية</h3>
+        <div class="swatches" style="margin-block-end:18px">
+          <div class="swatch"><div class="swatch-color" style="--sw:var(--c-primary)"></div><div><b>الأساسي</b><code>--c-primary</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="--sw:var(--c-primary-strong)"></div><div><b>الأساسي الداكن</b><code>--c-primary-strong</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="--sw:var(--c-primary-soft)"></div><div><b>الأساسي الفاتح</b><code>--c-primary-soft</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="--sw:var(--c-accent)"></div><div><b>الذهبي الرملي</b><code>--c-accent</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="--sw:var(--c-deep)"></div><div><b>العميق</b><code>--c-deep</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="--sw:var(--g-deep)"></div><div><b>تدرج الأقسام</b><code>--g-deep</code></div></div>
+        </div>
+        <h3 class="small muted" style="margin-block-end:8px">الحالات (لكل حالة لون ونص، لا نعتمد على اللون وحده)</h3>
+        <div class="swatches" style="margin-block-end:18px">
+          <div class="swatch"><div class="swatch-color" style="--sw:var(--c-success)"></div><div><b>ضمن الخطة</b><code>--c-success</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="--sw:var(--c-warning)"></div><div><b>معرّض للتأخر</b><code>--c-warning</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="--sw:var(--c-danger)"></div><div><b>متأخر</b><code>--c-danger</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="--sw:var(--c-info)"></div><div><b>مكتمل / معلومة</b><code>--c-info</code></div></div>
+        </div>
+        <h3 class="small muted" style="margin-block-end:8px">الأسطح والنصوص</h3>
+        <div class="swatches">
+          <div class="swatch"><div class="swatch-color" style="--sw:var(--c-bg)"></div><div><b>الخلفية</b><code>--c-bg</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="--sw:var(--c-surface)"></div><div><b>السطح</b><code>--c-surface</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="--sw:var(--c-ink)"></div><div><b>النص</b><code>--c-ink</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="--sw:var(--c-muted)"></div><div><b>النص الثانوي</b><code>--c-muted</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="--sw:var(--c-border)"></div><div><b>الحدود</b><code>--c-border</code></div></div>
+        </div>
+      </section>
+
+      <section id="type" class="card" aria-labelledby="h-t">
+        <h2 id="h-t" class="card-title" style="font-size:var(--text-xl);margin-block-end:6px">الخطوط</h2>
+        <p class="small muted" style="margin-block-end:16px">IBM Plex Sans Arabic بأوزان 400 و500 و600 و700. الأرقام لاتينية متساوية العرض في الجداول.</p>
+        <div class="stack" style="--gap:12px">
+          <div class="cluster between"><span style="font-size:var(--text-3xl);font-weight:700;line-height:1.2">عنوان رئيسي</span><code class="xs muted">--text-3xl · 700</code></div>
+          <div class="cluster between"><span style="font-size:var(--text-2xl);font-weight:700">عنوان صفحة</span><code class="xs muted">--text-2xl · 700</code></div>
+          <div class="cluster between"><span style="font-size:var(--text-xl);font-weight:700">عنوان قسم</span><code class="xs muted">--text-xl · 700</code></div>
+          <div class="cluster between"><span style="font-size:var(--text-lg);font-weight:600">عنوان بطاقة</span><code class="xs muted">--text-lg · 600</code></div>
+          <div class="cluster between"><span>نص أساسي للقراءة المريحة بارتفاع سطر 1.7</span><code class="xs muted">--text-base · 400</code></div>
+          <div class="cluster between"><span class="small muted">نص ثانوي وتسميات</span><code class="xs muted">--text-sm</code></div>
+          <div class="cluster between"><span class="stat-value">52% <span class="small muted">/ 70%</span></span><code class="xs muted">.stat-value · tabular-nums</code></div>
+        </div>
+      </section>
+
+      <section id="components" aria-labelledby="h-comp">
+        <h2 id="h-comp" class="card-title" style="font-size:var(--text-xl);margin-block-end:14px">المكونات</h2>
+        <div class="grid grid-2">
+          <div class="card stack" style="--gap:12px"><h3 class="small muted">الأزرار (ارتفاع 44 بكسل على الأقل)</h3>
+            <div class="cluster"><button class="btn btn-primary" type="button">أساسي</button><button class="btn btn-accent" type="button">مميز</button><button class="btn btn-outline" type="button">ثانوي</button><button class="btn btn-ghost" type="button">نصي</button><button class="btn btn-danger" type="button">خطر</button><button class="icon-btn" type="button" aria-label="بحث"><i data-icon="search"></i></button></div></div>
+          <div class="card stack" style="--gap:12px"><h3 class="small muted">الشارات</h3>
+            <div class="cluster" style="--gap:8px"><span class="pill pill-success">ضمن الخطة</span><span class="pill pill-warning">معرّض للتأخر</span><span class="pill pill-danger">متأخر</span><span class="pill pill-info">مكتمل</span><span class="pill plain">طرق</span><span class="eyebrow">عنوان صغير</span></div></div>
+          <div class="card stack" style="--gap:12px"><h3 class="small muted">حقول الإدخال</h3>
+            <div class="field"><label for="d1">تسمية الحقل</label><input class="input" id="d1" placeholder="نص توضيحي"><span class="hint">تلميح تحت الحقل</span></div>
+            <div class="choices"><label class="choice"><input type="radio" name="d2" checked><span>خيار محدد</span></label><label class="choice"><input type="radio" name="d2"><span>خيار آخر</span></label></div></div>
+          <div class="card stack" style="--gap:12px"><h3 class="small muted">التنبيهات</h3>
+            <div class="notice"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="data" aria-labelledby="h-data">
+        <h2 id="h-data" class="card-title" style="font-size:var(--text-xl);margin-block-end:14px">عرض البيانات</h2>
+        <div class="grid grid-3">
+          <div class="card stack" style="--gap:10px"><h3 class="small muted">شريط الإنجاز مع علامة الخطة</h3><div id="d-bars" class="stack" style="--gap:14px"></div><p class="xs muted">اللون يتبع الحالة، والعلامة الداكنة = المخطط حتى اليوم.</p></div>
+          <div class="card stack" style="--gap:10px"><h3 class="small muted">التوزيع</h3><div id="d-donut"></div></div>
+          <div class="card stack" style="--gap:10px"><h3 class="small muted">المؤشر النصف دائري</h3><div class="gauge warn" style="--v:68"><div class="gauge-value">68%</div></div><p class="xs muted" style="text-align:center">للاحتمالات والنسب المفردة.</p></div>
+        </div>
+      </section>
+
+      <section id="themes" aria-labelledby="h-th">
+        <h2 id="h-th" class="card-title" style="font-size:var(--text-xl);margin-block-end:6px">الطابعان</h2>
+        <p class="small muted" style="margin-block-end:14px">رسمي فاتح للمواطن والمقاول والمفتش (استخدام ميداني تحت الشمس)، وداكن حديث للوحات البلدية والوزارة ومدير النظام (غرف المتابعة). الطابع الداكن يعيد تعريف المتغيرات فقط.</p>
+        <div class="grid grid-2">
+          <div class="card"><div class="card-head"><h3 class="card-title">فاتح</h3></div><div id="th-light"></div></div>
+          <div class="theme-dark card" style="background:var(--c-surface);color:var(--c-ink);border-color:var(--c-border)"><div class="card-head"><h3 class="card-title">داكن</h3><span class="pill pill-warning">معرّض للتأخر</span></div><div id="th-dark"></div></div>
+        </div>
+      </section>
+
+      <section id="a11y" class="card" aria-labelledby="h-a">
+        <h2 id="h-a" class="card-title" style="font-size:var(--text-xl);margin-block-end:10px">إتاحة الوصول</h2>
+        <ul class="list small">
+          <li><i data-icon="check" class="i-sm"></i><div class="list-body">تباين النص 4.5:1 على الأقل في الطابعين.</div></li>
+          <li><i data-icon="check" class="i-sm"></i><div class="list-body">أهداف اللمس 44 بكسل على الأقل.</div></li>
+          <li><i data-icon="check" class="i-sm"></i><div class="list-body">إطار تركيز ذهبي واضح، ورابط «تخطَّ إلى المحتوى» في كل صفحة.</div></li>
+          <li><i data-icon="check" class="i-sm"></i><div class="list-body">الحالة لا تُنقل باللون وحده: كل لون ترافقه كلمة.</div></li>
+          <li><i data-icon="check" class="i-sm"></i><div class="list-body">الرسوم البيانية لها وصف نصي بديل.</div></li>
+          <li><i data-icon="check" class="i-sm"></i><div class="list-body">احترام إعداد «تقليل الحركة» في الجهاز.</div></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var D = DATA, p = D.project('PRJ-2F9A');
+      document.querySelector('#components .notice').outerHTML =
+        '<div class="notice">' + icon('eye') + '<div><strong>معلومة</strong><span class="small">رسالة توضيحية محايدة.</span></div></div>' +
+        '<div class="notice warn">' + icon('alert') + '<div><strong>تحذير</strong><span class="small">يحتاج انتباهاً.</span></div></div>' +
+        '<div class="notice danger">' + icon('alert') + '<div><strong>خطر</strong><span class="small">يحتاج إجراءً عاجلاً.</span></div></div>' +
+        '<div class="notice success">' + icon('check') + '<div><strong>نجاح</strong><span class="small">تمت العملية.</span></div></div>';
+      UI.mount('#d-bars', [[88, 85], [57, 60], [41, 48], [31, 55]].map(function (v) { return '<div>' + UI.progress(v[0], v[1]) + '<div class="xs muted num" style="margin-block-start:4px">' + v[0] + '% / ' + v[1] + '%</div></div>'; }).join(''));
+      UI.mount('#d-donut', UI.donut(UI.counts(D.projects), D.projects.length, 'مشروعاً'));
+      document.querySelector('#themes .card .card-head').innerHTML = '<h3 class="card-title">فاتح</h3>' + UI.pill(p.status);
+      var sample = function () { return '<div class="stat-label">' + p.name + '</div><div class="stat-value">' + p.inspected + '%</div>' + UI.progress(p.inspected, p.planned, { lg: true }) + '<div class="cluster" style="margin-block-start:14px;--gap:8px"><button class="btn btn-primary" type="button">إجراء</button><button class="btn btn-outline" type="button">ثانوي</button></div>'; };
+      UI.mount('#th-light', sample());
+      UI.mount('#th-dark', sample());
+    })();
+  </script>
+</body>
+</html>

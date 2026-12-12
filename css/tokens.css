@@ -1,0 +1,117 @@
+/* ============================================================
+   متغيرات التصميم — المصدر الوحيد للألوان والخطوط والاستدارات
+   لا تكتب قيمة لون مباشرة في أي ملف آخر.
+   ============================================================ */
+:root, .theme-light {
+  /* الألوان الأساسية */
+  --c-primary: #0b6e69;          /* أخضر فيروزي */
+  --c-primary-strong: #07514d;
+  --c-primary-soft: #e2f1ee;
+  --c-on-primary: #ffffff;
+
+  --c-accent: #e0a526;           /* ذهبي رملي */
+  --c-accent-soft: #fbf1db;
+  --c-on-accent: #1d1600;
+
+  /* ألوان الحالات */
+  --c-success: #1d7a4c;
+  --c-success-soft: #e1f2e8;
+  --c-warning: #9a5b00;
+  --c-warning-soft: #fcefd6;
+  --c-danger: #b93a2b;
+  --c-danger-soft: #fbe7e3;
+  --c-info: #275ea3;
+  --c-info-soft: #e5edf8;
+
+  /* الأسطح والنصوص (الوضع الفاتح) */
+  --c-bg: #f3f4ef;
+  --c-surface: #ffffff;
+  --c-surface-2: #f8f9f5;
+  --c-ink: #10232a;
+  --c-muted: #55666b;
+  --c-border: #dcdfd6;
+  --c-border-strong: #b9bfb4;
+  --c-track: #e4e7df;            /* خلفية أشرطة التقدم */
+  --c-white: #ffffff;
+  --c-overlay: rgba(10, 22, 26, 0.55);
+
+  /* ألوان العناصر الداكنة الثابتة (الترويسة، التذييل، اللوحة الميدانية) */
+  --c-deep: #0b1d22;
+  --c-deep-2: #12303a;
+  --c-on-deep: #e7efed;
+  --c-on-deep-muted: #a6bab7;
+
+  /* تدرجات */
+  --g-hero: radial-gradient(1200px 500px at 85% -10%, #d8ece7 0%, transparent 60%),
+            radial-gradient(700px 400px at 0% 100%, #f6ead0 0%, transparent 60%);
+  --g-deep: linear-gradient(135deg, #0b1d22 0%, #0d3a3a 60%, #0b6e69 140%);
+  --g-photo-1: linear-gradient(135deg, #8fb7ad 0%, #3d6f6a 100%);
+  --g-photo-2: linear-gradient(135deg, #d9c29a 0%, #8f6f3c 100%);
+  --g-photo-3: linear-gradient(135deg, #a9b8c2 0%, #4c6170 100%);
+
+  /* خريطة الحرارة: من الأفضل إلى الأسوأ */
+  --heat-1: #1d7a4c;
+  --heat-2: #6c9a3a;
+  --heat-3: #d39a1c;
+  --heat-4: #b93a2b;
+
+  /* الخطوط */
+  --font-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --text-xs: 13px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: clamp(30px, 5.5vw, 52px);
+
+  /* الاستدارات والظلال والمقاسات */
+  --radius-lg: 18px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(16, 35, 42, 0.06);
+  --shadow: 0 6px 24px -8px rgba(16, 35, 42, 0.18);
+  --shadow-lg: 0 24px 60px -20px rgba(16, 35, 42, 0.35);
+  --maxw: 1200px;
+  --sidebar-w: 264px;
+  --touch: 44px;
+}
+
+/* ------------------------------------------------------------
+   الطابع الداكن: لوحات البلدية والوزارة ومدير النظام
+   يعيد تعريف متغيرات الأسطح والنصوص فقط
+   ------------------------------------------------------------ */
+.theme-dark {
+  --c-bg: #0a171b;
+  --c-surface: #11252b;
+  --c-surface-2: #163038;
+  --c-ink: #e8f0ee;
+  --c-muted: #9fb3b0;
+  --c-border: #23434b;
+  --c-border-strong: #33606a;
+  --c-track: #1f3d45;
+
+  --c-primary: #2fb3a6;
+  --c-primary-strong: #5fd0c4;
+  --c-primary-soft: #133c3c;
+  --c-on-primary: #06201f;
+
+  --c-success: #4fc48a;
+  --c-success-soft: #123a2a;
+  --c-warning: #f0b54a;
+  --c-warning-soft: #3a2d12;
+  --c-danger: #ff8a78;
+  --c-danger-soft: #42201b;
+  --c-info: #7fb0f0;
+  --c-info-soft: #172c46;
+  --c-accent-soft: #3a2f14;
+
+  --heat-1: #2ea56b;
+  --heat-2: #8db446;
+  --heat-3: #e3a92c;
+  --heat-4: #e0604c;
+
+  --shadow: 0 8px 28px -10px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+}

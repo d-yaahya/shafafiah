@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>بلاغات المواطنين — البلدية — شفافية</title>
+  <meta name="description" content="فرز بلاغات المواطنين وإسنادها للمفتشين ومتابعة مدة المعالجة.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="app" data-role="municipality" data-root="../" data-page="m-reports">
+  <main id="main">
+    <header class="page-head">
+      <div>
+        <h1>بلاغات المواطنين</h1>
+        <p>كل بلاغ له مهلة معالجة معلنة للعموم. البلاغات المتجاوزة للمهلة تُرفع تلقائياً للمستوى الأعلى.</p>
+      </div>
+    </header>
+
+    <section class="grid grid-4" aria-label="ملخص البلاغات" style="margin-block-end:20px">
+      <div class="card stat"><span class="stat-label">جديدة</span><span class="stat-value text-danger" id="c-new">—</span></div>
+      <div class="card stat"><span class="stat-label">قيد المعالجة</span><span class="stat-value text-warning" id="c-review">—</span></div>
+      <div class="card stat"><span class="stat-label">متوسط مدة المعالجة</span><span class="stat-value">2.4 <span class="small muted">يوم</span></span></div>
+      <div class="card stat"><span class="stat-label">ضمن المهلة</span><span class="stat-value text-success">91%</span></div>
+    </section>
+
+    <div class="tabs" role="group" aria-label="تصفية حسب الحالة" style="margin-block-end:16px" id="tabs">
+      <button type="button" aria-pressed="true" data-f="">الكل</button>
+      <button type="button" aria-pressed="false" data-f="new">جديدة</button>
+      <button type="button" aria-pressed="false" data-f="review">قيد المعالجة</button>
+      <button type="button" aria-pressed="false" data-f="resolved">تمت المعالجة</button>
+    </div>
+
+    <div class="grid grid-main-side">
+      <section class="card card-flush" aria-label="قائمة البلاغات">
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">البلاغ</th><th scope="col">المشروع</th><th scope="col">التاريخ</th><th scope="col">القناة</th><th scope="col">الحالة</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <aside class="card" id="detail" aria-live="polite" style="align-self:start;position:sticky;top:84px"></aside>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var D = DATA, filter = '', current = D.reports[0].id;
+      document.getElementById('c-new').textContent = D.reports.filter(function (r) { return r.status === 'new'; }).length;
+      document.getElementById('c-review').textContent = D.reports.filter(function (r) { return r.status === 'review'; }).length;
+
+      function rows() {
+        UI.mount('#rows', D.reports.filter(function (r) { return !filter || r.status === filter; }).map(function (r) {
+          var p = D.project(r.project);
+          return '<tr' + (r.id === current ? ' style="background:var(--c-primary-soft)"' : '') + '><td><button class="btn btn-ghost" style="padding:4px 8px;min-height:44px;text-align:start;justify-content:flex-start;font-weight:600" data-id="' + r.id + '">' + r.type + '</button><div class="xs muted mono" style="padding-inline:8px">' + r.id + '</div></td>' +
+            '<td>' + p.name + '<div class="xs muted">' + p.city + '</div></td><td class="nowrap">' + D.date(r.date) + '</td><td>' + r.channel + '</td><td>' + UI.reportPill(r.status) + '</td></tr>';
+        }).join('') || '<tr><td colspan="5" class="muted">لا توجد بلاغات.</td></tr>');
+      }
+
+      function detail() {
+        var r = D.reports.filter(function (x) { return x.id === current; })[0], p = D.project(r.project);
+        UI.mount('#detail',
+          '<div class="card-head"><div><div class="xs muted mono">' + r.id + '</div><h2 class="card-title">' + r.type + '</h2></div>' + UI.reportPill(r.status) + '</div>' +
+          '<p>' + r.text + '</p>' +
+          '<div class="gallery" style="grid-template-columns:1fr 1fr;margin-block:14px">' + UI.photos(2, ['صورة المواطن', 'موقع البلاغ']) + '</div>' +
+          '<dl class="kv"><dt>المشروع</dt><dd><a href="project.html?id=' + p.id + '">' + p.name + '</a></dd><dt>المقاول</dt><dd>' + p.contractor + '</dd><dt>تاريخ البلاغ</dt><dd>' + D.date(r.date) + ' · عبر ' + r.channel + '</dd><dt>المهلة</dt><dd>' + (r.type === 'خطر على السلامة' ? '24 ساعة' : '5 أيام عمل') + '</dd></dl>' +
+          '<form class="form" data-demo="حُدّث البلاغ وأُشعر المواطن برسالة نصية" style="margin-block-start:14px">' +
+            '<div class="field"><label for="assign">إسناد إلى</label><select class="select" id="assign"><option>م. سارة القحطاني</option><option>م. فهد الدوسري</option><option>المقاول مباشرة</option></select></div>' +
+            '<div class="field"><label for="st">تغيير الحالة</label><select class="select" id="st"><option>قيد المعالجة</option><option>تمت المعالجة</option><option>غير صحيح</option></select></div>' +
+            '<div class="field"><label for="reply">رد يظهر للمواطن</label><textarea class="textarea" id="reply" style="min-height:80px">تم التواصل مع المقاول لتسوير الموقع خلال 24 ساعة، وستُجرى زيارة تحقق.</textarea></div>' +
+            '<button class="btn btn-primary btn-block" type="submit">حفظ وإشعار المواطن</button></form>');
+      }
+
+      document.getElementById('rows').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-id]'); if (!b) return;
+        current = b.getAttribute('data-id'); rows(); detail();
+        if (window.innerWidth < 1000) document.getElementById('detail').scrollIntoView({ behavior: 'smooth' });
+      });
+      document.getElementById('tabs').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-f]'); if (!b) return;
+        filter = b.getAttribute('data-f');
+        this.querySelectorAll("[data-f]").forEach(function (t) { t.setAttribute("aria-pressed", String(t === b)); });
+        rows();
+      });
+      rows(); detail();
+    })();
+  </script>
+</body>
+</html>

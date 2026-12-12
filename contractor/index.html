@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة مشاريعي — المقاول — شفافية</title>
+  <meta name="description" content="لوحة المقاول: المشاريع، مطابقة النسب مع تقييم المفتش، والمهام المستحقة.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="app" data-role="contractor" data-root="../" data-page="c-dash">
+  <main id="main">
+    <header class="page-head">
+      <div>
+        <p class="small muted">صباح الخير، خالد</p>
+        <h1>لوحة مشاريعي</h1>
+      </div>
+      <div class="cluster">
+        <a class="btn btn-outline" href="extension.html"><i data-icon="clock"></i> طلب تمديد</a>
+        <a class="btn btn-primary" href="report.html"><i data-icon="plus"></i> تقرير الأسبوع 50</a>
+      </div>
+    </header>
+
+    <div class="notice warn" style="margin-block-end:20px">
+      <i data-icon="calendar"></i>
+      <div><strong>تقرير الأسبوع 50 مستحق يوم الأحد 14 ديسمبر</strong><span class="small">التأخر في رفع التقرير يُحتسب في مؤشر الموثوقية ويظهر للجهة المشرفة.</span></div>
+    </div>
+
+    <section class="grid grid-4" aria-label="ملخص" id="stats" style="margin-block-end:20px"></section>
+
+    <div class="grid grid-main-side">
+      <section class="stack" style="--gap:16px" aria-labelledby="h-projects">
+        <h2 id="h-projects" class="card-title">مشاريعي النشطة</h2>
+        <div id="projects" class="stack" style="--gap:16px"></div>
+      </section>
+
+      <aside class="stack" style="--gap:16px">
+        <section class="card" aria-labelledby="h-trust">
+          <div class="card-head"><h2 class="card-title" id="h-trust">مؤشر الموثوقية</h2><span class="pill pill-success">جيد</span></div>
+          <div class="gauge" style="--v:84"><div class="gauge-value num">84<span class="xs muted" style="font-weight:500">/100</span></div></div>
+          <p class="small muted" style="margin-block-start:12px">يقيس مدى تطابق نسبك المصرّح بها مع تقييم المفتش، والالتزام بمواعيد التقارير. يؤثر في التأهيل للمناقصات القادمة.</p>
+          <ul class="list small" style="margin-block-start:8px">
+            <li><span class="list-body">تطابق النسب</span><b class="num">88%</b></li>
+            <li><span class="list-body">تقارير في موعدها</span><b class="num">11 من 12</b></li>
+            <li><span class="list-body">بلاغات مغلقة خلال المهلة</span><b class="num">92%</b></li>
+          </ul>
+        </section>
+
+        <section class="card" aria-labelledby="h-due">
+          <h2 class="card-title" id="h-due" style="margin-block-end:6px">مستحقات قريبة</h2>
+          <ul class="list small">
+            <li><span class="stat-icon warn" style="margin:0;width:34px;height:34px"><i data-icon="file" class="i-sm"></i></span><div class="list-body"><div class="list-title">تقرير الأسبوع 50</div><div class="muted xs">3 مشاريع · خلال يومين</div></div></li>
+            <li><span class="stat-icon danger" style="margin:0;width:34px;height:34px"><i data-icon="flag" class="i-sm"></i></span><div class="list-body"><div class="list-title">الرد على البلاغ BLG-1042</div><div class="muted xs">PRJ-2F9A · حفرة غير مسوّرة · خلال 24 ساعة</div></div></li>
+            <li><span class="stat-icon info" style="margin:0;width:34px;height:34px"><i data-icon="shield" class="i-sm"></i></span><div class="list-body"><div class="list-title">زيارة تفتيش مجدولة</div><div class="muted xs">PRJ-0R12 · استلام الأساسات · اليوم 12:00</div></div></li>
+          </ul>
+        </section>
+
+        <section class="card" aria-labelledby="h-ext">
+          <h2 class="card-title" id="h-ext" style="margin-block-end:10px">طلب التمديد الحالي</h2>
+          <p class="small"><b>PRJ-5A42</b> · 45 يوماً · تأخر وصول الحديد</p>
+          <ol class="timeline small" style="margin-block-start:12px">
+            <li class="done">قُدّم الطلب <span class="xs muted">· 2 ديسمبر</span></li>
+            <li class="current">مراجعة الاستشاري</li>
+            <li>اعتماد البلدية</li>
+          </ol>
+        </section>
+      </aside>
+    </div>
+
+    <section class="card card-flush" style="margin-block-start:20px" aria-labelledby="h-history">
+      <div class="card-head"><h2 class="card-title" id="h-history">آخر التقارير ومطابقتها</h2><span class="xs muted">الفجوة المقبولة: 2 نقطة</span></div>
+      <div id="history"></div>
+    </section>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var D = DATA, mine = D.byContractor(D.CONTRACTOR);
+      var avg = Math.round(mine.reduce(function (s, p) { return s + p.actual; }, 0) / mine.length);
+      var avgGap = (mine.reduce(function (s, p) { return s + D.gap(p); }, 0) / mine.length).toFixed(1);
+      var value = mine.reduce(function (s, p) { return s + p.budget; }, 0);
+
+      function stat(iconName, tone, label, value, sub) {
+        return '<div class="card stat"><span class="stat-icon ' + tone + '">' + icon(iconName) + '</span><span class="stat-label">' + label + '</span><span class="stat-value">' + value + '</span><span class="stat-delta muted">' + sub + '</span></div>';
+      }
+      UI.mount('#stats',
+        stat('layers', '', 'مشاريع نشطة', mine.length, 'قيمتها ' + D.money(value)) +
+        stat('chart', 'info', 'متوسط الإنجاز المصرّح', avg + '%', 'عبر كل المشاريع') +
+        stat('shield', 'warn', 'متوسط الفجوة مع المفتش', avgGap + ' نقطة', 'أعلى من الحد المقبول (2)') +
+        stat('clock', 'danger', 'طلبات تمديد', '1', 'قيد المراجعة'));
+
+      UI.mount('#projects', mine.map(function (p) {
+        var g = D.gap(p);
+        return '<article class="card">' +
+          '<div class="card-head"><div><div class="xs muted mono">' + p.id + '</div><h3 class="card-title"><a href="../site/project.html?id=' + p.id + '" style="text-decoration:none">' + p.name + '</a></h3></div>' + UI.pill(p.status) + '</div>' +
+          '<div class="compare">' +
+            '<div class="compare-row"><span>تصريحك</span>' + UI.progress(p.actual, p.planned, { tone: 'info' }) + '<b class="num">' + p.actual + '%</b></div>' +
+            '<div class="compare-row"><span>المفتش</span>' + UI.progress(p.inspected, p.planned) + '<b class="num">' + p.inspected + '%</b></div>' +
+          '</div>' +
+          '<div class="cluster between small" style="margin-block-start:14px">' +
+            '<span class="' + (g > 2 ? 'text-danger' : 'text-success') + '">' + icon(g > 2 ? 'alert' : 'check', 'i-sm') + ' الفجوة ' + g + ' نقطة' + (g > 2 ? ' — راجع التقرير القادم' : '') + '</span>' +
+            '<span class="muted">المخطط ' + p.planned + '% · التسليم ' + D.date(p.end) + '</span></div>' +
+          '<div class="cluster" style="margin-block-start:14px;--gap:8px"><a class="btn btn-primary" href="report.html?project=' + p.id + '">رفع تقرير</a><a class="btn btn-ghost" href="../site/project.html?id=' + p.id + '">' + icon('eye') + ' كما يراه المواطن</a></div>' +
+        '</article>';
+      }).join(''));
+
+      UI.mount('#history', '<div class="table-wrap"><table class="table"><thead><tr><th scope="col">الأسبوع</th><th scope="col">المشروع</th><th scope="col">تصريحك</th><th scope="col">تقييم المفتش</th><th scope="col">الفجوة</th><th scope="col">النتيجة</th></tr></thead><tbody>' +
+        D.contractorReports.map(function (r) {
+          var g = r.declared - r.inspected;
+          return '<tr><td>' + r.week + '<div class="xs muted">' + D.date(r.date) + '</div></td><td class="mono">' + r.project + '</td><td class="num">' + r.declared + '%</td><td class="num">' + r.inspected + '%</td><td class="num">' + g + '</td><td>' +
+            (r.status === 'gap' ? '<span class="pill pill-warning">فجوة تتجاوز الحد</span>' : '<span class="pill pill-success">مطابق</span>') + '</td></tr>';
+        }).join('') + '</tbody></table></div>');
+    })();
+  </script>
+</body>
+</html>

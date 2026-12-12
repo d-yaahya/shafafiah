@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دليل العرض — شفافية</title>
+  <meta name="description" content="دليل استعراض النموذج التجريبي لمنظومة شفافية المشاريع: كل الصفحات مجمعة حسب الدور.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-layout="hub" data-root="" data-page="hub">
+  <main id="main">
+    <section class="hub-hero">
+      <div class="container">
+        <span class="eyebrow"><i data-icon="eye" class="i-sm"></i> نموذج تجريبي للنقاش</span>
+        <h1>دليل استعراض منظومة شفافية المشاريع</h1>
+        <p>كل صفحات النموذج في مكان واحد، مرتبة حسب المستخدم. البيانات افتراضية والأزرار لا ترسل شيئاً؛ الهدف تصوّر الفكرة ومناقشتها وتحسينها قبل البناء الفعلي.</p>
+        <div class="cluster" style="margin-block-start:24px">
+          <a class="btn btn-accent btn-lg" href="site/project.html?id=PRJ-2F9A">ابدأ من صفحة مشروع</a>
+          <a class="btn btn-on-deep btn-lg" href="study/sitemap.html">خريطة الصفحات ورحلات المستخدمين</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container hub-group" aria-labelledby="tour">
+      <div class="card" style="background:var(--c-accent-soft);border-color:transparent">
+        <h2 id="tour" class="card-title" style="margin-block-end:10px">مسار عرض مقترح للاجتماع (10 دقائق)</h2>
+        <ol class="journey">
+          <li><span>المواطن يمسح اللوحة: <a href="site/project.html?id=PRJ-2F9A">صفحة المشروع العامة</a> ثم <a href="site/report.html?project=PRJ-2F9A">رفع بلاغ</a>.</span></li>
+          <li><span>المقاول يصرّح بنسبته: <a href="contractor/report.html">تقرير الإنجاز الأسبوعي</a>.</span></li>
+          <li><span>المفتش يتحقق من الموقع: <a href="inspector/inspection.html">التقييم الميداني</a>.</span></li>
+          <li><span>البلدية ترى الفجوة بين الرقمين: <a href="municipality/project.html?id=PRJ-2F9A">ملف المشروع</a>.</span></li>
+          <li><span>الوزارة ترى الصورة الوطنية: <a href="ministry/index.html">المؤشرات الوطنية</a>.</span></li>
+          <li><span>النقاش: <a href="study/architecture.html">المسارات والبيانات</a> و<a href="study/roadmap.html">المراحل والمخاطر</a>.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="container hub-group" aria-labelledby="g-public">
+      <div class="hub-group-head"><span class="stat-icon"><i data-icon="home"></i></span><div><h2 id="g-public">الموقع العام — المواطن</h2><p>بدون تسجيل دخول. أول ما يراه المواطن بعد مسح الرمز.</p></div></div>
+      <div class="grid grid-3">
+        <a class="card card-link hub-card" href="site/home.html"><span class="hub-tag">01</span><h3>الصفحة الرئيسية</h3><p>تعريف المنظومة، كيف تعمل، الأرقام الوطنية.</p><span class="path">/site/home.html</span></a>
+        <a class="card card-link hub-card" href="site/project.html?id=PRJ-2F9A"><span class="hub-tag">02 · الأهم</span><h3>صفحة المشروع بعد مسح الرمز</h3><p>الإنجاز الفعلي مقابل المخطط، المقاول، الجدول الزمني، الصور.</p><span class="path">/site/project.html?id=…</span></a>
+        <a class="card card-link hub-card" href="site/projects.html"><span class="hub-tag">03</span><h3>دليل المشاريع</h3><p>بحث وتصفية حسب المنطقة والنوع والحالة.</p><span class="path">/site/projects.html</span></a>
+        <a class="card card-link hub-card" href="site/report.html"><span class="hub-tag">04</span><h3>رفع بلاغ</h3><p>نوع الملاحظة، صورة، الموقع، رقم متابعة.</p><span class="path">/site/report.html</span></a>
+        <a class="card card-link hub-card" href="site/login.html"><span class="hub-tag">05</span><h3>تسجيل الدخول واختيار الدور</h3><p>دخول موحد للجهات مع تحديد الدور.</p><span class="path">/site/login.html</span></a>
+      </div>
+    </section>
+
+    <section class="container hub-group" aria-labelledby="g-contractor">
+      <div class="hub-group-head"><span class="stat-icon warn"><i data-icon="building"></i></span><div><h2 id="g-contractor">المقاول</h2><p>واجهة فاتحة عملية، تركز على الإدخال السريع.</p></div></div>
+      <div class="grid grid-3">
+        <a class="card card-link hub-card" href="contractor/index.html"><span class="hub-tag">06</span><h3>لوحة مشاريعي</h3><p>مشاريع الشركة، الفجوة مع تقييم المفتش، المهام المستحقة.</p><span class="path">/contractor/</span></a>
+        <a class="card card-link hub-card" href="contractor/report.html"><span class="hub-tag">07</span><h3>تقرير الإنجاز الأسبوعي</h3><p>النسبة لكل مرحلة، الصور، العوائق.</p><span class="path">/contractor/report.html</span></a>
+        <a class="card card-link hub-card" href="contractor/extension.html"><span class="hub-tag">08</span><h3>طلب تمديد</h3><p>المدة، السبب، المستندات، مسار الاعتماد.</p><span class="path">/contractor/extension.html</span></a>
+      </div>
+    </section>
+
+    <section class="container hub-group" aria-labelledby="g-inspector">
+      <div class="hub-group-head"><span class="stat-icon info"><i data-icon="camera"></i></span><div><h2 id="g-inspector">المفتش</h2><p>مصممة للجوال في الموقع، وتعمل عند ضعف الشبكة.</p></div></div>
+      <div class="grid grid-3">
+        <a class="card card-link hub-card" href="inspector/index.html"><span class="hub-tag">09</span><h3>مهام اليوم</h3><p>الزيارات مرتبة حسب الأولوية والمسافة.</p><span class="path">/inspector/</span></a>
+        <a class="card card-link hub-card" href="inspector/inspection.html"><span class="hub-tag">10</span><h3>التقييم الميداني</h3><p>إثبات الحضور، التقييم، الصور الموثقة، العمل دون اتصال.</p><span class="path">/inspector/inspection.html</span></a>
+      </div>
+    </section>
+
+    <section class="container hub-group" aria-labelledby="g-muni">
+      <div class="hub-group-head"><span class="stat-icon"><i data-icon="chart"></i></span><div><h2 id="g-muni">البلدية</h2><p>لوحات داكنة حديثة لغرفة المتابعة.</p></div></div>
+      <div class="grid grid-3">
+        <a class="card card-link hub-card" href="municipality/index.html"><span class="hub-tag">11</span><h3>لوحة المؤشرات</h3><p>الخريطة، التنبيهات المبكرة، ترتيب المخاطر.</p><span class="path">/municipality/</span></a>
+        <a class="card card-link hub-card" href="municipality/project.html?id=PRJ-2F9A"><span class="hub-tag">12</span><h3>ملف المشروع الداخلي</h3><p>مقارنة المقاول بالمفتش، منحنى الإنجاز، السجل.</p><span class="path">/municipality/project.html?id=…</span></a>
+        <a class="card card-link hub-card" href="municipality/reports.html"><span class="hub-tag">13</span><h3>بلاغات المواطنين</h3><p>فرز البلاغات وإسنادها ومتابعتها.</p><span class="path">/municipality/reports.html</span></a>
+      </div>
+    </section>
+
+    <section class="container hub-group" aria-labelledby="g-ministry">
+      <div class="hub-group-head"><span class="stat-icon"><i data-icon="map"></i></span><div><h2 id="g-ministry">الوزارة</h2><p>الصورة الوطنية والمقارنة بين المناطق.</p></div></div>
+      <div class="grid grid-3">
+        <a class="card card-link hub-card" href="ministry/index.html"><span class="hub-tag">14</span><h3>المؤشرات الوطنية</h3><p>خريطة المناطق، الإنفاق مقابل الإنجاز، أكثر المقاولين تعثراً.</p><span class="path">/ministry/</span></a>
+        <a class="card card-link hub-card" href="ministry/reports.html"><span class="hub-tag">15</span><h3>التقارير</h3><p>منشئ تقارير وقوالب جاهزة وتصدير.</p><span class="path">/ministry/reports.html</span></a>
+      </div>
+    </section>
+
+    <section class="container hub-group" aria-labelledby="g-admin">
+      <div class="hub-group-head"><span class="stat-icon danger"><i data-icon="shield"></i></span><div><h2 id="g-admin">مدير النظام</h2><p>المستخدمون والمشاريع واللوحات والإعدادات.</p></div></div>
+      <div class="grid grid-3">
+        <a class="card card-link hub-card" href="admin/users.html"><span class="hub-tag">16</span><h3>المستخدمون والصلاحيات</h3><p>الأدوار، الجهات، مصفوفة الصلاحيات.</p><span class="path">/admin/users.html</span></a>
+        <a class="card card-link hub-card" href="admin/new-project.html"><span class="hub-tag">17</span><h3>مشروع جديد ولوحة QR</h3><p>بيانات المشروع ومعاينة اللوحة الميدانية للطباعة.</p><span class="path">/admin/new-project.html</span></a>
+        <a class="card card-link hub-card" href="admin/settings.html"><span class="hub-tag">18</span><h3>الإعدادات</h3><p>قواعد التنبيه المبكر، الهوية، الإشعارات.</p><span class="path">/admin/settings.html</span></a>
+      </div>
+    </section>
+
+    <section class="container hub-group" aria-labelledby="g-study">
+      <div class="hub-group-head"><span class="stat-icon warn"><i data-icon="layers"></i></span><div><h2 id="g-study">دراسة الفكرة</h2><p>صفحات للنقاش مع الفريق، وليست جزءاً من المنتج.</p></div></div>
+      <div class="grid grid-4">
+        <a class="card card-link hub-card" href="study/sitemap.html"><span class="hub-tag">19</span><h3>خريطة الصفحات</h3><p>شجرة الصفحات ورحلة كل مستخدم.</p></a>
+        <a class="card card-link hub-card" href="study/design-system.html"><span class="hub-tag">20</span><h3>نظام التصميم</h3><p>الألوان، الخطوط، المكونات.</p></a>
+        <a class="card card-link hub-card" href="study/architecture.html"><span class="hub-tag">21</span><h3>المسارات والبيانات</h3><p>المسارات المتوقعة ونموذج البيانات والبنية.</p></a>
+        <a class="card card-link hub-card" href="study/roadmap.html"><span class="hub-tag">22</span><h3>المراحل والمخاطر</h3><p>خطة التنفيذ، المخاطر، الأسئلة المفتوحة.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/layout.js"></script>
+</body>
+</html>

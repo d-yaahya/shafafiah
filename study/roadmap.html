@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>المراحل والمخاطر — دراسة الفكرة — شفافية</title>
+  <meta name="description" content="مراحل تنفيذ منظومة شفافية المشاريع، والمخاطر، ومؤشرات النجاح، والأسئلة المفتوحة للنقاش.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="study" data-root="../" data-page="roadmap">
+  <main id="main" class="page">
+    <div class="container stack" style="--gap:28px">
+      <header class="page-head" style="margin:0">
+        <div>
+          <span class="eyebrow">دراسة الفكرة · 4 من 4</span>
+          <h1 style="margin-block-start:10px">المراحل والمخاطر والأسئلة المفتوحة</h1>
+          <p>مقترح للنقاش، وليس خطة نهائية. المدد تقديرية وتعتمد على حجم الفريق.</p>
+        </div>
+      </header>
+
+      <nav aria-label="أقسام الصفحة"><ul class="toc">
+        <li><a href="#phases">المراحل</a></li><li><a href="#kpi">مؤشرات النجاح</a></li><li><a href="#risks">المخاطر</a></li><li><a href="#questions">أسئلة للفريق</a></li>
+      </ul></nav>
+
+      <section id="phases" aria-labelledby="h-ph">
+        <h2 id="h-ph" class="card-title" style="font-size:var(--text-xl);margin-block-end:16px">المراحل</h2>
+        <div class="grid grid-2">
+          <article class="card phase now"><div class="cluster between"><h3>المرحلة 0: النموذج التجريبي</h3><span class="pill pill-warning">الآن</span></div>
+            <p class="small muted" style="margin-block:6px 10px">صفحات ثابتة على GitHub Pages لاستعراض الفكرة ومناقشتها.</p>
+            <ul class="small" style="padding-inline-start:18px;display:grid;gap:4px"><li>18 صفحة منتج و4 صفحات دراسة</li><li>جمع ملاحظات الفريق والجهات المحتملة</li><li>تثبيت النطاق ونموذج البيانات</li></ul></article>
+
+          <article class="card phase next"><div class="cluster between"><h3>المرحلة 1: تجربة في بلدية واحدة</h3><span class="pill pill-primary">8–12 أسبوعاً</span></div>
+            <p class="small muted" style="margin-block:6px 10px">Next.js + Supabase + Vercel على نطاق محدود (~50 مشروعاً).</p>
+            <ul class="small" style="padding-inline-start:18px;display:grid;gap:4px"><li>صفحة المشروع العامة ورمز QR</li><li>تقرير المقاول وتقييم المفتش</li><li>لوحة البلدية والبلاغات</li><li>قواعد تنبيه بسيطة ثابتة</li></ul></article>
+
+          <article class="card phase"><div class="cluster between"><h3>المرحلة 2: التوسع</h3><span class="pill plain">3–4 أشهر</span></div>
+            <p class="small muted" style="margin-block:6px 10px">عدة بلديات ولوحة الوزارة.</p>
+            <ul class="small" style="padding-inline-start:18px;display:grid;gap:4px"><li>العمل دون اتصال للمفتش (PWA)</li><li>الهوية الرقمية الوطنية والرسائل النصية</li><li>التقارير والتصدير</li><li>طلبات التمديد ومسار الاعتماد</li></ul></article>
+
+          <article class="card phase"><div class="cluster between"><h3>المرحلة 3: النطاق الوطني</h3><span class="pill plain">لاحقاً</span></div>
+            <p class="small muted" style="margin-block:6px 10px">كل المناطق والتكاملات.</p>
+            <ul class="small" style="padding-inline-start:18px;display:grid;gap:4px"><li>نموذج تنبؤ بالتعثر يتعلم من البيانات</li><li>التكامل مع منصة العقود والمشتريات</li><li>البيانات المفتوحة</li><li>مؤشر موثوقية المقاول في الترسية</li></ul></article>
+        </div>
+      </section>
+
+      <section id="kpi" aria-labelledby="h-kpi">
+        <h2 id="h-kpi" class="card-title" style="font-size:var(--text-xl);margin-block-end:16px">كيف نعرف أن المنظومة نجحت؟</h2>
+        <div class="grid grid-4">
+          <div class="card stat"><span class="stat-label">انخفاض المشاريع المتأخرة</span><span class="stat-value">−20%</span><span class="stat-delta muted">في نطاق التجربة خلال عام</span></div>
+          <div class="card stat"><span class="stat-label">فجوة التصريح</span><span class="stat-value">&lt; 2</span><span class="stat-delta muted">نقطة في المتوسط</span></div>
+          <div class="card stat"><span class="stat-label">البلاغات ضمن المهلة</span><span class="stat-value">90%</span><span class="stat-delta muted">من البلاغات</span></div>
+          <div class="card stat"><span class="stat-label">التنبيه المبكر</span><span class="stat-value">8 أسابيع</span><span class="stat-delta muted">قبل التعثر الفعلي</span></div>
+        </div>
+      </section>
+
+      <section id="risks" aria-labelledby="h-risk">
+        <h2 id="h-risk" class="card-title" style="font-size:var(--text-xl);margin-block-end:16px">المخاطر</h2>
+        <div class="grid grid-main-side" style="align-items:start">
+          <div class="card card-flush"><div class="table-wrap"><table class="table">
+            <thead><tr><th scope="col">الخطر</th><th scope="col">الأثر</th><th scope="col">الاحتمال</th><th scope="col">المعالجة</th></tr></thead>
+            <tbody>
+              <tr><td><b>مقاومة المقاولين</b> لنشر أرقامهم</td><td><span class="pill pill-danger">عالٍ</span></td><td><span class="pill pill-danger">عالٍ</span></td><td class="small">إلزام تعاقدي في العقود الجديدة، ومؤشر موثوقية يكافئ الدقة</td></tr>
+              <tr><td><b>رقم المفتش غير دقيق</b> أو متحيز</td><td><span class="pill pill-danger">عالٍ</span></td><td><span class="pill pill-warning">متوسط</span></td><td class="small">تقييم مستقل دون رؤية رقم المقاول، وتدوير المفتشين، وتدقيق عشوائي</td></tr>
+              <tr><td><b>صور مزيفة</b> أو قديمة</td><td><span class="pill pill-warning">متوسط</span></td><td><span class="pill pill-warning">متوسط</span></td><td class="small">الكاميرا فقط، والتحقق من الموقع والوقت وحدود المشروع</td></tr>
+              <tr><td><b>بلاغات كيدية</b> أو متكررة</td><td><span class="pill pill-warning">متوسط</span></td><td><span class="pill pill-danger">عالٍ</span></td><td class="small">التحقق برقم الجوال، وحد يومي، ودمج البلاغات المتشابهة</td></tr>
+              <tr><td><b>سوء فهم احتمال التعثر</b> لدى العموم</td><td><span class="pill pill-warning">متوسط</span></td><td><span class="pill pill-warning">متوسط</span></td><td class="small">إبقاؤه داخلياً في المرحلة الأولى</td></tr>
+              <tr><td><b>تخريب اللوحات</b> الميدانية</td><td><span class="pill pill-success">منخفض</span></td><td><span class="pill pill-warning">متوسط</span></td><td class="small">رابط قصير مطبوع مع الرمز، ومسؤولية المقاول عن سلامة اللوحة</td></tr>
+              <tr><td><b>تكلفة تخزين الصور</b></td><td><span class="pill pill-warning">متوسط</span></td><td><span class="pill pill-danger">عالٍ</span></td><td class="small">ضغط الصور عند الرفع، وأرشفة بعد التسليم</td></tr>
+            </tbody>
+          </table></div></div>
+
+          <div class="card"><h3 class="card-title" style="margin-block-end:12px">مصفوفة المخاطر</h3>
+            <div class="risk-matrix" aria-hidden="true">
+              <div class="h">الأثر ↓ / الاحتمال ←</div><div class="h">منخفض</div><div class="h">متوسط</div><div class="h">عالٍ</div>
+              <div class="h">عالٍ</div><div class="rm-2"></div><div class="rm-3">المفتش</div><div class="rm-3">المقاولون</div>
+              <div class="h">متوسط</div><div class="rm-1"></div><div class="rm-2">الصور · فهم التعثر</div><div class="rm-3">البلاغات · التخزين</div>
+              <div class="h">منخفض</div><div class="rm-1"></div><div class="rm-1">اللوحات</div><div class="rm-2"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="questions" class="card" aria-labelledby="h-q" style="background:var(--c-accent-soft);border-color:transparent">
+        <h2 id="h-q" class="card-title" style="font-size:var(--text-xl);margin-block-end:12px">أسئلة مفتوحة للفريق</h2>
+        <ol class="journey">
+          <li><span><b>من الجهة المشغلة؟</b> وزارة، أم بلدية رائدة، أم جهة مستقلة؟ هذا يحدد من يملك البيانات ومن يتحمل التكلفة.</span></li>
+          <li><span><b>أي بلدية للتجربة؟</b> وكم مشروعاً، وما المدة؟</span></li>
+          <li><span><b>هل نعرض نسبة المقاول للعموم</b> أم الرقم المعتمد فقط؟</span></li>
+          <li><span><b>هل نعرض احتمال التعثر للمواطن؟</b></span></li>
+          <li><span><b>من يدفع ثمن اللوحات؟</b> المقاول ضمن العقد، أم الجهة المالكة؟</span></li>
+          <li><span><b>كيف نلزم المقاولين؟</b> بند في العقود الجديدة فقط، أم المشاريع القائمة أيضاً؟</span></li>
+          <li><span><b>متطلبات الاستضافة:</b> هل يلزم أن تكون البيانات داخل المملكة؟</span></li>
+          <li><span><b>هل نحتاج تطبيقاً للجوال</b> أم يكفي موقع ويب يعمل كتطبيق (PWA)؟</span></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+</body>
+</html>

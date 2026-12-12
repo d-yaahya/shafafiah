@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>المسارات والبيانات — دراسة الفكرة — شفافية</title>
+  <meta name="description" content="المسارات المتوقعة عند التحويل إلى Next.js، ونقاط الخدمة، ونموذج البيانات، وقرار المركزية.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="study" data-root="../" data-page="architecture">
+  <main id="main" class="page">
+    <div class="container stack" style="--gap:28px">
+      <header class="page-head" style="margin:0">
+        <div>
+          <span class="eyebrow">دراسة الفكرة · 3 من 4</span>
+          <h1 style="margin-block-start:10px">المسارات والبيانات</h1>
+          <p>تقدير لما ستحتاجه المرحلة القادمة (Next.js + Supabase + Vercel). لا شيء من هذا مبني الآن؛ الهدف أن نعرف الحجم قبل أن نبدأ.</p>
+        </div>
+      </header>
+
+      <section class="grid grid-4" aria-label="الحجم المتوقع">
+        <div class="card stat"><span class="stat-icon"><i data-icon="route"></i></span><span class="stat-label">مسارات صفحات</span><span class="stat-value">18</span><span class="stat-delta muted">5 عامة + 13 محمية</span></div>
+        <div class="card stat"><span class="stat-icon info"><i data-icon="send"></i></span><span class="stat-label">نقاط خدمة (API)</span><span class="stat-value">~24</span><span class="stat-delta muted">+ 3 مهام مجدولة</span></div>
+        <div class="card stat"><span class="stat-icon warn"><i data-icon="database"></i></span><span class="stat-label">جداول بيانات</span><span class="stat-value">15</span><span class="stat-delta muted">قاعدة واحدة مركزية</span></div>
+        <div class="card stat"><span class="stat-icon danger"><i data-icon="shield"></i></span><span class="stat-label">أدوار</span><span class="stat-value">6</span><span class="stat-delta muted">صلاحيات حسب الجهة</span></div>
+      </section>
+
+      <nav aria-label="أقسام الصفحة"><ul class="toc">
+        <li><a href="#central">قرار المركزية</a></li><li><a href="#arch">البنية</a></li><li><a href="#routes">مسارات الصفحات</a></li>
+        <li><a href="#api">نقاط الخدمة</a></li><li><a href="#model">نموذج البيانات</a></li><li><a href="#scale">الحجم والتكلفة</a></li>
+      </ul></nav>
+
+      <section id="central" class="card" aria-labelledby="h-central">
+        <h2 id="h-central" class="card-title" style="font-size:var(--text-xl);margin-block-end:12px">قرار المركزية: قاعدة واحدة أم قاعدة لكل جهة؟</h2>
+        <div class="grid grid-2">
+          <div class="card" style="box-shadow:none;border-color:var(--c-primary)">
+            <div class="cluster between" style="margin-block-end:8px"><h3 class="card-title">قاعدة مركزية واحدة</h3><span class="pill pill-success">نوصي به</span></div>
+            <ul class="small" style="padding-inline-start:18px;display:grid;gap:4px">
+              <li>رقم واحد للمشروع يراه الجميع، وهذا جوهر الفكرة.</li>
+              <li>عزل البيانات بين الجهات عبر صلاحيات الصفوف (Row Level Security).</li>
+              <li>المؤشرات الوطنية تُحسب مباشرة دون تجميع من مصادر متعددة.</li>
+              <li>تشغيل وصيانة وتكلفة أقل.</li>
+            </ul>
+          </div>
+          <div class="card" style="box-shadow:none">
+            <div class="cluster between" style="margin-block-end:8px"><h3 class="card-title">قاعدة لكل بلدية</h3><span class="pill plain">بديل</span></div>
+            <ul class="small" style="padding-inline-start:18px;display:grid;gap:4px">
+              <li>استقلالية أكبر لكل جهة، وقد تطلبها بعض الجهات.</li>
+              <li>تحتاج طبقة مزامنة لتجميع المؤشرات الوطنية.</li>
+              <li>خطر اختلاف الأرقام بين المصادر، وهو عكس هدف الشفافية.</li>
+              <li>تكلفة تشغيل مضاعفة.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="small muted" style="margin-block-start:12px">سؤال للنقاش: هل توجد متطلبات تنظيمية لاستضافة البيانات داخل المملكة؟ إن وُجدت فقد يؤثر ذلك على اختيار مزود الاستضافة لا على قرار المركزية نفسه.</p>
+      </section>
+
+      <section id="arch" aria-labelledby="h-arch">
+        <h2 id="h-arch" class="card-title" style="font-size:var(--text-xl);margin-block-end:14px">البنية المقترحة</h2>
+        <div class="arch">
+          <div class="arch-layer"><h3>الواجهات</h3><div class="cluster"><span class="arch-node">صفحة المشروع العامة (QR)</span><span class="arch-node">لوحات الجهات</span><span class="arch-node alt">تطبيق المفتش (PWA يعمل دون اتصال)</span></div></div>
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+          <div class="arch-layer"><h3>Next.js على Vercel</h3><div class="cluster"><span class="arch-node">صفحات عامة مخزنة مؤقتاً (ISR)</span><span class="arch-node">صفحات محمية (SSR)</span><span class="arch-node">نقاط الخدمة (Route Handlers)</span><span class="arch-node alt">مهام مجدولة (Cron)</span></div></div>
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+          <div class="arch-layer"><h3>Supabase — المصدر المركزي</h3><div class="cluster"><span class="arch-node">PostgreSQL + PostGIS</span><span class="arch-node">المصادقة</span><span class="arch-node">صلاحيات الصفوف (RLS)</span><span class="arch-node">تخزين الصور</span><span class="arch-node alt">Edge Functions</span></div></div>
+          <div class="arch-arrow" aria-hidden="true">↕</div>
+          <div class="arch-layer"><h3>تكاملات خارجية (لاحقاً)</h3><div class="cluster"><span class="arch-node ext">الهوية الرقمية الوطنية</span><span class="arch-node ext">منصة العقود والمشتريات</span><span class="arch-node ext">الخرائط</span><span class="arch-node ext">الرسائل النصية</span></div></div>
+        </div>
+      </section>
+
+      <section id="routes" class="card card-flush" aria-labelledby="h-routes">
+        <div class="card-head"><h2 id="h-routes" class="card-title" style="font-size:var(--text-xl)">مسارات الصفحات (18)</h2><span class="xs muted">ISR = صفحة مخزنة تتحدث دورياً · SSR = تُبنى لكل طلب</span></div>
+        <div class="table-wrap"><table class="table">
+          <thead><tr><th scope="col">المسار</th><th scope="col">الصفحة</th><th scope="col">الوصول</th><th scope="col">البناء</th><th scope="col">في النموذج</th></tr></thead>
+          <tbody id="routes-rows"></tbody>
+        </table></div>
+      </section>
+
+      <section id="api" class="card card-flush" aria-labelledby="h-api">
+        <div class="card-head"><h2 id="h-api" class="card-title" style="font-size:var(--text-xl)">نقاط الخدمة والمهام المجدولة</h2><span class="xs muted">كثير من القراءات تتم مباشرة من Supabase بصلاحيات الصفوف</span></div>
+        <div class="table-wrap"><table class="table">
+          <thead><tr><th scope="col">الطريقة</th><th scope="col">المسار</th><th scope="col">الغرض</th><th scope="col">من يستخدمها</th></tr></thead>
+          <tbody id="api-rows"></tbody>
+        </table></div>
+      </section>
+
+      <section id="model" aria-labelledby="h-model">
+        <h2 id="h-model" class="card-title" style="font-size:var(--text-xl);margin-block-end:14px">نموذج البيانات (15 جدولاً)</h2>
+        <div class="grid grid-3" id="tables"></div>
+      </section>
+
+      <section id="scale" class="card" aria-labelledby="h-scale">
+        <h2 id="h-scale" class="card-title" style="font-size:var(--text-xl);margin-block-end:12px">الحجم المتوقع (تقدير أولي للنقاش)</h2>
+        <div class="table-wrap"><table class="table">
+          <thead><tr><th scope="col">العنصر</th><th scope="col">التجربة (بلدية واحدة)</th><th scope="col">وطنياً</th><th scope="col">ملاحظة</th></tr></thead>
+          <tbody>
+            <tr><td>المشاريع</td><td class="num">~50</td><td class="num">~2,000</td><td>حسب أرقام النموذج</td></tr>
+            <tr><td>مستخدمو الجهات</td><td class="num">~60</td><td class="num">~2,500</td><td>مقاولون ومفتشون وموظفون</td></tr>
+            <tr><td>زيارات صفحات المشاريع</td><td class="num">~5 آلاف/شهر</td><td class="num">~1 مليون/شهر</td><td>تخزين مؤقت للصفحات العامة يقلل الحمل</td></tr>
+            <tr><td>الصور</td><td class="num">~1,500/شهر</td><td class="num">~60 ألف/شهر</td><td><b>أكبر بند تكلفة</b>: ضغط الصور وسياسة أرشفة</td></tr>
+            <tr><td>البلاغات</td><td class="num">~100/شهر</td><td class="num">~4,000/شهر</td><td>تحتاج حماية من الإساءة</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var R = [
+        ['/', 'الرئيسية', 'عام', 'ISR', 'site/home.html'],
+        ['/projects', 'دليل المشاريع', 'عام', 'ISR', 'site/projects.html'],
+        ['/p/[id]', 'صفحة المشروع (هدف QR، رابط قصير)', 'عام', 'ISR · 5 دقائق', 'site/project.html?id=PRJ-2F9A'],
+        ['/report', 'رفع بلاغ', 'عام', 'عميل', 'site/report.html'],
+        ['/login', 'تسجيل الدخول', 'عام', 'SSR', 'site/login.html'],
+        ['/contractor', 'لوحة مشاريعي', 'مقاول', 'SSR', 'contractor/index.html'],
+        ['/contractor/reports/new', 'تقرير أسبوعي', 'مقاول', 'SSR', 'contractor/report.html'],
+        ['/contractor/extensions/new', 'طلب تمديد', 'مقاول', 'SSR', 'contractor/extension.html'],
+        ['/inspector', 'مهام اليوم', 'مفتش', 'PWA', 'inspector/index.html'],
+        ['/inspector/tasks/[id]', 'تقييم ميداني', 'مفتش', 'PWA · دون اتصال', 'inspector/inspection.html'],
+        ['/municipality', 'لوحة المؤشرات', 'بلدية', 'SSR', 'municipality/index.html'],
+        ['/municipality/projects/[id]', 'ملف مشروع', 'بلدية', 'SSR', 'municipality/project.html'],
+        ['/municipality/reports', 'البلاغات', 'بلدية', 'SSR', 'municipality/reports.html'],
+        ['/ministry', 'المؤشرات الوطنية', 'وزارة', 'SSR', 'ministry/index.html'],
+        ['/ministry/reports', 'التقارير', 'وزارة', 'SSR', 'ministry/reports.html'],
+        ['/admin/users', 'المستخدمون', 'مدير', 'SSR', 'admin/users.html'],
+        ['/admin/projects/new', 'مشروع جديد ولوحة', 'مدير', 'SSR', 'admin/new-project.html'],
+        ['/admin/settings', 'الإعدادات', 'مدير', 'SSR', 'admin/settings.html']
+      ];
+      UI.mount('#routes-rows', R.map(function (r) {
+        return '<tr><td><code class="ltr">' + r[0] + '</code></td><td>' + r[1] + '</td><td>' + (r[2] === 'عام' ? '<span class="pill pill-success">عام</span>' : '<span class="pill pill-primary plain">' + r[2] + '</span>') + '</td><td class="small">' + r[3] + '</td><td><a href="../' + r[4] + '">معاينة</a></td></tr>';
+      }).join(''));
+
+      var A = [
+        ['GET', '/api/public/projects', 'بحث وتصفية المشاريع', 'الجميع'],
+        ['GET', '/api/public/projects/[id]', 'بيانات صفحة المشروع', 'الجميع'],
+        ['POST', '/api/public/reports', 'رفع بلاغ (مع حماية من الإساءة)', 'المواطن'],
+        ['GET', '/api/public/reports/[code]', 'متابعة حالة البلاغ', 'المواطن'],
+        ['POST', '/api/progress-reports', 'تقرير الإنجاز الأسبوعي', 'مقاول'],
+        ['POST', '/api/extensions', 'طلب تمديد', 'مقاول'],
+        ['PATCH', '/api/extensions/[id]', 'اعتماد أو رفض التمديد', 'استشاري، بلدية'],
+        ['GET', '/api/inspector/tasks', 'مهام اليوم وبيانات العمل دون اتصال', 'مفتش'],
+        ['POST', '/api/inspections', 'حفظ التقييم الميداني', 'مفتش'],
+        ['POST', '/api/uploads/sign', 'رابط رفع صورة موقّع + تحقق الموقع والوقت', 'مقاول، مفتش، مواطن'],
+        ['POST', '/api/sync', 'رفع دفعة محفوظة دون اتصال', 'مفتش'],
+        ['POST', '/api/inspections/assign', 'إسناد زيارات تفتيش', 'بلدية'],
+        ['PATCH', '/api/reports/[id]', 'تحديث حالة البلاغ والرد', 'بلدية'],
+        ['POST', '/api/warnings/[project]', 'إنذار رسمي للمقاول', 'بلدية'],
+        ['GET', '/api/dashboards/municipality', 'مؤشرات النطاق', 'بلدية'],
+        ['GET', '/api/dashboards/national', 'المؤشرات الوطنية', 'وزارة'],
+        ['POST', '/api/exports', 'إنشاء تقرير PDF / Excel / CSV', 'بلدية، وزارة'],
+        ['GET', '/api/open-data.csv', 'البيانات المفتوحة', 'الجميع'],
+        ['POST', '/api/admin/invitations', 'دعوة مستخدم', 'مدير'],
+        ['PATCH', '/api/admin/users/[id]', 'تعديل أو إيقاف مستخدم', 'مدير'],
+        ['POST', '/api/admin/projects', 'إنشاء مشروع وتوليد المعرّف', 'مدير'],
+        ['GET', '/api/admin/projects/[id]/board.pdf', 'ملف طباعة اللوحة', 'مدير'],
+        ['PATCH', '/api/admin/settings', 'قواعد التنبيه والمهل', 'مدير'],
+        ['GET', '/api/notifications', 'إشعارات المستخدم', 'كل الجهات'],
+        ['CRON', 'كل ليلة', 'حساب احتمال التعثر لكل مشروع', 'النظام'],
+        ['CRON', 'كل ساعة', 'تصعيد البلاغات المتجاوزة للمهلة', 'النظام'],
+        ['CRON', 'كل أسبوع', 'تذكير المقاولين بالتقارير المستحقة', 'النظام']
+      ];
+      var tone = { GET: 'info', POST: 'success', PATCH: 'warning', CRON: 'primary' };
+      UI.mount('#api-rows', A.map(function (a) {
+        return '<tr><td><span class="pill plain pill-' + tone[a[0]] + ' mono">' + a[0] + '</span></td><td><code class="ltr">' + a[1] + '</code></td><td>' + a[2] + '</td><td class="small">' + a[3] + '</td></tr>';
+      }).join(''));
+
+      var T = [
+        ['organizations', 'الجهات', 'النوع (وزارة/بلدية/مقاول/استشاري)، المنطقة'],
+        ['profiles', 'المستخدمون', 'الجهة، الدور، الجوال، التحقق الثنائي'],
+        ['projects', 'المشاريع', 'المعرّف، الأطراف، القيمة، التواريخ، حدود الموقع (PostGIS)'],
+        ['milestones', 'المراحل', 'الاسم، الوزن، الترتيب'],
+        ['progress_reports', 'تقارير المقاول', 'الأسبوع، النسبة لكل مرحلة، الموارد، العوائق'],
+        ['inspection_tasks', 'مهام التفتيش', 'المفتش، الموعد، النوع، الأولوية'],
+        ['inspections', 'التقييمات', 'الحضور (موقع/وقت)، النسبة لكل مرحلة، قائمة التحقق'],
+        ['photos', 'الصور', 'المصدر، الموقع، وقت الالتقاط، نتيجة التحقق'],
+        ['citizen_reports', 'البلاغات', 'رقم المتابعة، النوع، الحالة، المهلة، الرد العام'],
+        ['extension_requests', 'التمديدات', 'المدة، السبب، الأثر المالي، مسار الاعتماد'],
+        ['risk_scores', 'احتمال التعثر', 'النتيجة والعوامل لكل يوم (سجل تاريخي)'],
+        ['warnings', 'الإنذارات', 'الإجراءات الرسمية على المقاول'],
+        ['notifications', 'الإشعارات', 'المستلم، القناة، الحالة'],
+        ['settings', 'الإعدادات', 'الحدود والمهل والأوزان'],
+        ['audit_log', 'سجل التدقيق', 'إلحاق فقط: من فعل ماذا ومتى، القيمة قبل وبعد']
+      ];
+      UI.mount('#tables', T.map(function (t) {
+        return '<article class="card"><div class="cluster between" style="margin-block-end:6px"><h3 class="card-title">' + t[1] + '</h3><code class="xs muted ltr">' + t[0] + '</code></div><p class="small muted">' + t[2] + '</p></article>';
+      }).join(''));
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>طلب تمديد — المقاول — شفافية</title>
+  <meta name="description" content="نموذج طلب تمديد مدة المشروع ومسار اعتماده.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="app" data-role="contractor" data-root="../" data-page="c-ext">
+  <main id="main">
+    <header class="page-head">
+      <div>
+        <h1>طلب تمديد مدة المشروع</h1>
+        <p>التمديد المعتمد يغيّر موعد التسليم المعلن، ويظهر سببه للعموم في صفحة المشروع.</p>
+      </div>
+    </header>
+
+    <div class="grid grid-main-side">
+      <form class="card form" data-demo="قُدّم طلب التمديد وأُحيل إلى الاستشاري المشرف" data-next="contractor/index.html">
+        <div class="field">
+          <label for="project">المشروع</label>
+          <select class="select" id="project"></select>
+        </div>
+
+        <div class="grid grid-2" style="--gap:14px">
+          <div class="field">
+            <label for="days">مدة التمديد المطلوبة (يوم)</label>
+            <input class="input" id="days" type="number" inputmode="numeric" min="1" max="365" value="45" required>
+          </div>
+          <div class="field">
+            <span class="label">موعد التسليم الجديد</span>
+            <div class="input" style="background:var(--c-surface-2);display:flex;align-items:center" id="new-end" aria-live="polite">—</div>
+            <span class="hint" id="old-end"></span>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>سبب التمديد</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="reason" checked><span>تأخر توريد المواد</span></label>
+            <label class="choice"><input type="radio" name="reason"><span>أوامر تغيير من المالك</span></label>
+            <label class="choice"><input type="radio" name="reason"><span>نقل خدمات قائمة</span></label>
+            <label class="choice"><input type="radio" name="reason"><span>تأخر التصاريح</span></label>
+            <label class="choice"><input type="radio" name="reason"><span>ظروف قاهرة</span></label>
+            <label class="choice"><input type="radio" name="reason"><span>أخرى</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="why">المبررات التفصيلية</label>
+          <textarea class="textarea" id="why" required>تأخر المورد المعتمد في توريد حديد التسليح لأعمال الجسر 38 يوماً عن الموعد التعاقدي، مع إرفاق مراسلات المورد وأوامر الشراء.</textarea>
+        </div>
+
+        <fieldset>
+          <legend>الأثر على التكلفة</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="cost" checked><span>بدون تكلفة إضافية</span></label>
+            <label class="choice"><input type="radio" name="cost"><span>يتطلب تعويضاً مالياً</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <span class="label">المستندات الداعمة</span>
+          <label class="upload" for="docs"><i data-icon="file" class="i-lg"></i><strong>أرفق المراسلات والجدول الزمني المحدّث</strong><span class="xs">PDF أو صور، حتى 20 ميجابايت</span></label>
+          <input class="sr-only" id="docs" type="file" multiple>
+          <ul class="list small">
+            <li><i data-icon="file" class="i-sm"></i><span class="list-body">مراسلات المورد.pdf</span><span class="muted xs">1.2 م.ب</span></li>
+            <li><i data-icon="file" class="i-sm"></i><span class="list-body">الجدول الزمني المحدث.pdf</span><span class="muted xs">640 ك.ب</span></li>
+          </ul>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg" type="submit"><i data-icon="send"></i> تقديم الطلب</button>
+          <a class="btn btn-ghost btn-lg" href="index.html">إلغاء</a>
+        </div>
+      </form>
+
+      <aside class="stack" style="--gap:16px">
+        <section class="card" aria-labelledby="h-path">
+          <h2 class="card-title" id="h-path" style="margin-block-end:14px">مسار الاعتماد</h2>
+          <ol class="timeline small">
+            <li class="current"><b>المقاول</b><div class="xs muted">تقديم الطلب والمستندات</div></li>
+            <li><b>الاستشاري المشرف</b><div class="xs muted">التحقق الفني · 5 أيام عمل</div></li>
+            <li><b>البلدية</b><div class="xs muted">الاعتماد · 5 أيام عمل</div></li>
+            <li><b>الوزارة</b><div class="xs muted">فقط إذا تجاوز إجمالي التمديد 90 يوماً</div></li>
+          </ol>
+        </section>
+        <div class="notice">
+          <i data-icon="eye"></i>
+          <div class="small"><strong>ما يراه المواطن</strong>بعد الاعتماد: «مُدِّد موعد التسليم 45 يوماً بسبب تأخر توريد المواد». لا تظهر المستندات.</div>
+        </div>
+        <section class="card" aria-labelledby="h-prev">
+          <h2 class="card-title" id="h-prev" style="margin-block-end:6px">طلبات سابقة</h2>
+          <ul class="list small">
+            <li><div class="list-body"><div class="list-title">PRJ-5A42 · 45 يوماً</div><div class="xs muted">2 ديسمبر 2026</div></div><span class="pill pill-warning">قيد المراجعة</span></li>
+            <li><div class="list-body"><div class="list-title">PRJ-2F9A · 30 يوماً</div><div class="xs muted">14 مايو 2026</div></div><span class="pill pill-success">معتمد</span></li>
+            <li><div class="list-body"><div class="list-title">PRJ-2F9A · 60 يوماً</div><div class="xs muted">2 فبراير 2026</div></div><span class="pill pill-danger">مرفوض</span></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var D = DATA, mine = D.byContractor(D.CONTRACTOR);
+      var sel = document.getElementById('project'), days = document.getElementById('days');
+      sel.innerHTML = mine.map(function (p) { return '<option value="' + p.id + '"' + (p.id === 'PRJ-5A42' ? ' selected' : '') + '>' + p.name + ' (' + p.id + ')</option>'; }).join('');
+      function update() {
+        var p = D.project(sel.value);
+        var d = new Date(p.end); d.setDate(d.getDate() + (parseInt(days.value, 10) || 0));
+        document.getElementById('new-end').textContent = D.date(d.toISOString().slice(0, 10));
+        document.getElementById('old-end').textContent = 'الموعد الحالي: ' + D.date(p.end);
+      }
+      sel.addEventListener('change', update);
+      days.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</body>
+</html>

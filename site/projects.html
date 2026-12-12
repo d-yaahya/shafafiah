@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دليل المشاريع — شفافية</title>
+  <meta name="description" content="ابحث عن المشاريع الحكومية في منطقتك واطلع على نسب إنجازها.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="site" data-root="../" data-page="projects">
+  <main id="main" class="page">
+    <div class="container">
+      <header class="page-head">
+        <div>
+          <nav aria-label="مسار التنقل"><ol class="crumbs"><li><a href="home.html">الرئيسية</a></li><li aria-current="page">دليل المشاريع</li></ol></nav>
+          <h1>دليل المشاريع</h1>
+          <p>كل مشروع حكومي له لوحة في الموقع وصفحة هنا. ابحث بالاسم أو رقم المشروع المكتوب على اللوحة.</p>
+        </div>
+      </header>
+
+      <form class="card" role="search" aria-label="تصفية المشاريع" id="filters" style="margin-block-end:20px">
+        <div class="grid grid-4" style="--gap:14px">
+          <div class="field span-2">
+            <label for="q">بحث</label>
+            <input class="input" id="q" type="search" placeholder="اسم المشروع، الحي، أو رقم مثل PRJ-2F9A" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="region">المنطقة</label>
+            <select class="select" id="region"><option value="">كل المناطق</option></select>
+          </div>
+          <div class="field">
+            <label for="type">نوع المشروع</label>
+            <select class="select" id="type"><option value="">كل الأنواع</option></select>
+          </div>
+        </div>
+        <fieldset style="margin-block-start:14px">
+          <legend>الحالة</legend>
+          <div class="cluster" style="--gap:8px" id="status">
+            <label class="choice"><input type="radio" name="status" value="" checked><span>الكل</span></label>
+            <label class="choice"><input type="radio" name="status" value="on-track"><span>ضمن الخطة</span></label>
+            <label class="choice"><input type="radio" name="status" value="at-risk"><span>معرّض للتأخر</span></label>
+            <label class="choice"><input type="radio" name="status" value="delayed"><span>متأخر</span></label>
+            <label class="choice"><input type="radio" name="status" value="done"><span>مكتمل</span></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="cluster between" style="margin-block-end:14px">
+        <p id="count" class="small muted" aria-live="polite"></p>
+        <label class="cluster small" style="--gap:8px">ترتيب حسب
+          <select class="select" id="sort" style="width:auto">
+            <option value="updated">الأحدث تحديثاً</option>
+            <option value="gap">الأكثر تأخراً عن الخطة</option>
+            <option value="progress">الأعلى إنجازاً</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid grid-3" id="results"></div>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var D = DATA;
+      function uniq(key) { return D.projects.map(function (p) { return p[key]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }); }
+      uniq('region').forEach(function (r) { document.getElementById('region').insertAdjacentHTML('beforeend', '<option>' + r + '</option>'); });
+      uniq('type').forEach(function (t) { document.getElementById('type').insertAdjacentHTML('beforeend', '<option>' + t + '</option>'); });
+
+      function render() {
+        var q = document.getElementById('q').value.trim().toLowerCase();
+        var region = document.getElementById('region').value;
+        var type = document.getElementById('type').value;
+        var status = document.querySelector('input[name=status]:checked').value;
+        var sort = document.getElementById('sort').value;
+        var list = D.projects.filter(function (p) {
+          var hay = (p.name + ' ' + p.district + ' ' + p.city + ' ' + p.id).toLowerCase();
+          return (!q || hay.indexOf(q) > -1) && (!region || p.region === region) && (!type || p.type === type) && (!status || p.status === status);
+        });
+        list.sort(function (a, b) {
+          if (sort === 'gap') return (b.planned - b.actual) - (a.planned - a.actual);
+          if (sort === 'progress') return b.actual - a.actual;
+          return a.updated < b.updated ? 1 : -1;
+        });
+        document.getElementById('count').textContent = 'عدد النتائج: ' + list.length + ' من ' + D.projects.length + ' مشروعاً';
+        UI.mount('#results', list.length
+          ? list.map(function (p) { return UI.projectCard(p, 'project.html?id=' + p.id); }).join('')
+          : '<div class="card span-all" style="text-align:center"><p class="muted">لا توجد مشاريع مطابقة. جرّب تغيير معايير البحث.</p></div>');
+      }
+      document.getElementById('filters').addEventListener('input', render);
+      document.getElementById('filters').addEventListener('submit', function (e) { e.preventDefault(); });
+      document.getElementById('sort').addEventListener('change', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

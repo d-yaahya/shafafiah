@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>المؤشرات الوطنية — الوزارة — شفافية</title>
+  <meta name="description" content="لوحة الوزارة: المؤشرات الوطنية، خريطة المناطق، والمقارنة بين المناطق والمقاولين.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="app" data-role="ministry" data-root="../" data-page="n-dash">
+  <main id="main">
+    <header class="page-head">
+      <div>
+        <h1>المؤشرات الوطنية</h1>
+        <p>صورة موحدة لمشاريع المناطق الـ13، من البيانات الميدانية المعتمدة.</p>
+      </div>
+      <div class="cluster">
+        <label class="sr-only" for="period">الفترة</label>
+        <select class="select" id="period" style="width:auto"><option>الربع الرابع 2026</option><option>الربع الثالث 2026</option><option>عام 2026</option></select>
+        <a class="btn btn-primary" href="reports.html"><i data-icon="download"></i> التقارير</a>
+      </div>
+    </header>
+
+    <section class="grid grid-4" aria-label="المؤشرات الرئيسية" id="kpis" style="margin-block-end:20px"></section>
+
+    <div class="grid grid-side-main" style="margin-block-end:20px">
+      <section class="card" aria-labelledby="h-map">
+        <div class="card-head"><h2 class="card-title" id="h-map">متوسط الإنجاز حسب المنطقة</h2><span class="xs muted">اختر منطقة</span></div>
+        <div id="map"></div>
+      </section>
+      <section class="card" aria-labelledby="h-region" id="region" aria-live="polite"></section>
+    </div>
+
+    <div class="grid grid-2" style="margin-block-end:20px">
+      <section class="card" aria-labelledby="h-rank">
+        <div class="card-head"><h2 class="card-title" id="h-rank">ترتيب المناطق</h2><span class="xs muted">حسب نسبة المشاريع المتأخرة</span></div>
+        <div class="hbars" id="rank"></div>
+      </section>
+      <section class="card" aria-labelledby="h-type">
+        <div class="card-head"><h2 class="card-title" id="h-type">الإنجاز حسب نوع المشروع</h2><span class="xs muted">فعلي مقابل مخطط</span></div>
+        <div class="hbars">
+          <div class="hbar"><span>طرق وجسور</span><div class="progress"><div class="progress-fill warn" style="width:58%"></div><div class="progress-plan" style="inset-inline-start:66%"></div></div><b class="num small">58%</b></div>
+          <div class="hbar"><span>بنية تحتية</span><div class="progress"><div class="progress-fill danger" style="width:51%"></div><div class="progress-plan" style="inset-inline-start:63%"></div></div><b class="num small">51%</b></div>
+          <div class="hbar"><span>تعليم</span><div class="progress"><div class="progress-fill success" style="width:74%"></div><div class="progress-plan" style="inset-inline-start:72%"></div></div><b class="num small">74%</b></div>
+          <div class="hbar"><span>صحة</span><div class="progress"><div class="progress-fill success" style="width:69%"></div><div class="progress-plan" style="inset-inline-start:70%"></div></div><b class="num small">69%</b></div>
+          <div class="hbar"><span>حدائق ومرافق</span><div class="progress"><div class="progress-fill success" style="width:77%"></div><div class="progress-plan" style="inset-inline-start:74%"></div></div><b class="num small">77%</b></div>
+          <div class="hbar"><span>مبانٍ عامة</span><div class="progress"><div class="progress-fill warn" style="width:61%"></div><div class="progress-plan" style="inset-inline-start:65%"></div></div><b class="num small">61%</b></div>
+        </div>
+        <p class="xs muted" style="margin-block-start:10px">العلامة الداكنة = المخطط حتى اليوم.</p>
+      </section>
+    </div>
+
+    <section class="card card-flush" aria-labelledby="h-contractors">
+      <div class="card-head"><h2 class="card-title" id="h-contractors">المقاولون الأعلى خطراً</h2><span class="xs muted">يُستخدم في تأهيل المناقصات القادمة</span></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th scope="col">المقاول</th><th scope="col">المشاريع</th><th scope="col">متأخرة</th><th scope="col">متوسط فجوة التصريح</th><th scope="col">مؤشر الموثوقية</th><th scope="col">الإجراء المقترح</th></tr></thead>
+          <tbody>
+            <tr><td><b>شركة سواحل البناء</b></td><td class="num">23</td><td class="num text-danger">9</td><td class="num">4.1</td><td><span class="pill pill-danger">58</span></td><td>مراجعة الأداء وتعليق الترسية</td></tr>
+            <tr><td><b>شركة النور للطاقة</b></td><td class="num">11</td><td class="num text-danger">4</td><td class="num">3.4</td><td><span class="pill pill-warning">66</span></td><td>خطة معالجة خلال 30 يوماً</td></tr>
+            <tr><td><b>شركة الأفق للإنشاءات</b></td><td class="num">17</td><td class="num text-warning">3</td><td class="num">2.3</td><td><span class="pill pill-success">84</span></td><td>متابعة اعتيادية</td></tr>
+            <tr><td><b>مجموعة الخليج المتحدة</b></td><td class="num">31</td><td class="num">2</td><td class="num">1.2</td><td><span class="pill pill-success">93</span></td><td>متابعة اعتيادية</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var D = DATA, R = D.regions, selected = 'الرياض';
+      var total = 0, w = 0, delayed = 0, budget = 0;
+      R.forEach(function (r) { total += r.projects; w += r.projects * r.progress; delayed += r.delayed; budget += r.budget; });
+
+      function kpi(ic, tone, label, value, sub) { return '<div class="card stat"><span class="stat-icon ' + tone + '">' + icon(ic) + '</span><span class="stat-label">' + label + '</span><span class="stat-value">' + value + '</span><span class="stat-delta ' + (sub[1] || 'muted') + '">' + sub[0] + '</span></div>'; }
+      UI.mount('#kpis',
+        kpi('layers', '', 'المشاريع تحت المتابعة', total.toLocaleString('en-US'), ['في 13 منطقة']) +
+        kpi('chart', 'info', 'متوسط الإنجاز الوطني', Math.round(w / total) + '%', ['−3 نقاط عن الخطة', 'text-danger']) +
+        kpi('alert', 'danger', 'مشاريع متأخرة', delayed, [(delayed / total * 100).toFixed(1) + '% من الإجمالي', 'text-danger']) +
+        kpi('database', 'warn', 'قيمة العقود', budget.toFixed(1) + ' مليار', ['ريال سعودي']));
+
+      function render() {
+        UI.mount('#map', UI.tileMap(R, selected));
+        var r = R.filter(function (x) { return x.name === selected; })[0];
+        var rank = R.slice().sort(function (a, b) { return b.progress - a.progress; }).map(function (x) { return x.name; }).indexOf(r.name) + 1;
+        var local = D.byRegion(r.name);
+        UI.mount('#region',
+          '<div class="card-head"><div><span class="xs muted">المنطقة المختارة</span><h2 class="card-title" id="h-region" style="font-size:var(--text-xl)">' + r.name + '</h2></div><span class="pill pill-primary">الترتيب ' + rank + ' من 13</span></div>' +
+          '<div class="grid grid-2" style="--gap:10px;grid-template-columns:repeat(2,1fr)">' +
+            '<div class="card" style="box-shadow:none;background:var(--c-surface-2)"><div class="stat-label">المشاريع</div><div class="stat-value">' + r.projects + '</div></div>' +
+            '<div class="card" style="box-shadow:none;background:var(--c-surface-2)"><div class="stat-label">متوسط الإنجاز</div><div class="stat-value">' + r.progress + '%</div></div>' +
+            '<div class="card" style="box-shadow:none;background:var(--c-surface-2)"><div class="stat-label">متأخرة</div><div class="stat-value text-danger">' + r.delayed + '</div></div>' +
+            '<div class="card" style="box-shadow:none;background:var(--c-surface-2)"><div class="stat-label">قيمة العقود</div><div class="stat-value">' + r.budget + ' <span class="small muted">مليار</span></div></div>' +
+          '</div>' +
+          '<h3 class="small muted" style="margin-block:18px 8px">أمثلة من مشاريع المنطقة</h3>' +
+          (local.length ? UI.projectsTable(local, function (p) { return '../municipality/project.html?id=' + p.id; }, { noContractor: true }) : '<p class="small muted">لا توجد مشاريع تجريبية لهذه المنطقة في النموذج.</p>'));
+      }
+
+      function pick(el) { var g = el.closest('[data-region]'); if (g) { selected = g.getAttribute('data-region'); render(); var n = document.querySelector('[data-region="' + selected + '"]'); if (n) n.focus(); } }
+      document.getElementById('map').addEventListener('click', function (e) { pick(e.target); });
+      document.getElementById('map').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e.target); } });
+      render();
+
+      UI.mount('#rank', R.slice().sort(function (a, b) { return b.delayed / b.projects - a.delayed / a.projects; }).slice(0, 7).map(function (r) {
+        var pct = Math.round(r.delayed / r.projects * 100);
+        return '<div class="hbar"><span>' + r.name + '</span><div class="progress"><div class="progress-fill ' + (pct >= 15 ? 'danger' : pct >= 11 ? 'warn' : 'success') + '" style="width:' + pct * 4 + '%"></div></div><b class="num small">' + pct + '%</b></div>';
+      }).join(''));
+    })();
+  </script>
+</body>
+</html>

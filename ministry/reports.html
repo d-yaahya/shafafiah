@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>التقارير — الوزارة — شفافية</title>
+  <meta name="description" content="منشئ التقارير: قوالب جاهزة، تخصيص النطاق والفترة، والتصدير والجدولة.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="app" data-role="ministry" data-root="../" data-page="n-reports">
+  <main id="main">
+    <header class="page-head">
+      <div>
+        <h1>التقارير</h1>
+        <p>اختر قالباً، حدد النطاق والفترة، ثم صدّر التقرير أو جدوله ليصل تلقائياً.</p>
+      </div>
+    </header>
+
+    <section aria-labelledby="h-tpl" style="margin-block-end:20px">
+      <h2 class="card-title" id="h-tpl" style="margin-block-end:12px">قوالب جاهزة</h2>
+      <div class="choices" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))" id="templates">
+        <label class="choice"><input type="radio" name="tpl" value="q" checked><span style="flex-direction:column;align-items:flex-start;gap:2px"><b>التقرير الربعي الشامل</b><small class="muted">المؤشرات، المناطق، الأنواع</small></span></label>
+        <label class="choice"><input type="radio" name="tpl" value="late"><span style="flex-direction:column;align-items:flex-start;gap:2px"><b>المشاريع المتعثرة</b><small class="muted">الأسباب والإجراءات</small></span></label>
+        <label class="choice"><input type="radio" name="tpl" value="contractors"><span style="flex-direction:column;align-items:flex-start;gap:2px"><b>أداء المقاولين</b><small class="muted">الموثوقية والفجوات</small></span></label>
+        <label class="choice"><input type="radio" name="tpl" value="citizens"><span style="flex-direction:column;align-items:flex-start;gap:2px"><b>البلاغات والاستجابة</b><small class="muted">الأنواع ومدد المعالجة</small></span></label>
+        <label class="choice"><input type="radio" name="tpl" value="open"><span style="flex-direction:column;align-items:flex-start;gap:2px"><b>البيانات المفتوحة</b><small class="muted">للنشر العام دون بيانات شخصية</small></span></label>
+      </div>
+    </section>
+
+    <div class="grid grid-side-main">
+      <form class="card form" aria-labelledby="h-build" data-demo="جارٍ تجهيز التقرير، سيصلك رابط التنزيل خلال دقيقة (تجريبي)">
+        <h2 class="card-title" id="h-build">تخصيص التقرير</h2>
+        <div class="field"><label for="scope">النطاق</label><select class="select" id="scope"><option>كل المناطق</option></select></div>
+        <div class="field"><label for="period">الفترة</label><select class="select" id="period"><option>الربع الرابع 2026</option><option>الربع الثالث 2026</option><option>عام 2026</option><option>فترة مخصصة</option></select></div>
+        <fieldset>
+          <legend>الأقسام</legend>
+          <label class="check"><input type="checkbox" checked> <span>الملخص التنفيذي</span></label>
+          <label class="check"><input type="checkbox" checked> <span>المقارنة بين المناطق</span></label>
+          <label class="check"><input type="checkbox" checked> <span>المشاريع المتعثرة وأسبابها</span></label>
+          <label class="check"><input type="checkbox"> <span>أداء المقاولين</span></label>
+          <label class="check"><input type="checkbox"> <span>بلاغات المواطنين</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>الصيغة</legend>
+          <div class="choices" style="grid-template-columns:repeat(3,1fr)">
+            <label class="choice"><input type="radio" name="fmt" checked><span>PDF</span></label>
+            <label class="choice"><input type="radio" name="fmt"><span>Excel</span></label>
+            <label class="choice"><input type="radio" name="fmt"><span>CSV</span></label>
+          </div>
+        </fieldset>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-block" type="submit"><i data-icon="download"></i> إنشاء التقرير</button>
+          <button class="btn btn-outline btn-block" type="button" data-toast="سيُرسل التقرير أول كل شهر إلى بريدك"><i data-icon="calendar"></i> جدولة شهرية</button>
+        </div>
+      </form>
+
+      <div class="stack" style="--gap:16px">
+        <section class="card" aria-labelledby="h-prev">
+          <div class="card-head"><h2 class="card-title" id="h-prev">معاينة</h2><span class="xs muted">الصفحة 1 من 14</span></div>
+          <article style="background:var(--c-surface-2);border:1px solid var(--c-border);border-radius:var(--radius);padding:24px">
+            <div class="cluster between" style="border-block-end:2px solid var(--c-primary);padding-block-end:12px;margin-block-end:16px">
+              <div><div class="xs muted">منظومة شفافية المشاريع</div><h3 style="font-size:var(--text-xl)">التقرير الربعي الشامل</h3></div>
+              <span class="small muted">الربع الرابع 2026</span>
+            </div>
+            <h4 class="small" style="margin-block-end:8px">الملخص التنفيذي</h4>
+            <p class="small muted">بلغ متوسط الإنجاز الوطني <b id="pv-avg">—</b> مقابل 67% مخطط، بتأخر 3 نقاط. ارتفع عدد المشاريع المتأخرة إلى <b id="pv-late">—</b> مشروعاً، يتركز 46% منها في منطقتي الرياض ومكة المكرمة، وأكثر أسبابها تأخر توريد المواد ونقل الخدمات.</p>
+            <div class="grid grid-3" style="--gap:10px;margin-block:16px;grid-template-columns:repeat(3,1fr)">
+              <div class="card" style="padding:12px;box-shadow:none"><div class="xs muted">المشاريع</div><b class="num" id="pv-total">—</b></div>
+              <div class="card" style="padding:12px;box-shadow:none"><div class="xs muted">بلاغات معالجة</div><b class="num">4,812</b></div>
+              <div class="card" style="padding:12px;box-shadow:none"><div class="xs muted">زيارات تفتيش</div><b class="num">11,306</b></div>
+            </div>
+            <h4 class="small" style="margin-block-end:8px">أبطأ 5 مناطق</h4>
+            <div class="hbars small" id="pv-bars"></div>
+          </article>
+        </section>
+
+        <section class="card card-flush" aria-labelledby="h-recent">
+          <div class="card-head"><h2 class="card-title" id="h-recent">تقارير سابقة ومجدولة</h2></div>
+          <div class="table-wrap"><table class="table">
+            <thead><tr><th scope="col">التقرير</th><th scope="col">التاريخ</th><th scope="col">الجدولة</th><th scope="col"><span class="sr-only">تنزيل</span></th></tr></thead>
+            <tbody>
+              <tr><td>التقرير الربعي الشامل · الربع الثالث</td><td>1 أكتوبر 2026</td><td><span class="pill pill-primary">ربعي</span></td><td><button class="icon-btn" type="button" aria-label="تنزيل" data-toast="بدأ التنزيل (تجريبي)"><i data-icon="download"></i></button></td></tr>
+              <tr><td>المشاريع المتعثرة · نوفمبر</td><td>1 ديسمبر 2026</td><td><span class="pill pill-primary">شهري</span></td><td><button class="icon-btn" type="button" aria-label="تنزيل" data-toast="بدأ التنزيل (تجريبي)"><i data-icon="download"></i></button></td></tr>
+              <tr><td>أداء المقاولين · 2026</td><td>15 نوفمبر 2026</td><td><span class="pill plain">مرة واحدة</span></td><td><button class="icon-btn" type="button" aria-label="تنزيل" data-toast="بدأ التنزيل (تجريبي)"><i data-icon="download"></i></button></td></tr>
+            </tbody>
+          </table></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var R = DATA.regions, total = 0, w = 0, late = 0;
+      R.forEach(function (r) { total += r.projects; w += r.projects * r.progress; late += r.delayed; });
+      document.getElementById('pv-avg').textContent = Math.round(w / total) + '%';
+      document.getElementById('pv-late').textContent = late;
+      document.getElementById('pv-total').textContent = total.toLocaleString('en-US');
+      R.forEach(function (r) { document.getElementById('scope').insertAdjacentHTML('beforeend', '<option>' + r.name + '</option>'); });
+      UI.mount('#pv-bars', R.slice().sort(function (a, b) { return a.progress - b.progress; }).slice(0, 5).map(function (r) {
+        return '<div class="hbar"><span>' + r.name + '</span>' + UI.progress(r.progress, 67) + '<b class="num">' + r.progress + '%</b></div>';
+      }).join(''));
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مهام اليوم — المفتش — شفافية</title>
+  <meta name="description" content="مهام التفتيش اليومية للمفتش مرتبة حسب الأولوية والمسافة.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="app" data-role="inspector" data-root="../" data-page="i-tasks">
+  <main id="main">
+    <header class="page-head">
+      <div>
+        <p class="small muted">السبت 12 ديسمبر 2026</p>
+        <h1>مهام اليوم</h1>
+      </div>
+      <span class="pill pill-success">متصل · آخر مزامنة 07:52</span>
+    </header>
+
+    <section class="grid grid-3" aria-label="ملخص اليوم" style="margin-block-end:20px;grid-template-columns:repeat(3,1fr);--gap:10px">
+      <div class="card stat" style="padding:14px"><span class="stat-label">متبقية</span><span class="stat-value" id="s-left">—</span></div>
+      <div class="card stat" style="padding:14px"><span class="stat-label">منجزة</span><span class="stat-value" id="s-done">—</span></div>
+      <div class="card stat" style="padding:14px"><span class="stat-label">المسافة</span><span class="stat-value"><span id="s-km">—</span><span class="xs muted"> كم</span></span></div>
+    </section>
+
+    <div class="grid grid-main-side">
+      <section aria-labelledby="h-tasks" class="stack" style="--gap:12px">
+        <h2 class="card-title" id="h-tasks">الزيارات حسب الترتيب المقترح</h2>
+        <ol id="tasks" class="stack" style="--gap:12px;list-style:none"></ol>
+      </section>
+
+      <aside class="stack" style="--gap:16px">
+        <section class="card" aria-labelledby="h-route">
+          <div class="card-head"><h2 class="card-title" id="h-route">مسار اليوم</h2><span class="xs muted">توضيحي</span></div>
+          <div id="map"></div>
+        </section>
+        <section class="card" aria-labelledby="h-sync">
+          <h2 class="card-title" id="h-sync" style="margin-block-end:10px">المزامنة</h2>
+          <ul class="list small">
+            <li><i data-icon="check" class="i-sm"></i><div class="list-body">تقييم PRJ-7C21 · رُفع</div><span class="xs muted">07:52</span></li>
+            <li><i data-icon="wifiOff" class="i-sm"></i><div class="list-body">العمل دون اتصال مفعّل لمشاريع اليوم</div></li>
+          </ul>
+          <p class="xs muted" style="margin-block-start:8px">تُحمَّل بيانات مشاريع اليوم مسبقاً، فيمكنك التقييم في المواقع ضعيفة الشبكة وتُرفع النتائج تلقائياً لاحقاً.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var D = DATA, tasks = D.inspections;
+      document.getElementById('s-left').textContent = tasks.filter(function (t) { return t.status === 'todo'; }).length;
+      document.getElementById('s-done').textContent = tasks.filter(function (t) { return t.status === 'done'; }).length;
+      document.getElementById('s-km').textContent = tasks.reduce(function (s, t) { return s + t.distance; }, 0).toFixed(1);
+
+      var pr = { 'عالية': 'danger', 'متوسطة': 'warning', 'منخفضة': 'info' };
+      UI.mount('#tasks', tasks.map(function (t, i) {
+        var p = D.project(t.project), done = t.status === 'done';
+        return '<li class="card" style="' + (done ? 'opacity:.7' : '') + '">' +
+          '<div class="cluster between" style="margin-block-end:8px"><span class="cluster small" style="--gap:6px"><b class="num">' + t.time + '</b><span class="muted">· ' + t.kind + '</span></span>' +
+          (done ? '<span class="pill pill-success">منجزة</span>' : '<span class="pill pill-' + pr[t.priority] + '">أولوية ' + t.priority + '</span>') + '</div>' +
+          '<h3 style="font-size:var(--text-base)">' + p.name + ' <span class="xs muted mono">' + p.id + '</span></h3>' +
+          '<p class="small muted" style="margin-block:4px 10px">' + t.reason + '</p>' +
+          '<div class="project-meta" style="margin-block-end:12px"><span>' + icon('pin', 'i-sm') + p.district + ' · ' + t.distance + ' كم</span><span>' + icon('chart', 'i-sm') + 'آخر تقييم لك ' + p.inspected + '%</span></div>' +
+          (done ? '' : '<div class="cluster" style="--gap:8px"><a class="btn btn-primary" href="inspection.html?task=' + t.id + '">' + icon('camera') + ' ابدأ التقييم</a><button class="btn btn-outline" type="button" data-toast="سيفتح تطبيق الخرائط بالاتجاهات (تجريبي)">' + icon('route') + ' الاتجاهات</button></div>') +
+        '</li>';
+      }).join(''));
+
+      var ids = tasks.map(function (t) { return t.project; });
+      UI.mount('#map', UI.cityMap(D.projects.filter(function (p) { return ids.indexOf(p.id) > -1; }), function (p) { return 'inspection.html?project=' + p.id; }));
+    })();
+  </script>
+</body>
+</html>

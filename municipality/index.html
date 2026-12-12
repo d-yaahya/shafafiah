@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة المؤشرات — البلدية — شفافية</title>
+  <meta name="description" content="لوحة البلدية: الخريطة، التنبيهات المبكرة، ترتيب المخاطر وتغطية التفتيش.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="app" data-role="municipality" data-root="../" data-page="m-dash">
+  <main id="main">
+    <header class="page-head">
+      <div>
+        <h1>لوحة متابعة مشاريع مدينة الرياض</h1>
+        <p>محدثة لحظياً من تقارير المقاولين وتقييمات المفتشين وبلاغات المواطنين.</p>
+      </div>
+      <div class="cluster">
+        <button class="btn btn-outline" type="button" data-toast="جارٍ تجهيز تقرير PDF (تجريبي)"><i data-icon="download"></i> تصدير</button>
+        <button class="btn btn-primary" type="button" data-toast="أُسندت زيارات التفتيش للمشاريع عالية الخطورة"><i data-icon="shield"></i> إسناد تفتيش تلقائي</button>
+      </div>
+    </header>
+
+    <section class="grid grid-4" aria-label="المؤشرات الرئيسية" style="margin-block-end:20px">
+      <div class="card stat"><span class="stat-icon"><i data-icon="layers"></i></span><span class="stat-label">مشاريع النطاق</span><span class="stat-value">412</span><span class="stat-delta text-success">+18 هذا الربع</span></div>
+      <div class="card stat"><span class="stat-icon info"><i data-icon="chart"></i></span><span class="stat-label">متوسط الإنجاز المعتمد</span><span class="stat-value">64%</span><span class="stat-delta text-danger">−4 نقاط عن الخطة</span></div>
+      <div class="card stat"><span class="stat-icon danger"><i data-icon="alert"></i></span><span class="stat-label">مشاريع متأخرة</span><span class="stat-value">51</span><span class="stat-delta text-danger">+3 منذ الأسبوع الماضي</span></div>
+      <div class="card stat"><span class="stat-icon warn"><i data-icon="flag"></i></span><span class="stat-label">بلاغات مفتوحة</span><span class="stat-value">23</span><span class="stat-delta muted">متوسط المعالجة 2.4 يوم</span></div>
+    </section>
+
+    <div class="grid grid-main-side" style="margin-block-end:20px">
+      <section class="card" aria-labelledby="h-map">
+        <div class="card-head"><h2 class="card-title" id="h-map">مواقع المشاريع ذات الأولوية</h2>
+          <div class="progress-legend" style="margin:0"><span class="key" style="--k:var(--c-success)">ضمن الخطة</span><span class="key" style="--k:var(--c-accent)">معرّض للتأخر</span><span class="key" style="--k:var(--c-danger)">متأخر</span></div></div>
+        <div id="map"></div>
+      </section>
+      <section class="card" aria-labelledby="h-warn">
+        <div class="card-head"><h2 class="card-title" id="h-warn">التنبيهات المبكرة</h2><span class="pill pill-danger">3 جديدة</span></div>
+        <ul class="list" id="alerts"></ul>
+      </section>
+    </div>
+
+    <div class="grid grid-3" style="margin-block-end:20px">
+      <section class="card" aria-labelledby="h-dist">
+        <h2 class="card-title" id="h-dist" style="margin-block-end:16px">توزيع المشاريع حسب الحالة</h2>
+        <div id="donut"></div>
+      </section>
+      <section class="card" aria-labelledby="h-cov">
+        <div class="card-head"><h2 class="card-title" id="h-cov">تغطية التفتيش هذا الشهر</h2><b class="num">78%</b></div>
+        <div class="hbars">
+          <div class="hbar"><span>م. سارة القحطاني</span><div class="progress"><div class="progress-fill success" style="width:92%"></div></div><b class="num small">46</b></div>
+          <div class="hbar"><span>م. فهد الدوسري</span><div class="progress"><div class="progress-fill success" style="width:81%"></div></div><b class="num small">39</b></div>
+          <div class="hbar"><span>م. ليان الغامدي</span><div class="progress"><div class="progress-fill warn" style="width:64%"></div></div><b class="num small">31</b></div>
+          <div class="hbar"><span>م. تركي العنزي</span><div class="progress"><div class="progress-fill danger" style="width:48%"></div></div><b class="num small">22</b></div>
+        </div>
+        <p class="xs muted" style="margin-block-start:12px">عدد الزيارات المنجزة مقابل المستهدف لكل مفتش.</p>
+      </section>
+      <section class="card" aria-labelledby="h-gap">
+        <h2 class="card-title" id="h-gap" style="margin-block-end:12px">فجوة التصريح والتحقق</h2>
+        <p class="small muted">متوسط الفرق بين ما يصرّح به المقاولون وما يعتمده المفتشون.</p>
+        <div class="stat-value" style="margin-block:10px">2.6 <span class="small muted">نقطة</span></div>
+        <div class="hbars small">
+          <div class="hbar"><span>شركة الأفق</span><div class="progress"><div class="progress-fill warn" style="width:46%"></div></div><b class="num">2.3</b></div>
+          <div class="hbar"><span>مؤسسة الروابي</span><div class="progress"><div class="progress-fill success" style="width:40%"></div></div><b class="num">2.0</b></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card card-flush" aria-labelledby="h-table">
+      <div class="card-head"><h2 class="card-title" id="h-table">المشاريع مرتبة حسب احتمال التعثر</h2><a class="small" href="project.html?id=PRJ-2F9A">فتح ملف مشروع</a></div>
+      <div id="table"></div>
+    </section>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var D = DATA, list = D.byRegion('الرياض').sort(function (a, b) { return b.risk - a.risk; });
+      var href = function (p) { return 'project.html?id=' + p.id; };
+      UI.mount('#map', UI.cityMap(list, href));
+      UI.mount('#donut', UI.donut({ 'on-track': 280, 'at-risk': 62, 'delayed': 51, 'done': 19 }, '412', 'مشروعاً'));
+      UI.mount('#table', UI.projectsTable(list, href, { risk: true }));
+
+      var alerts = [
+        ['danger', 'PRJ-2F9A', 'احتمال التعثر ارتفع إلى 68%', 'الوتيرة أبطأ من الخطة 8 أسابيع متتالية، وفجوة 3 نقاط مع المفتش.'],
+        ['warning', 'PRJ-5A42', 'طلب تمديد 45 يوماً', 'سبب معلن: تأخر توريد الحديد. ينتظر رأي الاستشاري.'],
+        ['danger', 'PRJ-2F9A', 'بلاغ سلامة جديد', 'حفرة غير مسوّرة بجانب ممر المشاة · BLG-1042'],
+        ['warning', 'PRJ-0R12', 'لم يُرفع تقرير الأسبوع 49', 'تأخر يومين عن الموعد.']
+      ];
+      UI.mount('#alerts', alerts.map(function (a) {
+        return '<li><span class="stat-icon ' + (a[0] === 'danger' ? 'danger' : 'warn') + '" style="margin:0;width:36px;height:36px">' + icon('alert', 'i-sm') + '</span>' +
+          '<div class="list-body"><a class="list-title" href="project.html?id=' + a[1] + '" style="text-decoration:none">' + a[2] + '</a><div class="xs muted">' + a[1] + ' · ' + a[3] + '</div></div></li>';
+      }).join(''));
+    })();
+  </script>
+</body>
+</html>

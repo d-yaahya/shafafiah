@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>صفحة المشروع — شفافية</title>
+  <meta name="description" content="صفحة المشروع العامة التي يصل إليها المواطن بعد مسح رمز QR على لوحة الموقع.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="site" data-root="../" data-page="projects">
+  <main id="main" class="page">
+    <div class="container" id="project">
+      <p class="muted">جارٍ تحميل بيانات المشروع…</p>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var D = DATA;
+      var p = D.project(UI.param('id') || 'PRJ-2F9A') || D.project('PRJ-2F9A');
+      document.title = p.name + ' — شفافية';
+      var diff = p.planned - p.actual;
+      var left = D.daysLeft(p);
+      var pctBudget = Math.round(p.spent / p.budget * 100);
+
+      var verdict = p.status === 'done' ? 'اكتمل المشروع وسُلِّم.'
+        : diff > 0 ? 'متأخر <b>' + diff + ' نقطة</b> عن الخطة حتى اليوم.'
+        : 'متقدم <b>' + Math.abs(diff) + ' نقطة</b> على الخطة حتى اليوم.';
+
+      var ms = D.milestones(p).map(function (m) {
+        var lbl = { done: 'منجزة', current: 'جارية', late: 'متأخرة عن موعدها', todo: 'لم تبدأ' }[m.state];
+        return '<li class="' + m.state + '"><div class="cluster between"><b>' + m.name + '</b><span class="xs muted">' + lbl + '</span></div><span class="xs muted">تكتمل عند ' + m.at + '%</span></li>';
+      }).join('');
+
+      var updates = [
+        ['تقييم ميداني', 'قيّم المفتش الإنجاز بنسبة ' + p.inspected + '% مع 6 صور موثقة.', p.updated],
+        ['تقرير المقاول', 'صرّح المقاول بنسبة ' + p.actual + '% للأسبوع 49.', '2026-12-07'],
+        ['بلاغ مواطن', 'عولج بلاغ عن لوحات التحويلة المرورية.', '2026-11-29']
+      ].map(function (u) {
+        return '<li><span class="stat-icon" style="margin:0;width:36px;height:36px">' + icon(u[0] === 'بلاغ مواطن' ? 'flag' : u[0] === 'تقييم ميداني' ? 'camera' : 'file', 'i-sm') + '</span>' +
+          '<div class="list-body"><div class="list-title">' + u[0] + '</div><div class="small muted">' + u[1] + '</div></div><time class="xs muted nowrap" datetime="' + u[2] + '">' + D.date(u[2]) + '</time></li>';
+      }).join('');
+
+      var riskBox = p.risk >= 40
+        ? '<div class="notice ' + (p.risk >= 60 ? 'danger' : 'warn') + '">' + icon('alert') + '<div><strong>تنبيه مبكر: احتمال التعثر ' + p.risk + '%</strong><span class="small">بناءً على وتيرة الإنجاز في آخر 8 أسابيع والفجوة بين تصريح المقاول وتقييم المفتش. أُبلغت الجهة المشرفة.</span></div></div>'
+        : '<div class="notice success">' + icon('check') + '<div><strong>المشروع يسير وفق الخطة</strong><span class="small">لا توجد مؤشرات تعثر حالياً (الاحتمال ' + p.risk + '%).</span></div></div>';
+
+      UI.mount('#project',
+        '<nav aria-label="مسار التنقل"><ol class="crumbs"><li><a href="home.html">الرئيسية</a></li><li><a href="projects.html">دليل المشاريع</a></li><li aria-current="page">' + p.name + '</li></ol></nav>' +
+
+        '<header class="page-head"><div class="stack" style="--gap:6px">' +
+          '<div class="cluster" style="--gap:8px"><span class="pill plain mono ltr">' + p.id + '</span>' + UI.pill(p.status) + '<span class="pill plain">' + p.type + '</span></div>' +
+          '<h1>' + p.name + '</h1><p>' + p.summary + '</p>' +
+          '<div class="project-meta small"><span>' + icon('pin', 'i-sm') + p.city + ' — ' + p.district + '</span><span>' + icon('building', 'i-sm') + 'الجهة المشرفة: ' + p.owner + '</span></div></div>' +
+          '<div class="cluster"><a class="btn btn-primary" href="report.html?project=' + p.id + '">' + icon('flag') + ' أبلغ عن ملاحظة</a>' +
+          '<button class="btn btn-outline" type="button" data-toast="سنرسل لك إشعاراً عند كل تحديث (تجريبي)">' + icon('bell') + ' تابع المشروع</button>' +
+          '<button class="icon-btn" type="button" aria-label="مشاركة الرابط" data-toast="نُسخ رابط المشروع">' + icon('send') + '</button></div>' +
+        '</header>' +
+
+        '<div class="grid grid-main-side">' +
+          '<div class="stack" style="--gap:16px">' +
+            '<section class="card" aria-labelledby="h-progress">' +
+              '<div class="card-head"><h2 class="card-title" id="h-progress">نسبة الإنجاز</h2><span class="xs muted">آخر تحديث ' + D.date(p.updated) + '</span></div>' +
+              '<div class="cluster between" style="align-items:flex-end;margin-block-end:12px"><div><span class="stat-value" style="font-size:48px">' + p.inspected + '%</span><div class="small muted">الإنجاز المعتمد (تقييم المفتش)</div></div>' +
+              '<div class="small" style="max-width:260px">' + verdict + '</div></div>' +
+              UI.progress(p.inspected, p.planned, { lg: true }) +
+              '<div class="progress-legend"><span class="key">الفعلي المعتمد ' + p.inspected + '%</span><span class="key" style="--k:var(--c-ink)">المخطط حتى اليوم ' + p.planned + '%</span></div>' +
+              '<div class="grid grid-2" style="margin-block-start:18px;--gap:10px">' +
+                '<div class="card" style="box-shadow:none;background:var(--c-surface-2)"><div class="stat-label">' + icon('building', 'i-sm') + ' ما صرّح به المقاول</div><div class="stat-value">' + p.actual + '%</div></div>' +
+                '<div class="card" style="box-shadow:none;background:var(--c-surface-2)"><div class="stat-label">' + icon('shield', 'i-sm') + ' ما تحقق منه المفتش</div><div class="stat-value">' + p.inspected + '%</div></div>' +
+              '</div>' +
+              '<details style="margin-block-start:14px"><summary class="small" style="cursor:pointer;min-height:44px;display:flex;align-items:center"><b>لماذا يظهر رقمان؟</b></summary><p class="small muted">يصرّح المقاول بنسبته أسبوعياً، ثم يزور المفتش الموقع ويقيّمها بصور موثقة. الرقم المعتمد هو رقم المفتش، وأي فجوة كبيرة بينهما ترفع تنبيهاً للجهة المشرفة.</p></details>' +
+            '</section>' +
+
+            riskBox +
+
+            '<section class="card" aria-labelledby="h-curve"><div class="card-head"><h2 class="card-title" id="h-curve">مسار الإنجاز منذ البداية</h2></div>' + UI.sCurve(p) + '</section>' +
+
+            '<section class="card" aria-labelledby="h-photos"><div class="card-head"><h2 class="card-title" id="h-photos">صور من الموقع</h2><span class="xs muted">مختومة بالموقع والوقت</span></div>' +
+              '<div class="gallery">' + UI.photos(6, ['10 ديسمبر · المفتش', '10 ديسمبر · المفتش', '7 ديسمبر · المقاول', '3 ديسمبر · المفتش', '26 نوفمبر · المقاول', '19 نوفمبر · المفتش']) + '</div></section>' +
+          '</div>' +
+
+          '<aside class="stack" style="--gap:16px" aria-label="تفاصيل المشروع">' +
+            '<section class="card"><h2 class="card-title" style="margin-block-end:12px">المدة</h2>' +
+              '<div class="gauge ' + (left < 120 ? 'danger' : 'warn') + '" style="--v:' + Math.round((1 - left / D.daysBetween(p.start, p.end)) * 100) + '"><div class="gauge-value num">' + Math.max(left, 0) + '<div class="xs muted" style="font-weight:500">يوماً على التسليم</div></div></div>' +
+              '<dl class="kv" style="margin-block-start:14px"><dt>تاريخ البدء</dt><dd>' + D.date(p.start) + '</dd><dt>موعد التسليم</dt><dd>' + D.date(p.end) + '</dd></dl></section>' +
+
+            '<section class="card"><h2 class="card-title" style="margin-block-end:12px">التفاصيل</h2><dl class="kv">' +
+              '<dt>المقاول</dt><dd>' + p.contractor + '</dd>' +
+              '<dt>الاستشاري المشرف</dt><dd>' + p.consultant + '</dd>' +
+              '<dt>الجهة المالكة</dt><dd>' + p.owner + '</dd>' +
+              '<dt>قيمة العقد</dt><dd>' + D.money(p.budget) + '</dd>' +
+              '<dt>المصروف حتى الآن</dt><dd>' + D.money(p.spent) + ' (' + pctBudget + '%)</dd></dl>' +
+              UI.progress(pctBudget, null, { tone: pctBudget > p.inspected + 10 ? 'warning' : 'success' }) +
+              '<p class="xs muted" style="margin-block-start:6px">نسبة الصرف مقارنة بنسبة الإنجاز مؤشر على كفاءة التنفيذ.</p></section>' +
+
+            '<section class="card"><h2 class="card-title" style="margin-block-end:14px">مراحل المشروع</h2><ol class="timeline">' + ms + '</ol></section>' +
+
+            '<section class="card"><h2 class="card-title" style="margin-block-end:6px">آخر التحديثات</h2><ul class="list">' + updates + '</ul></section>' +
+
+            '<section class="card" style="background:var(--c-primary-soft);border-color:transparent"><h2 class="card-title">لاحظت شيئاً في الموقع؟</h2><p class="small muted" style="margin-block:6px 12px">خطر على السلامة، توقف الأعمال، أو جودة تنفيذ. بلاغك يصل للجهة المشرفة مباشرة.</p><a class="btn btn-primary btn-block" href="report.html?project=' + p.id + '">رفع بلاغ</a></section>' +
+          '</aside>' +
+        '</div>');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>المستخدمون والصلاحيات — مدير النظام — شفافية</title>
+  <meta name="description" content="إدارة المستخدمين والأدوار والجهات ومصفوفة الصلاحيات.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="app" data-role="admin" data-root="../" data-page="a-users">
+  <main id="main">
+    <header class="page-head">
+      <div>
+        <h1>المستخدمون والصلاحيات</h1>
+        <p>كل مستخدم مرتبط بجهة ودور، وصلاحياته محددة بنطاق تلك الجهة.</p>
+      </div>
+      <a class="btn btn-primary" href="#invite"><i data-icon="plus"></i> دعوة مستخدم</a>
+    </header>
+
+    <section class="grid grid-4" aria-label="ملخص" style="margin-block-end:20px">
+      <div class="card stat"><span class="stat-label">المستخدمون النشطون</span><span class="stat-value">2,184</span></div>
+      <div class="card stat"><span class="stat-label">الجهات</span><span class="stat-value">146</span></div>
+      <div class="card stat"><span class="stat-label">دعوات معلقة</span><span class="stat-value text-warning">37</span></div>
+      <div class="card stat"><span class="stat-label">دخول بالتحقق الثنائي</span><span class="stat-value text-success">100%</span></div>
+    </section>
+
+    <section class="card card-flush" aria-labelledby="h-users" style="margin-block-end:20px">
+      <div class="card-head" style="padding-block-end:14px">
+        <h2 class="card-title" id="h-users">المستخدمون</h2>
+        <div class="cluster" style="--gap:8px">
+          <label class="sr-only" for="q">بحث</label><input class="input" id="q" type="search" placeholder="بحث بالاسم أو الجهة" style="width:auto">
+          <label class="sr-only" for="role">الدور</label><select class="select" id="role" style="width:auto"><option value="">كل الأدوار</option><option>وزارة</option><option>بلدية</option><option>مفتش</option><option>مقاول</option><option>مدير نظام</option></select>
+        </div>
+      </div>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th scope="col">المستخدم</th><th scope="col">الدور</th><th scope="col">الجهة</th><th scope="col">الحالة</th><th scope="col">آخر دخول</th><th scope="col"><span class="sr-only">إجراءات</span></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </section>
+
+    <div class="grid grid-main-side">
+      <section class="card card-flush" aria-labelledby="h-matrix">
+        <div class="card-head"><h2 class="card-title" id="h-matrix">مصفوفة الصلاحيات</h2><span class="xs muted">النطاق: ج = جهته فقط، ك = كل المنظومة</span></div>
+        <div class="table-wrap"><table class="table" style="text-align:center">
+          <thead><tr><th scope="col">الصلاحية</th><th scope="col">مواطن</th><th scope="col">مقاول</th><th scope="col">مفتش</th><th scope="col">بلدية</th><th scope="col">وزارة</th><th scope="col">مدير</th></tr></thead>
+          <tbody id="matrix"></tbody>
+        </table></div>
+      </section>
+
+      <form class="card form" id="invite" aria-labelledby="h-invite" data-demo="أُرسلت الدعوة، وتنتهي صلاحيتها بعد 7 أيام">
+        <h2 class="card-title" id="h-invite">دعوة مستخدم</h2>
+        <div class="field"><label for="email">البريد الإلكتروني</label><input class="input" id="email" type="email" dir="ltr" required placeholder="name@example.sa"></div>
+        <div class="field"><label for="inv-role">الدور</label><select class="select" id="inv-role"><option>مفتش</option><option>بلدية</option><option>مقاول</option><option>وزارة</option><option>مدير نظام</option></select></div>
+        <div class="field"><label for="org">الجهة</label><select class="select" id="org"><option>بلدية القطاع الشمالي</option><option>بلدية القطاع الشرقي</option><option>بلدية جدة الوسطى</option><option>شركة الأفق للإنشاءات</option></select></div>
+        <div class="notice small"><i data-icon="shield"></i><div>يُطلب من المستخدم تفعيل التحقق الثنائي عند أول دخول.</div></div>
+        <button class="btn btn-primary btn-block" type="submit"><i data-icon="send"></i> إرسال الدعوة</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var D = DATA;
+      var ST = { active: ['نشط', 'success'], pending: ['دعوة معلقة', 'warning'], suspended: ['موقوف', 'danger'] };
+      function rows() {
+        var q = document.getElementById('q').value.trim(), role = document.getElementById('role').value;
+        UI.mount('#rows', D.users.filter(function (u) { return (!q || (u.name + u.org).indexOf(q) > -1) && (!role || u.role === role); }).map(function (u) {
+          var ini = u.name.replace('م. ', '').split(' ').map(function (w) { return w.charAt(0); }).slice(0, 2).join(' ');
+          return '<tr><td><div class="cluster" style="--gap:10px;flex-wrap:nowrap"><span class="avatar" aria-hidden="true">' + ini + '</span><div><b>' + u.name + '</b><div class="xs muted ltr">' + u.email + '</div></div></div></td>' +
+            '<td><span class="pill pill-primary plain">' + u.role + '</span></td><td>' + u.org + '</td><td><span class="pill pill-' + ST[u.status][1] + '">' + ST[u.status][0] + '</span></td><td class="nowrap">' + u.last + '</td>' +
+            '<td><div class="cluster" style="--gap:6px;flex-wrap:nowrap"><button class="icon-btn" type="button" aria-label="تعديل ' + u.name + '" data-toast="فتح نافذة التعديل (تجريبي)">' + icon('settings') + '</button>' +
+            '<button class="icon-btn" type="button" aria-label="إيقاف ' + u.name + '" data-toast="أُوقف الحساب وسُجل الإجراء في سجل التدقيق">' + icon('x') + '</button></div></td></tr>';
+        }).join(''));
+      }
+      document.getElementById('q').addEventListener('input', rows);
+      document.getElementById('role').addEventListener('change', rows);
+      rows();
+
+      var Y = '<span class="text-success" style="display:inline-block">' + icon('check', 'i-sm') + '<span class="sr-only">نعم</span></span>', N = '<span class="muted" aria-hidden="true">—</span><span class="sr-only">لا</span>';
+      function s(t) { return '<b class="small">' + t + '</b><span class="sr-only">' + (t === 'ج' ? ' (جهته فقط)' : ' (كل المنظومة)') + '</span>'; }
+      var M = [
+        ['استعراض الصفحات العامة', Y, Y, Y, Y, Y, Y],
+        ['رفع بلاغ', Y, N, N, N, N, N],
+        ['رفع تقرير إنجاز', N, s('ج'), N, N, N, N],
+        ['طلب تمديد', N, s('ج'), N, N, N, N],
+        ['التقييم الميداني', N, N, s('ج'), N, N, N],
+        ['اعتماد التمديد', N, N, N, s('ج'), s('ك'), N],
+        ['معالجة البلاغات', N, N, Y, s('ج'), N, N],
+        ['لوحة المؤشرات', N, N, N, s('ج'), s('ك'), s('ك')],
+        ['تصدير التقارير', N, N, N, s('ج'), s('ك'), N],
+        ['إنشاء مشروع ولوحة', N, N, N, N, N, s('ك')],
+        ['إدارة المستخدمين', N, N, N, N, N, s('ك')]
+      ];
+      UI.mount('#matrix', M.map(function (r) { return '<tr><th scope="row" style="text-align:start;background:none;font-weight:500;color:var(--c-ink)">' + r[0] + '</th>' + r.slice(1).map(function (c) { return '<td style="text-align:center">' + c + '</td>'; }).join('') + '</tr>'; }).join(''));
+    })();
+  </script>
+</body>
+</html>

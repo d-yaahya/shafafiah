@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تقييم ميداني — المفتش — شفافية</title>
+  <meta name="description" content="نموذج التقييم الميداني: إثبات الحضور، تقييم الإنجاز، الصور الموثقة، والعمل دون اتصال.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="app" data-role="inspector" data-root="../" data-page="i-form">
+  <main id="main">
+    <header class="page-head">
+      <div>
+        <nav aria-label="مسار التنقل"><ol class="crumbs"><li><a href="index.html">مهام اليوم</a></li><li aria-current="page">تقييم ميداني</li></ol></nav>
+        <h1 id="title">تقييم ميداني</h1>
+        <p id="sub"></p>
+      </div>
+      <button class="btn btn-outline" type="button" id="offline-btn" aria-pressed="false"><i data-icon="wifiOff"></i> محاكاة انقطاع الشبكة</button>
+    </header>
+
+    <div id="net" aria-live="polite"></div>
+
+    <form id="form" class="stack" style="--gap:16px;max-width:860px" novalidate>
+      <section class="card" aria-labelledby="h1s">
+        <div class="card-head"><h2 class="card-title" id="h1s">1. إثبات الحضور</h2><span class="pill" id="presence-pill">لم يُؤكد</span></div>
+        <div class="grid grid-2" style="--gap:12px">
+          <div class="notice success small"><i data-icon="pin"></i><div><strong>أنت داخل حدود المشروع</strong>دقة الموقع 6 أمتار · <span class="ltr mono">24.7741, 46.7386</span></div></div>
+          <div class="notice small"><i data-icon="clock"></i><div><strong>وقت الوصول 08:41</strong>يُسجل تلقائياً ولا يمكن تعديله</div></div>
+        </div>
+        <button class="btn btn-primary" type="button" id="presence" style="margin-block-start:14px"><i data-icon="check"></i> تأكيد الحضور</button>
+      </section>
+
+      <section class="card" aria-labelledby="h2s">
+        <div class="card-head"><h2 class="card-title" id="h2s">2. تقييم الإنجاز لكل مرحلة</h2></div>
+        <div class="notice small" style="margin-block-end:16px"><i data-icon="eye"></i><div><strong>تقييم مستقل</strong>لا تظهر لك نسبة المقاول المصرّح بها حتى تحفظ تقييمك، حتى لا تتأثر بها.</div></div>
+        <div id="ms" class="stack" style="--gap:18px"></div>
+        <div class="cluster between card" style="margin-block-start:18px;background:var(--c-surface-2);box-shadow:none">
+          <span class="stat-label">تقييمك الإجمالي</span><span class="stat-value"><output id="total">0</output>%</span>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h3s">
+        <div class="card-head"><h2 class="card-title" id="h3s">3. الصور الموثقة</h2><span class="xs muted">4 صور على الأقل</span></div>
+        <div class="gallery" id="gallery"></div>
+        <label class="btn btn-outline btn-block" for="cam" style="margin-block-start:12px"><i data-icon="camera"></i> التقاط صورة</label>
+        <input class="sr-only" id="cam" type="file" accept="image/*" capture="environment">
+        <p class="xs muted" style="margin-block-start:8px">لا يمكن رفع صور من المعرض؛ الكاميرا فقط، وتُختم كل صورة بالموقع والوقت.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h4s">
+        <h2 class="card-title" id="h4s" style="margin-block-end:12px">4. قائمة التحقق</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">البند</th><th scope="col">مطابق</th><th scope="col">غير مطابق</th></tr></thead>
+            <tbody id="checks"></tbody>
+          </table>
+        </div>
+        <div class="field" style="margin-block-start:14px">
+          <label for="notes">ملاحظات المفتش</label>
+          <textarea class="textarea" id="notes" placeholder="اكتب الملاحظات أو سجّلها صوتياً"></textarea>
+          <button class="btn btn-ghost" type="button" data-toast="بدأ التسجيل الصوتي (تجريبي)" style="justify-self:start"><i data-icon="bell"></i> تسجيل ملاحظة صوتية</button>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <button class="btn btn-primary btn-lg" type="submit"><i data-icon="send"></i> حفظ التقييم وإرساله</button>
+        <a class="btn btn-ghost btn-lg" href="index.html">رجوع</a>
+      </div>
+    </form>
+
+    <section id="result" hidden style="max-width:860px"></section>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var D = DATA;
+      var task = D.inspections.filter(function (t) { return t.id === UI.param('task'); })[0];
+      var p = D.project((task && task.project) || UI.param('project') || 'PRJ-2F9A');
+      document.getElementById('title').textContent = 'تقييم: ' + p.name;
+      document.getElementById('sub').textContent = p.id + ' · ' + p.district + ' · المقاول: ' + p.contractor;
+
+      var W = [10, 25, 35, 22, 8], prev = 0;
+      UI.mount('#ms', D.milestones(p).map(function (m, i) {
+        var span = m.at - prev, pct = Math.max(0, Math.min(100, Math.round((p.inspected - prev) / span * 100)));
+        prev = m.at;
+        return '<div class="field"><div class="cluster between"><label for="m' + i + '">' + m.name + '</label><output id="o' + i + '" class="num"><b>' + pct + '%</b></output></div><input class="range" type="range" id="m' + i + '" min="0" max="100" step="5" value="' + pct + '" data-w="' + W[i] + '"></div>';
+      }).join(''));
+      function calc() {
+        var t = 0;
+        document.querySelectorAll('#ms .range').forEach(function (r, i) { t += r.value * r.getAttribute('data-w') / 100; document.getElementById('o' + i).innerHTML = '<b>' + r.value + '%</b>'; });
+        document.getElementById('total').textContent = Math.round(t);
+        return Math.round(t);
+      }
+      document.getElementById('ms').addEventListener('input', calc);
+      calc();
+
+      UI.mount('#gallery', UI.photos(4, ['08:43 · المدخل الشرقي', '08:47 · المسار الأوسط', '08:52 · قواعد الجسر', '08:58 · السياج']));
+
+      var items = ['سياج الموقع والحواجز سليمة', 'لوحة المشروع ورمز QR ظاهران', 'لوحات التحويلة المرورية واضحة', 'العمالة والمعدات متوافقة مع التقرير', 'جودة الأعمال المنفذة', 'معدات السلامة الشخصية للعمال'];
+      UI.mount('#checks', items.map(function (it, i) {
+        var bad = i === 0 || i === 3;
+        return '<tr><th scope="row" style="font-weight:500;background:none;white-space:normal">' + it + '</th>' +
+          '<td><label class="check" style="min-height:44px"><input type="radio" name="c' + i + '"' + (bad ? '' : ' checked') + '><span class="sr-only">مطابق</span></label></td>' +
+          '<td><label class="check" style="min-height:44px"><input type="radio" name="c' + i + '"' + (bad ? ' checked' : '') + '><span class="sr-only">غير مطابق</span></label></td></tr>';
+      }).join(''));
+
+      var presence = document.getElementById('presence'), pill = document.getElementById('presence-pill');
+      presence.addEventListener('click', function () {
+        pill.className = 'pill pill-success'; pill.textContent = 'تم التأكيد 08:41';
+        presence.disabled = true; presence.textContent = 'تم تأكيد الحضور';
+      });
+
+      var offline = false, ob = document.getElementById('offline-btn');
+      ob.addEventListener('click', function () {
+        offline = !offline;
+        ob.setAttribute('aria-pressed', String(offline));
+        UI.mount('#net', offline ? '<div class="notice warn" style="margin-block-end:16px">' + icon('wifiOff') + '<div><strong>لا يوجد اتصال بالشبكة</strong><span class="small">تستطيع إكمال التقييم. سيُحفظ على الجهاز ويُرفع تلقائياً عند عودة الاتصال.</span></div></div>' : '');
+      });
+
+      document.getElementById('form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var mine = calc(), g = p.actual - mine;
+        document.getElementById('form').hidden = true;
+        var r = document.getElementById('result');
+        r.hidden = false;
+        r.innerHTML =
+          '<div class="card stack" style="--gap:16px" tabindex="-1" id="res">' +
+            '<div class="notice ' + (offline ? 'warn' : 'success') + '">' + icon(offline ? 'wifiOff' : 'check') + '<div><strong>' + (offline ? 'حُفظ التقييم على الجهاز' : 'أُرسل التقييم') + '</strong><span class="small">' + (offline ? 'سيُرفع تلقائياً عند عودة الاتصال.' : 'اعتُمد رقمك نسبةً رسمية للإنجاز وظهر في صفحة المشروع.') + '</span></div></div>' +
+            '<h2 class="card-title">المقارنة مع تصريح المقاول</h2>' +
+            '<div class="compare">' +
+              '<div class="compare-row"><span>المقاول</span>' + UI.progress(p.actual, p.planned, { tone: 'info' }) + '<b class="num">' + p.actual + '%</b></div>' +
+              '<div class="compare-row"><span>تقييمك</span>' + UI.progress(mine, p.planned) + '<b class="num">' + mine + '%</b></div></div>' +
+            (Math.abs(g) > 2
+              ? '<div class="gap-box">فجوة ' + Math.abs(g) + ' نقطة تتجاوز الحد المقبول (2). أُرسل تنبيه للبلدية ونُبِّه المقاول.</div>'
+              : '<div class="notice success">' + icon('check') + '<div>الفجوة ' + Math.abs(g) + ' نقطة ضمن الحد المقبول.</div></div>') +
+            '<div class="cluster"><a class="btn btn-primary" href="index.html">المهمة التالية</a><a class="btn btn-outline" href="../site/project.html?id=' + p.id + '">' + icon('eye') + ' صفحة المشروع العامة</a></div>' +
+          '</div>';
+        document.getElementById('res').focus();
+      });
+    })();
+  </script>
+</body>
+</html>

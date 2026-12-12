@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الرئيسية — شفافية</title>
+  <meta name="description" content="منظومة شفافية المشاريع: لوحة ميدانية برمز QR تعرض نسبة الإنجاز الفعلية لكل مشروع.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="site" data-root="../" data-page="home">
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="eyebrow"><i data-icon="qr" class="i-sm"></i> كل مشروع على الأرض له صفحة حيّة</span>
+          <h1>اعرف أين وصل <em>كل مشروع</em> في حيّك</h1>
+          <p class="hero-lead">امسح الرمز على لوحة الموقع لترى نسبة الإنجاز الفعلية مقارنة بالخطة، والمقاول، والجهة المشرفة، وموعد التسليم. الأرقام نفسها يراها المفتش والبلدية والوزارة.</p>
+          <div class="cluster">
+            <a class="btn btn-primary btn-lg" href="projects.html"><i data-icon="search"></i> ابحث عن مشروع</a>
+            <a class="btn btn-outline btn-lg" href="project.html?id=PRJ-2F9A">شاهد مثالاً</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt class="sr-only">عدد المشاريع</dt><dd style="margin:0"><strong class="num" id="s-projects">—</strong><span>مشروعاً تحت المتابعة</span></dd></div>
+            <div><dt class="sr-only">متوسط الإنجاز</dt><dd style="margin:0"><strong class="num" id="s-progress">—</strong><span>متوسط الإنجاز الوطني</span></dd></div>
+            <div><dt class="sr-only">البلاغات</dt><dd style="margin:0"><strong class="num">18,240</strong><span>بلاغاً عولج هذا العام</span></dd></div>
+          </dl>
+        </div>
+        <div id="board"></div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">كيف تعمل</span>
+          <h2>ثلاث خطوات من اللوحة إلى القرار</h2>
+          <p>المنظومة لا تكتفي بما يصرّح به المقاول؛ كل رقم يُقارن بتقييم ميداني موثق.</p>
+        </div>
+        <ol class="steps">
+          <li><h3>تُركَّب اللوحة بهوية فريدة</h3><p>عند إنشاء المشروع يولّد النظام معرّفاً ورمز QR لا يتكرر، وتُطبع لوحة مقاومة للعوامل الجوية في الموقع.</p></li>
+          <li><h3>رقمان لكل مشروع</h3><p>يصرّح المقاول بنسبة الإنجاز أسبوعياً، ويقيّمها المفتش من الموقع بصور وموقع وتوقيت موثقين، ويقارن النظام بينهما.</p></li>
+          <li><h3>الجميع يرى النتيجة نفسها</h3><p>يرى المواطن حالة المشروع، وترى البلدية والوزارة المؤشرات والتنبيهات المبكرة قبل أن يتعثر المشروع.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-deep">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">ما الذي يميزها</span>
+          <h2>شفافية مبنية على أدلة، لا على تصريحات</h2>
+        </div>
+        <div class="grid grid-3" style="--gap:28px">
+          <div class="feature"><span class="stat-icon"><i data-icon="shield"></i></span><h3>تحقق مزدوج</h3><p>نسبة المقاول ونسبة المفتش جنباً إلى جنب، وأي فجوة تتجاوز الحد ترفع تنبيهاً تلقائياً.</p></div>
+          <div class="feature"><span class="stat-icon warn"><i data-icon="spark"></i></span><h3>تنبيه مبكر بالتعثر</h3><p>نموذج يحسب احتمال التعثر من وتيرة الإنجاز والفجوات والبلاغات قبل فوات الأوان.</p></div>
+          <div class="feature"><span class="stat-icon info"><i data-icon="camera"></i></span><h3>توثيق ميداني</h3><p>صور مختومة بالموقع والوقت، وإثبات حضور المفتش، وسجل لا يُعدَّل.</p></div>
+          <div class="feature"><span class="stat-icon"><i data-icon="flag"></i></span><h3>صوت المواطن</h3><p>بلاغ بالصورة والموقع خلال دقيقة، برقم متابعة ومدة معالجة معلنة.</p></div>
+          <div class="feature"><span class="stat-icon warn"><i data-icon="wifiOff"></i></span><h3>يعمل دون اتصال</h3><p>يحفظ المفتش تقييمه في المواقع النائية ويُرفع تلقائياً عند عودة الشبكة.</p></div>
+          <div class="feature"><span class="stat-icon info"><i data-icon="database"></i></span><h3>بيانات مفتوحة</h3><p>مؤشرات عامة قابلة للتنزيل للباحثين والإعلام، مع حماية البيانات الشخصية.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">لكل جهة واجهتها</span>
+          <h2>ستة أدوار، مصدر بيانات واحد</h2>
+        </div>
+        <div class="grid grid-3">
+          <a class="card card-link feature" href="project.html?id=PRJ-2F9A"><span class="stat-icon"><i data-icon="users"></i></span><h3>المواطن</h3><p>يمسح الرمز ويطلع على حالة المشروع ويرفع بلاغاً بالصور والموقع.</p></a>
+          <a class="card card-link feature" href="../contractor/index.html"><span class="stat-icon warn"><i data-icon="building"></i></span><h3>المقاول</h3><p>يرفع تقرير الإنجاز الأسبوعي ويطلب التمديد ويتابع مطابقة نسبه مع تقييم المفتش.</p></a>
+          <a class="card card-link feature" href="../inspector/index.html"><span class="stat-icon info"><i data-icon="camera"></i></span><h3>المفتش</h3><p>يوثق حضوره في الموقع ويقيّم الإنجاز بالصور، ويعمل حتى عند ضعف الشبكة.</p></a>
+          <a class="card card-link feature" href="../municipality/index.html"><span class="stat-icon"><i data-icon="chart"></i></span><h3>البلدية</h3><p>تتابع مشاريع نطاقها على الخريطة وتوزع مهام التفتيش حسب الأولوية.</p></a>
+          <a class="card card-link feature" href="../ministry/index.html"><span class="stat-icon info"><i data-icon="map"></i></span><h3>الوزارة</h3><p>ترى المؤشرات الوطنية والمقارنة بين المناطق وتصدّر التقارير.</p></a>
+          <a class="card card-link feature" href="../admin/users.html"><span class="stat-icon danger"><i data-icon="shield"></i></span><h3>مدير النظام</h3><p>يدير المستخدمين والصلاحيات وينشئ المشاريع واللوحات.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-block-start:0">
+      <div class="container">
+        <div class="cluster between" style="margin-block-end:20px">
+          <div class="section-head" style="margin:0"><span class="eyebrow">مشاريع محدثة</span><h2>آخر التحديثات الميدانية</h2></div>
+          <a class="btn btn-outline" href="projects.html">كل المشاريع <i data-icon="arrow"></i></a>
+        </div>
+        <div class="grid grid-3" id="latest"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var D = DATA, p = D.project('PRJ-2F9A');
+      var total = 0, weighted = 0;
+      D.regions.forEach(function (r) { total += r.projects; weighted += r.projects * r.progress; });
+      document.getElementById('s-projects').textContent = total.toLocaleString('en-US');
+      document.getElementById('s-progress').textContent = Math.round(weighted / total) + '%';
+
+      UI.mount('#board',
+        '<a class="signboard" href="project.html?id=' + p.id + '" style="display:block;text-decoration:none" aria-label="مثال لوحة ميدانية: ' + p.name + '">' +
+          '<div class="signboard-head"><div><h2>' + p.name + '</h2><span class="xs">' + p.owner + '</span></div><span class="mono xs ltr">' + p.id + '</span></div>' +
+          '<div class="signboard-body">' + UI.qr(p.id) +
+            '<dl class="kv"><dt>المقاول</dt><dd>' + p.contractor + '</dd>' +
+            '<dt>الإنجاز (فعلي / مخطط)</dt><dd>' + UI.progress(p.actual, p.planned, { lg: true }) + '<div class="num" style="margin-block-start:6px">' + p.actual + '% / ' + p.planned + '%</div></dd>' +
+            '<dt>موعد التسليم</dt><dd>' + D.date(p.end) + '</dd></dl></div>' +
+          '<div class="signboard-foot">' + icon('alert', 'i-sm') + ' تنبيه مبكر: احتمال التعثر ' + p.risk + '%</div>' +
+        '</a>');
+
+      var latest = D.projects.slice().sort(function (a, b) { return a.updated < b.updated ? 1 : -1; }).slice(0, 3);
+      UI.mount('#latest', latest.map(function (x) { return UI.projectCard(x, 'project.html?id=' + x.id); }).join(''));
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تقرير الإنجاز الأسبوعي — المقاول — شفافية</title>
+  <meta name="description" content="نموذج تقرير الإنجاز الأسبوعي للمقاول.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="app" data-role="contractor" data-root="../" data-page="c-report">
+  <main id="main">
+    <header class="page-head">
+      <div>
+        <h1>تقرير الإنجاز الأسبوعي</h1>
+        <p>الأسبوع 50 (8 – 14 ديسمبر 2026). النسبة التي تصرّح بها تظهر للعموم بجانب تقييم المفتش.</p>
+      </div>
+    </header>
+
+    <form class="grid grid-main-side" id="form" data-demo="أُرسل التقرير وسيُجدول تقييم ميداني للتحقق منه" data-next="contractor/index.html">
+      <div class="stack" style="--gap:16px">
+        <section class="card form" aria-labelledby="h-basic">
+          <h2 class="card-title" id="h-basic">المشروع</h2>
+          <div class="field">
+            <label for="project">اختر المشروع</label>
+            <select class="select" id="project"></select>
+          </div>
+        </section>
+
+        <section class="card form" aria-labelledby="h-ms">
+          <div class="card-head" style="margin:0"><h2 class="card-title" id="h-ms">نسبة إنجاز كل مرحلة</h2><span class="xs muted">وزن كل مرحلة محدد في العقد</span></div>
+          <div id="milestones" class="stack" style="--gap:18px"></div>
+        </section>
+
+        <section class="card form" aria-labelledby="h-res">
+          <h2 class="card-title" id="h-res">الموارد في الموقع هذا الأسبوع</h2>
+          <div class="grid grid-3" style="--gap:14px">
+            <div class="field"><label for="workers">متوسط العمال يومياً</label><input class="input" id="workers" type="number" inputmode="numeric" value="86" min="0"></div>
+            <div class="field"><label for="engineers">المهندسون</label><input class="input" id="engineers" type="number" inputmode="numeric" value="6" min="0"></div>
+            <div class="field"><label for="equipment">المعدات الثقيلة</label><input class="input" id="equipment" type="number" inputmode="numeric" value="14" min="0"></div>
+          </div>
+        </section>
+
+        <section class="card form" aria-labelledby="h-obs">
+          <h2 class="card-title" id="h-obs">العوائق</h2>
+          <fieldset>
+            <legend class="sr-only">نوع العائق</legend>
+            <div class="choices">
+              <label class="choice"><input type="checkbox" name="obs" checked><span>تأخر توريد المواد</span></label>
+              <label class="choice"><input type="checkbox" name="obs"><span>نقل خدمات (كهرباء/مياه)</span></label>
+              <label class="choice"><input type="checkbox" name="obs"><span>تصاريح معلّقة</span></label>
+              <label class="choice"><input type="checkbox" name="obs"><span>ظروف جوية</span></label>
+              <label class="choice"><input type="checkbox" name="obs"><span>نقص العمالة</span></label>
+              <label class="choice"><input type="checkbox" name="obs"><span>لا توجد عوائق</span></label>
+            </div>
+          </fieldset>
+          <div class="field"><label for="notes">تفاصيل</label><textarea class="textarea" id="notes">تأخر وصول شحنة حديد التسليح 9 أيام بسبب المورد. تمت إعادة جدولة أعمال الصب للأسبوع القادم.</textarea></div>
+        </section>
+
+        <section class="card form" aria-labelledby="h-photos">
+          <h2 class="card-title" id="h-photos">الصور</h2>
+          <label class="upload" for="photos"><i data-icon="camera" class="i-lg"></i><strong>أضف 3 صور على الأقل</strong><span class="xs">تُقبل فقط الصور الملتقطة داخل حدود المشروع خلال الأسبوع الحالي.</span></label>
+          <input class="sr-only" id="photos" type="file" accept="image/*" multiple>
+          <div class="gallery" id="gallery"></div>
+        </section>
+      </div>
+
+      <aside class="stack" style="--gap:16px">
+        <section class="card" aria-labelledby="h-sum" style="position:sticky;top:84px">
+          <h2 class="card-title" id="h-sum">ملخص التقرير</h2>
+          <div style="margin-block:14px">
+            <div class="stat-label">النسبة الإجمالية المحسوبة</div>
+            <div class="stat-value" style="font-size:44px"><output id="total" for="milestones">0</output>%</div>
+          </div>
+          <div id="total-bar"></div>
+          <dl class="kv" style="margin-block-start:14px">
+            <dt>آخر تقييم للمفتش</dt><dd id="last-insp">—</dd>
+            <dt>المخطط حتى نهاية الأسبوع</dt><dd id="planned">—</dd>
+          </dl>
+          <div id="gap-note" aria-live="polite"></div>
+          <label class="check small" style="margin-block-start:10px"><input type="checkbox" required> <span>أقر بصحة البيانات، وأعلم أنها ستُقارن بتقييم المفتش الميداني وتُنشر للعموم.</span></label>
+          <div class="form-actions">
+            <button class="btn btn-primary btn-block" type="submit"><i data-icon="send"></i> إرسال التقرير</button>
+            <button class="btn btn-ghost btn-block" type="button" data-toast="حُفظت المسودة على جهازك">حفظ كمسودة</button>
+          </div>
+        </section>
+      </aside>
+    </form>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      var D = DATA, mine = D.byContractor(D.CONTRACTOR);
+      var sel = document.getElementById('project'), pre = UI.param('project');
+      sel.innerHTML = mine.map(function (p) { return '<option value="' + p.id + '"' + (p.id === pre ? ' selected' : '') + '>' + p.name + ' (' + p.id + ')</option>'; }).join('');
+      UI.mount('#gallery', UI.photos(3, ['الواجهة الشمالية', 'أعمال الصب', 'الجسر']));
+
+      var WEIGHTS = [10, 25, 35, 22, 8];
+
+      function build() {
+        var p = D.project(sel.value);
+        var prev = 0;
+        UI.mount('#milestones', D.milestones(p).map(function (m, i) {
+          var span = m.at - prev;
+          var pct = Math.max(0, Math.min(100, Math.round((p.actual - prev) / span * 100)));
+          prev = m.at;
+          return '<div class="field"><div class="cluster between"><label for="m' + i + '">' + m.name + ' <span class="xs muted">(وزنها ' + WEIGHTS[i] + '%)</span></label><output class="num" id="o' + i + '" for="m' + i + '"><b>' + pct + '%</b></output></div>' +
+            '<input class="range" type="range" id="m' + i + '" min="0" max="100" step="5" value="' + pct + '" data-w="' + WEIGHTS[i] + '"></div>';
+        }).join(''));
+        document.getElementById('last-insp').textContent = p.inspected + '% · ' + D.date(p.updated);
+        document.getElementById('planned').textContent = Math.min(100, p.planned + 2) + '%';
+        calc();
+      }
+
+      function calc() {
+        var p = D.project(sel.value), total = 0;
+        document.querySelectorAll('#milestones .range').forEach(function (r, i) {
+          total += r.value * r.getAttribute('data-w') / 100;
+          document.getElementById('o' + i).innerHTML = '<b>' + r.value + '%</b>';
+        });
+        total = Math.round(total);
+        document.getElementById('total').textContent = total;
+        UI.mount('#total-bar', UI.progress(total, Math.min(100, p.planned + 2), { lg: true }));
+        var jump = total - p.inspected;
+        UI.mount('#gap-note', jump > 5
+          ? '<div class="notice warn small">' + icon('alert') + '<div>النسبة تزيد <b>' + jump + ' نقطة</b> على آخر تقييم للمفتش. الزيادات الكبيرة تُحال تلقائياً لتحقق ميداني عاجل.</div></div>'
+          : '<div class="notice success small">' + icon('check') + '<div>الزيادة منطقية مقارنة بآخر تقييم (' + (jump >= 0 ? '+' : '') + jump + ' نقطة).</div></div>');
+      }
+
+      sel.addEventListener('change', build);
+      document.getElementById('milestones').addEventListener('input', calc);
+      build();
+    })();
+  </script>
+</body>
+</html>
