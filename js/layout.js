@@ -266,6 +266,11 @@
     if (b) { e.preventDefault(); toast(b.getAttribute('data-toast')); }
   });
 
+  /* طبقة الحركة: تُحمَّل بعد أن ترسم الصفحة محتواها */
+  var ms = document.createElement('script');
+  ms.src = ROOT + 'js/motion.js';
+  document.body.appendChild(ms);
+
   /* استبدال <i data-icon="name"> بأيقونات */
   Array.prototype.forEach.call(document.querySelectorAll('[data-icon]'), function (el) {
     el.outerHTML = icon(el.getAttribute('data-icon'), el.className);
