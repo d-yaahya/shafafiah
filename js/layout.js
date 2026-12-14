@@ -111,6 +111,7 @@
       name: 'الوزارة', user: 'عبدالله المطيري', org: 'وكالة المشاريع', theme: 'dark',
       nav: [
         ['ministry/index.html', 'المؤشرات الوطنية', 'n-dash', 'map'],
+        ['ministry/ranking.html', 'ترتيب المدن والمناطق', 'n-rank', 'chart'],
         ['ministry/reports.html', 'التقارير', 'n-reports', 'download']
       ]
     },
