@@ -41,9 +41,13 @@
             <h2 id="h-cities">أيّ المدن التزمت بخطتها أكثر؟</h2>
             <p id="cities-sub">المقارنة على ما أُنجز فعلاً مقابل ما كان مخططاً إنجازه في الشهر، موزوناً بقيمة العقود.</p>
           </div>
-          <div class="tabs" role="group" aria-label="فترة الترتيب" id="c-kind">
-            <button type="button" data-v="month">هذا الشهر</button>
-            <button type="button" data-v="year">هذا العام</button>
+          <div class="cluster" style="--gap:10px">
+            <div class="tabs" role="group" aria-label="نوع الفترة" id="c-kind">
+              <button type="button" data-v="month">شهري</button>
+              <button type="button" data-v="year">سنوي</button>
+            </div>
+            <label class="sr-only" for="c-period">الفترة</label>
+            <select class="select" id="c-period" style="width:auto;min-width:170px"></select>
           </div>
         </div>
         <div class="grid grid-3">
@@ -154,12 +158,16 @@
 
     /* موجز ترتيب المدن للمواطن: الأعلى والأكثر تحسناً، ومدينتك فقط */
     (function () {
-      var K = RANKING, kind = 'month', sel = document.getElementById('c-city');
+      var K = RANKING, kind = 'month', pid = '', sel = document.getElementById('c-city'), fp = document.getElementById('c-period');
       DATA.cities.map(function (c) { return c.name; }).sort().forEach(function (n) { sel.insertAdjacentHTML('beforeend', '<option>' + n + '</option>'); });
       sel.value = 'الرياض';
       function render() {
         document.querySelectorAll('#c-kind button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === kind)); });
-        var period = K.periods(kind)[0], prevWord = kind === 'month' ? 'الشهر السابق' : 'العام السابق';
+        var list = K.periods(kind);
+        fp.innerHTML = list.map(function (p) { return '<option value="' + p.id + '">' + p.label + '</option>'; }).join('');
+        if (!list.some(function (p) { return p.id === pid; })) pid = list[0].id;
+        fp.value = pid;
+        var period = K.find(kind, pid), prevWord = kind === 'month' ? 'الشهر السابق' : 'العام السابق';
         var rows = K.table('city', period, {}), ranked = rows.filter(function (x) { return !x.small; });
         var avg = K.overall(period, {});
         document.getElementById('cities-sub').textContent = period.label + ': المقارنة على ما أُنجز فعلاً مقابل ما كان مخططاً إنجازه في الفترة، موزوناً بقيمة العقود.';
@@ -175,21 +183,22 @@
           : '<p class="small muted">لا توجد فترة سابقة للمقارنة.</p>');
         mine(rows, ranked.length, prevWord);
       }
-      var last = null;
+      var last = null, lastMine = null;
       function mine(rows, n, prevWord) {
         if (rows) last = { rows: rows, n: n, prevWord: prevWord };
         var x = last.rows.filter(function (r) { return r.id === sel.value; })[0];
         if (!x) return;
-        var t = K.tone(x.adherence);
+        var t = K.tone(x.adherence), prevMine = lastMine; lastMine = x.adherence;
         var move = x.change == null ? '' : x.change > 0 ? '<span class="move up">▲ تقدّمت ' + x.change + ' مراكز</span>' : x.change < 0 ? '<span class="move down">▼ تراجعت ' + (-x.change) + ' مراكز</span>' : '<span class="move same">● المركز نفسه</span>';
         UI.mount('#c-mine', x.small ?
           '<div class="big num text-' + t + '" style="font-size:var(--text-2xl);font-weight:700">' + x.adherence + '%</div><p class="small muted" style="margin-block-start:6px">مشاريع ' + x.name + ' أقل من ' + K.MIN + '، لذلك لا تدخل الترتيب حتى لا يتغير مركزها كثيراً بسبب مشروع واحد.</p>' :
-          '<div class="cluster between"><div class="num text-' + t + '" style="font-size:var(--text-2xl);font-weight:700">' + x.adherence + '%</div><span class="pill pill-primary">المركز ' + x.rank + ' من ' + last.n + '</span></div>' +
+          '<div class="cluster between"><div class="num text-' + t + '" data-count' + (prevMine != null ? ' data-from="' + prevMine + '"' : '') + ' style="font-size:var(--text-2xl);font-weight:700">' + x.adherence + '%</div><span class="pill pill-primary">المركز ' + x.rank + ' من ' + last.n + '</span></div>' +
           '<div class="cluster" style="--gap:10px;margin-block-start:8px"><span class="pill pill-' + t + '">' + K.verdict(x.adherence) + '</span>' + move + '</div>' +
           '<p class="xs muted" style="margin-block-start:12px">' + x.projects + ' مشروعاً في ' + x.name + (x.prevAdherence != null ? ' · كانت ' + x.prevAdherence + '% في ' + last.prevWord : '') + '</p>' +
           '<a class="btn btn-outline btn-sm" style="margin-block-start:12px" href="projects.html">مشاريع مدينتك ' + icon('arrow') + '</a>');
       }
-      document.getElementById('c-kind').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; kind = b.getAttribute('data-v'); render(); });
+      document.getElementById('c-kind').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; kind = b.getAttribute('data-v'); pid = ''; render(); });
+      fp.addEventListener('change', function () { pid = fp.value; render(); });
       sel.addEventListener('change', function () { mine(); });
       render();
     })();
