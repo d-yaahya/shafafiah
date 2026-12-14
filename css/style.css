@@ -672,3 +672,37 @@ a.party:hover { border-color: var(--c-primary); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ============================================================
+   ترتيب المدن والمناطق
+   ============================================================ */
+.filters { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); align-items: end; }
+.filters .tabs { width: max-content; max-width: 100%; }
+.rank-no { display: inline-grid; place-items: center; min-width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--c-surface-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+.rank-no.top { background: var(--c-accent-soft); color: var(--c-warning); }
+.move { display: inline-flex; align-items: center; gap: 2px; font-size: var(--text-xs); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.move.up { color: var(--c-success); }
+.move.down { color: var(--c-danger); }
+.move.same { color: var(--c-muted); }
+.adh { display: grid; grid-template-columns: minmax(80px, 1fr) 48px; gap: 8px; align-items: center; }
+.adh .progress { height: 10px; }
+.rank-table tr.is-small td { color: var(--c-muted); }
+.rank-table tr.is-picked { background: var(--c-primary-soft); }
+.rank-table .check { min-height: 0; padding: 0; justify-content: center; }
+.rank-table td:first-child { min-width: 0; }
+.chart .ref-line { stroke: var(--c-ink); stroke-width: 1; stroke-dasharray: 2 4; opacity: .5; }
+.chart .avg-line { fill: none; stroke: var(--c-muted); stroke-width: 2; stroke-dasharray: 5 5; }
+.chart .s-line { fill: none; stroke-width: 2.5; }
+.chart .s1 { stroke: var(--c-primary); } .chart .s2 { stroke: var(--c-accent); } .chart .s3 { stroke: var(--c-info); } .chart .s4 { stroke: var(--c-danger); }
+.chart .d1 { fill: var(--c-primary); } .chart .d2 { fill: var(--c-accent); } .chart .d3 { fill: var(--c-info); } .chart .d4 { fill: var(--c-danger); }
+.k1 { --k: var(--c-primary); } .k2 { --k: var(--c-accent); } .k3 { --k: var(--c-info); } .k4 { --k: var(--c-danger); }
+.versus { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.versus .card { box-shadow: none; background: var(--c-surface-2); border-top: 4px solid var(--k, var(--c-primary)); }
+.versus .big { font-size: var(--text-2xl); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.movers { list-style: none; display: grid; gap: 10px; margin: 0; padding: 0; }
+.movers li { display: flex; align-items: center; gap: 10px; font-size: var(--text-sm); }
+.movers li b { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+.podium { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.podium li { display: grid; grid-template-columns: 32px 1fr auto; gap: 10px; align-items: center; font-size: var(--text-sm); }
+.rank-table th, .rank-table td { padding-block: 8px; }
+.rank-table td:nth-child(4) { white-space: nowrap; }
