@@ -27,6 +27,20 @@
 
     <section class="grid grid-4" aria-label="المؤشرات الرئيسية" id="kpis" style="margin-block-end:20px"></section>
 
+    <section class="card" aria-labelledby="h-league" style="margin-block-end:20px">
+      <div class="card-head">
+        <div><h2 class="card-title" id="h-league">ترتيب المدن</h2><p class="card-sub" id="league-sub"></p></div>
+        <div class="cluster" style="--gap:8px">
+          <div class="tabs" role="group" aria-label="فترة الترتيب" id="league-kind">
+            <button type="button" data-v="month">الشهر</button>
+            <button type="button" data-v="year">العام</button>
+          </div>
+          <a class="btn btn-outline" id="league-more" href="ranking.html">الترتيب الكامل <i data-icon="arrow"></i></a>
+        </div>
+      </div>
+      <div class="grid grid-4" id="league"></div>
+    </section>
+
     <div class="grid grid-side-main" style="margin-block-end:20px">
       <section class="card" aria-labelledby="h-map">
         <div class="card-head"><h2 class="card-title" id="h-map">متوسط الإنجاز حسب المنطقة</h2><span class="xs muted">اختر منطقة</span></div>
@@ -73,6 +87,7 @@
   <script src="../js/data.js"></script>
   <script src="../js/ui.js"></script>
   <script src="../js/layout.js"></script>
+  <script src="../js/ranking.js"></script>
   <script>
     (function () {
       var D = DATA, R = D.regions, selected = 'الرياض';
@@ -112,6 +127,29 @@
         var pct = Math.round(r.delayed / r.projects * 100);
         return '<div class="hbar"><span>' + r.name + '</span><div class="progress"><div class="progress-fill ' + (pct >= 15 ? 'danger' : pct >= 11 ? 'warn' : 'success') + '" style="width:' + pct * 4 + '%"></div></div><b class="num small">' + pct + '%</b></div>';
       }).join(''));
+    })();
+
+    /* موجز ترتيب المدن */
+    (function () {
+      var K = RANKING, kind = 'month';
+      function render() {
+        document.querySelectorAll('#league-kind button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === kind)); });
+        var period = K.periods(kind)[0];
+        var rows = K.table('city', period, {}).filter(function (x) { return !x.small; });
+        var avg = K.overall(period, {});
+        var movers = rows.filter(function (x) { return x.delta != null; }).sort(function (a, b) { return b.delta - a.delta; });
+        document.getElementById('league-sub').textContent = period.label + ' · الالتزام بالخطة موزوناً بقيمة العقود · ' + rows.length + ' مدينة';
+        document.getElementById('league-more').href = 'ranking.html?level=city&kind=' + kind + '&period=' + period.id;
+        function li(x, i) { return '<li><span class="rank-no' + (x.rank <= 3 ? ' top' : '') + '">' + x.rank + '</span><span>' + x.name + '<span class="xs muted"> · ' + x.sub + '</span></span><b class="num text-' + K.tone(x.adherence) + '">' + x.adherence + '%</b></li>'; }
+        UI.mount('#league',
+          '<div><div class="stat-label">المتوسط الوطني</div><div class="stat-value text-' + K.tone(avg.adherence) + '">' + avg.adherence + '%</div><span class="pill pill-' + K.tone(avg.adherence) + '">' + K.verdict(avg.adherence) + '</span>' +
+            (movers.length ? '<p class="small" style="margin-block-start:14px"><span class="muted">الأكثر تحسناً:</span> <b>' + movers[0].name + '</b> <span class="move up">▲ ' + movers[0].delta + ' نقطة</span></p>' : '') + '</div>' +
+          '<div><h3 class="small muted" style="margin-block-end:8px">الأعلى التزاماً</h3><ul class="podium">' + rows.slice(0, 3).map(li).join('') + '</ul></div>' +
+          '<div><h3 class="small muted" style="margin-block-end:8px">الأقل التزاماً</h3><ul class="podium">' + rows.slice(-3).map(li).join('') + '</ul></div>' +
+          '<div><h3 class="small muted" style="margin-block-end:8px">الأكثر تراجعاً</h3><ul class="podium">' + movers.slice(-3).reverse().filter(function (x) { return x.delta < 0; }).map(function (x) { return '<li><span class="move down">▼</span><span>' + x.name + '</span><b dir="ltr" class="num text-danger">' + x.delta + '</b></li>'; }).join('') + '</ul></div>');
+      }
+      document.getElementById('league-kind').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; kind = b.getAttribute('data-v'); render(); });
+      render();
     })();
   </script>
 </body>

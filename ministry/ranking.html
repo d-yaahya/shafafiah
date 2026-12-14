@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ترتيب المدن والمناطق — الوزارة — شفافية</title>
+  <meta name="description" content="مقارنة المدن والمناطق بالالتزام بخطة الإنجاز شهرياً وربعياً وسنوياً، مع فلاتر وترتيب ومقارنة مباشرة.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-layout="app" data-role="ministry" data-root="../" data-page="n-rank">
+  <main id="main">
+    <header class="page-head">
+      <div>
+        <h1>ترتيب المدن والمناطق</h1>
+        <p>من التزم بخطته أكثر؟ المقارنة على <b>الالتزام بالخطة</b>: ما أُنجز فعلاً مقابل ما كان مخططاً إنجازه في الفترة، موزوناً بقيمة العقود.</p>
+      </div>
+      <div class="cluster">
+        <a class="btn btn-outline" href="#method"><i data-icon="file"></i> طريقة الحساب</a>
+        <a class="btn btn-primary" href="reports.html"><i data-icon="download"></i> تصدير تقرير</a>
+      </div>
+    </header>
+
+    <section class="card" aria-label="الفلاتر" style="margin-block-end:20px">
+      <div class="filters">
+        <div class="field">
+          <span class="label" id="l-level">المستوى</span>
+          <div class="tabs" role="group" aria-labelledby="l-level" id="f-level">
+            <button type="button" data-v="city">المدن</button>
+            <button type="button" data-v="region">المناطق</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label" id="l-kind">نوع الفترة</span>
+          <div class="tabs" role="group" aria-labelledby="l-kind" id="f-kind">
+            <button type="button" data-v="month">شهري</button>
+            <button type="button" data-v="quarter">ربعي</button>
+            <button type="button" data-v="year">سنوي</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-period">الفترة</label>
+          <select class="select" id="f-period"></select>
+        </div>
+        <div class="field">
+          <label for="f-region">المنطقة</label>
+          <select class="select" id="f-region"><option value="">كل المناطق</option></select>
+        </div>
+        <div class="field">
+          <label for="f-type">نوع المشروع</label>
+          <select class="select" id="f-type"><option value="">كل الأنواع</option></select>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid grid-4" aria-label="ملخص الفترة" id="kpis" style="margin-block-end:20px"></section>
+
+    <div class="grid grid-main-side" style="margin-block-end:20px">
+      <section class="card card-flush" aria-labelledby="h-table">
+        <div class="card-head">
+          <div><h2 class="card-title" id="h-table">جدول الترتيب</h2><p class="card-sub" id="table-sub"></p></div>
+          <span class="xs muted">حدّد حتى 4 للمقارنة</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table rank-table">
+            <thead><tr>
+              <th scope="col">المركز</th>
+              <th scope="col" id="th-name">المدينة</th>
+              <th scope="col">الالتزام بالخطة</th>
+              <th scope="col">التغير</th>
+              <th scope="col">آخر 6 فترات</th>
+              <th scope="col">المشاريع</th>
+              <th scope="col">قارن</th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="xs muted" style="padding:12px 20px 16px" id="small-note"></p>
+      </section>
+
+      <div class="grid" style="align-content:start">
+        <section class="card" aria-labelledby="h-up">
+          <div class="card-head"><h2 class="card-title" id="h-up">الأكثر تحسناً</h2><span class="xs muted" id="up-sub"></span></div>
+          <ul class="movers" id="up"></ul>
+        </section>
+        <section class="card" aria-labelledby="h-down">
+          <div class="card-head"><h2 class="card-title" id="h-down">الأكثر تراجعاً</h2><span class="xs muted" id="down-sub"></span></div>
+          <ul class="movers" id="down"></ul>
+        </section>
+      </div>
+    </div>
+
+    <section class="card" aria-labelledby="h-chart" style="margin-block-end:20px">
+      <div class="card-head"><h2 class="card-title" id="h-chart">التطور عبر الزمن</h2><span class="xs muted" id="chart-sub"></span></div>
+      <div id="chart"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-vs" style="margin-block-end:20px">
+      <div class="card-head"><h2 class="card-title" id="h-vs">مقارنة مباشرة</h2><span class="xs muted" id="vs-sub"></span></div>
+      <div class="versus" id="versus" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="method" aria-labelledby="h-method" style="background:var(--c-surface-2)">
+      <h2 class="card-title" id="h-method" style="margin-block-end:10px">طريقة الحساب</h2>
+      <ul class="small" style="display:grid;gap:8px;padding-inline-start:20px;margin:0">
+        <li><b>الالتزام بالخطة</b> = نقاط الإنجاز المعتمدة في الفترة ÷ نقاط الإنجاز المخطط تحقيقها في الفترة × 100. فوق 100% يعني أن المدينة أنجزت أكثر من خطتها.</li>
+        <li>نقاط الإنجاز تُوزن بقيمة عقد كل مشروع، فلا يساوي مشروعُ حديقةٍ صغيرة جسراً كبيراً.</li>
+        <li>لا نقارن نسبة الإنجاز الخام، لأن المدن التي بدأت مشاريعها مبكراً ستتصدر دائماً بغض النظر عن التزامها.</li>
+        <li>المدن التي لديها أقل من <span id="min"></span> مشاريع في النطاق المختار تظهر في آخر الجدول دون مركز، لأن مشروعاً واحداً يكفي لتغيير ترتيبها كثيراً.</li>
+        <li>المنطقة = مجموع مدنها موزوناً. والأرقام هنا من التقييمات الميدانية المعتمدة لا من تصريح المقاول.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/ranking.js"></script>
+  <script>
+    (function () {
+      var K = RANKING, D = DATA;
+      var q = new URLSearchParams(location.search);
+      var S = {
+        level: q.get('level') === 'region' ? 'region' : 'city',
+        kind: ['month', 'quarter', 'year'].indexOf(q.get('kind')) >= 0 ? q.get('kind') : 'month',
+        period: q.get('period') || '',
+        region: q.get('region') || '',
+        type: q.get('type') || '',
+        picked: []
+      };
+      document.getElementById('min').textContent = K.MIN;
+
+      /* تعبئة القوائم */
+      var fRegion = document.getElementById('f-region'), fType = document.getElementById('f-type'), fPeriod = document.getElementById('f-period');
+      D.regions.map(function (r) { return r.name; }).sort().forEach(function (n) { fRegion.insertAdjacentHTML('beforeend', '<option>' + n + '</option>'); });
+      K.TYPES.forEach(function (t) { fType.insertAdjacentHTML('beforeend', '<option>' + t.name + '</option>'); });
+      fRegion.value = S.region; fType.value = S.type;
+
+      function fillPeriods() {
+        var list = K.periods(S.kind);
+        fPeriod.innerHTML = list.map(function (p) { return '<option value="' + p.id + '">' + p.label + '</option>'; }).join('');
+        if (!list.some(function (p) { return p.id === S.period; })) S.period = list[0].id;
+        fPeriod.value = S.period;
+      }
+      function pressed(groupId, v) {
+        document.querySelectorAll('#' + groupId + ' button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v)); });
+      }
+
+      var KIND_WORD = { month: 'الشهر', quarter: 'الربع', year: 'العام' };
+      var PREV_WORD = { month: 'الشهر السابق', quarter: 'الربع السابق', year: 'العام السابق' };
+      var NOUN = { city: ['المدينة', 'مدينة', 'مدن'], region: ['المنطقة', 'منطقة', 'مناطق'] };
+
+      function moveHtml(x) {
+        if (x.change == null) return '<span class="move same">' + (x.small ? '—' : 'جديد') + '</span>';
+        if (x.change > 0) return '<span class="move up" aria-label="تقدّم ' + x.change + ' مراكز">▲ ' + x.change + '</span>';
+        if (x.change < 0) return '<span class="move down" aria-label="تراجع ' + (-x.change) + ' مراكز">▼ ' + (-x.change) + '</span>';
+        return '<span class="move same" aria-label="المركز نفسه">●</span>';
+      }
+      function adhBar(v) {
+        var t = K.tone(v);
+        return '<div class="adh"><div class="progress" aria-hidden="true"><div class="progress-fill ' + (t === 'warning' ? 'warn' : t) + '" style="width:' + Math.min(100, v / 1.3) + '%"></div><div class="progress-plan" style="inset-inline-start:' + (100 / 1.3) + '%"></div></div><b class="num text-' + t + '">' + v + '%</b></div>';
+      }
+      function mini(vals) {
+        var W = 96, H = 28, lo = Math.min.apply(null, vals.concat([90])) - 3, hi = Math.max.apply(null, vals.concat([105])) + 3;
+        function x(i) { return 3 + i * (W - 6) / Math.max(1, vals.length - 1); }
+        function y(v) { return H - 3 - (v - lo) / (hi - lo) * (H - 6); }
+        var d = vals.map(function (v, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); }).join('');
+        return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" style="width:96px" role="img" aria-label="الالتزام في آخر الفترات: ' + vals.join('، ') + '%"><g direction="ltr"><line class="ref-line" x1="0" x2="' + W + '" y1="' + y(100) + '" y2="' + y(100) + '"/><path class="line-actual" style="stroke-width:2" d="' + d + '"/><circle class="dot" style="stroke-width:2" cx="' + x(vals.length - 1) + '" cy="' + y(vals[vals.length - 1]) + '" r="2.5"/></g></svg>';
+      }
+
+      /* الرسم الخطي للعناصر المختارة مقابل المتوسط */
+      function lineChart(sets, avg) {
+        var W = 760, H = 280, L = 40, R = 14, T = 14, B = 30, w = W - L - R, h = H - T - B;
+        var all = [100];
+        sets.forEach(function (s) { s.pts.forEach(function (p) { all.push(p.v); }); });
+        avg.forEach(function (p) { all.push(p.v); });
+        var lo = Math.floor((Math.min.apply(null, all) - 5) / 10) * 10, hi = Math.ceil((Math.max.apply(null, all) + 5) / 10) * 10;
+        var n = avg.length;
+        /* الزمن من اليمين إلى اليسار في الواجهة العربية: الأقدم يميناً */
+        function x(i) { return W - R - (n === 1 ? w / 2 : i * w / (n - 1)); }
+        function y(v) { return T + h - (v - lo) / (hi - lo) * h; }
+        var g = '';
+        for (var v = lo; v <= hi; v += 10) g += '<line class="grid-line" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '%</text>';
+        g += '<line class="ref-line" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(100) + '" y2="' + y(100) + '"/>';
+        avg.forEach(function (p, i) { if (n <= 12 || i % 2 === 0 || i === n - 1) g += '<text x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + p.label + '</text>'; });
+        function path(pts) { return pts.map(function (p, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(p.v).toFixed(1); }).join(''); }
+        var lines = '<path class="avg-line" d="' + path(avg) + '"/>';
+        sets.forEach(function (s, k) {
+          lines += '<path class="s-line s' + (k + 1) + '" d="' + path(s.pts) + '"/>';
+          var last = s.pts[s.pts.length - 1];
+          lines += '<circle class="d' + (k + 1) + '" cx="' + x(s.pts.length - 1) + '" cy="' + y(last.v) + '" r="4"/>';
+        });
+        var desc = sets.map(function (s) { return s.name + ' ' + s.pts[s.pts.length - 1].v + '%'; }).join('، ');
+        return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="تطور الالتزام بالخطة. آخر فترة: ' + desc + '، والمتوسط ' + avg[avg.length - 1].v + '%"><g direction="ltr">' + g + lines + '</g></svg>' +
+          '<div class="progress-legend">' + sets.map(function (s, k) { return '<span class="key k' + (k + 1) + '">' + s.name + '</span>'; }).join('') +
+          '<span class="key" style="--k:var(--c-muted)">المتوسط (متقطع)</span><span class="key" style="--k:var(--c-ink)">خط 100% = الخطة</span></div>';
+      }
+
+      function render() {
+        pressed('f-level', S.level); pressed('f-kind', S.kind);
+        fillPeriods();
+        var period = K.find(S.kind, S.period);
+        var opts = { region: S.region, type: S.type };
+        var rows = K.table(S.level, period, opts);
+        var ranked = rows.filter(function (x) { return !x.small; });
+        var avg = K.overall(period, opts);
+        var N = NOUN[S.level];
+
+        /* حفظ الحالة في الرابط ليمكن مشاركته */
+        var p = new URLSearchParams({ level: S.level, kind: S.kind, period: S.period });
+        if (S.region) p.set('region', S.region);
+        if (S.type) p.set('type', S.type);
+        history.replaceState(null, '', '?' + p.toString());
+
+        /* الاختيار الافتراضي للمقارنة: الأول والأخير */
+        S.picked = S.picked.filter(function (id) { return rows.some(function (x) { return x.id === id; }); });
+        if (!S.picked.length && ranked.length) {
+          S.picked = [ranked[0].id];
+          if (ranked.length > 1) S.picked.push(ranked[ranked.length - 1].id);
+        }
+
+        var scope = (S.region ? S.region : 'كل المناطق') + (S.type ? ' · ' + S.type : '');
+        document.getElementById('th-name').textContent = N[0];
+        document.getElementById('table-sub').textContent = period.label + ' · ' + scope + ' · ' + ranked.length + ' ' + (ranked.length > 10 ? N[1] : N[2]) + (rows.prev ? ' · التغير مقارنة بـ' + rows.prev.label : '');
+
+        /* المؤشرات */
+        var top = ranked[0], ahead = ranked.filter(function (x) { return x.adherence >= 100; }).length, behind = ranked.filter(function (x) { return x.adherence < 90; }).length;
+        var movers = ranked.filter(function (x) { return x.delta != null; }).slice().sort(function (a, b) { return b.delta - a.delta; });
+        function kpi(ic, t, label, value, sub, subCls) { return '<div class="card stat"><span class="stat-icon ' + t + '">' + icon(ic) + '</span><span class="stat-label">' + label + '</span><span class="stat-value">' + value + '</span><span class="stat-delta ' + (subCls || 'muted') + '">' + sub + '</span></div>'; }
+        UI.mount('#kpis',
+          kpi('chart', 'info', (S.region ? 'متوسط ' + S.region : 'المتوسط الوطني') + ' — ' + KIND_WORD[S.kind], avg.adherence + '%', K.verdict(avg.adherence), 'text-' + K.tone(avg.adherence)) +
+          (top ? kpi('flag', '', 'الأولى في ' + period.label, top.name, top.adherence + '% من الخطة' + (top.sub && S.level === 'city' ? ' · ' + top.sub : '')) : '') +
+          (movers.length ? kpi('spark', 'warn', 'الأكثر تحسناً', movers[0].name, '<bdi dir="ltr">+' + movers[0].delta + '</bdi> نقطة عن ' + PREV_WORD[S.kind], 'text-success') : kpi('spark', 'warn', 'الأكثر تحسناً', '—', 'لا توجد فترة سابقة للمقارنة')) +
+          kpi('alert', 'danger', N[2] + ' متأخرة عن خطتها', behind + ' من ' + ranked.length, 'أقل من 90% · ' + ahead + ' متقدمة على الخطة', 'text-danger'));
+
+        /* الجدول */
+        UI.mount('#rows', rows.map(function (x) {
+          var on = S.picked.indexOf(x.id) >= 0;
+          var dis = !on && S.picked.length >= 4;
+          return '<tr class="' + (x.small ? 'is-small' : '') + (on ? ' is-picked' : '') + '">' +
+            '<td>' + (x.rank ? '<span class="rank-no' + (x.rank <= 3 ? ' top' : '') + '">' + x.rank + '</span>' : '<span class="rank-no" title="عينة صغيرة">—</span>') + '</td>' +
+            '<th scope="row" style="font-weight:600;text-align:start">' + x.name + (S.level === 'city' && !S.region ? '<div class="xs muted" style="font-weight:400">' + x.sub + '</div>' : '') + '</th>' +
+            '<td>' + adhBar(x.adherence) + '</td>' +
+            '<td>' + moveHtml(x) + (x.delta != null ? '<div class="xs muted num" style="white-space:nowrap"><bdi dir="ltr">' + (x.delta > 0 ? '+' : '') + x.delta + '</bdi> نقطة</div>' : '') + '</td>' +
+            '<td>' + mini(x.trend) + '</td>' +
+            '<td class="num">' + x.projects + (x.small ? ' <span class="pill plain" style="font-size:11px">عينة صغيرة</span>' : '') + '</td>' +
+            '<td><label class="check"><input type="checkbox" data-pick="' + x.id + '"' + (on ? ' checked' : '') + (dis ? ' disabled' : '') + ' aria-label="قارن ' + x.name + '"></label></td></tr>';
+        }).join('') || '<tr><td colspan="7" class="muted">لا توجد بيانات لهذا النطاق.</td></tr>');
+        var smallN = rows.length - ranked.length;
+        document.getElementById('small-note').textContent = smallN ? smallN + ' ' + (smallN > 2 ? N[2] : N[1]) + ' بأقل من ' + K.MIN + ' مشاريع في هذا النطاق: تظهر دون مركز.' : '';
+
+        /* الأكثر تحسناً وتراجعاً */
+        var subTxt = rows.prev ? 'مقارنة بـ' + rows.prev.label : 'لا توجد فترة سابقة';
+        document.getElementById('up-sub').textContent = subTxt;
+        document.getElementById('down-sub').textContent = subTxt;
+        function moverLi(x, up) { return '<li><span class="move ' + (up ? 'up' : 'down') + '">' + (up ? '▲' : '▼') + '</span><span>' + x.name + '<span class="xs muted"> · <bdi dir="ltr">' + x.prevAdherence + '%</bdi> ← <bdi dir="ltr">' + x.adherence + '%</bdi></span></span><b dir="ltr" class="' + (up ? 'text-success' : 'text-danger') + '">' + (x.delta > 0 ? '+' : '') + x.delta + '</b></li>'; }
+        UI.mount('#up', movers.filter(function (x) { return x.delta > 0; }).slice(0, 5).map(function (x) { return moverLi(x, true); }).join('') || '<li class="muted">—</li>');
+        UI.mount('#down', movers.slice().reverse().filter(function (x) { return x.delta < 0; }).slice(0, 5).map(function (x) { return moverLi(x, false); }).join('') || '<li class="muted">—</li>');
+
+        /* الرسم */
+        var picked = S.picked.map(function (id) { return rows.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
+        var span = { month: 12, quarter: 7, year: 2 }[S.kind];
+        var allEnt = { cities: D.cities.filter(function (c) { return !S.region || c.region === S.region; }) };
+        var avgSeries = K.series(allEnt, period, span, S.type);
+        document.getElementById('chart-sub').textContent = 'آخر ' + avgSeries.length + ' ' + { month: 'أشهر', quarter: 'أرباع', year: 'سنوات' }[S.kind] + ' حتى ' + period.label;
+        UI.mount('#chart', picked.length ? lineChart(picked.map(function (x) { return { name: x.name, pts: K.series(x.ent, period, span, S.type) }; }), avgSeries) : '<p class="small muted">حدّد ' + N[1] + ' من الجدول لعرض تطورها.</p>');
+
+        /* المقارنة المباشرة */
+        document.getElementById('vs-sub').textContent = period.label + ' · ' + scope;
+        UI.mount('#versus', picked.map(function (x, k) {
+          var types = K.typesFor(x.ent, period);
+          var t = K.tone(x.adherence);
+          return '<article class="card k' + (k + 1) + '">' +
+            '<div class="cluster between"><h3 class="card-title">' + x.name + '</h3>' + (x.rank ? '<span class="pill pill-primary">المركز ' + x.rank + ' من ' + ranked.length + '</span>' : '<span class="pill plain">عينة صغيرة</span>') + '</div>' +
+            '<div class="big text-' + t + '" style="margin-block:10px 2px">' + x.adherence + '%</div>' +
+            '<span class="pill pill-' + t + '">' + K.verdict(x.adherence) + '</span>' +
+            '<dl class="facts" style="margin-block-start:14px"><div><dt>المنجز</dt><dd class="num">' + x.actual.toFixed(1) + '</dd></div><div><dt>المخطط</dt><dd class="num">' + x.planned.toFixed(1) + '</dd></div><div><dt>المشاريع</dt><dd class="num">' + x.projects + '</dd></div></dl>' +
+            '<p class="xs muted" style="margin-block-start:8px">نقاط إنجاز في الفترة · قيمة العقود ' + x.budget.toFixed(1) + ' مليار ريال</p>' +
+            '<p class="xs muted" style="margin-block-start:12px">الأقوى: <b>' + types[0].name + '</b> (' + types[0].v + '%) · الأضعف: <b>' + types[types.length - 1].name + '</b> (' + types[types.length - 1].v + '%)</p>' +
+            '</article>';
+        }).join('') || '<p class="small muted">حدّد ' + N[1] + ' أو أكثر من الجدول للمقارنة.</p>');
+      }
+
+      /* الأحداث */
+      document.getElementById('f-level').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S.level = b.getAttribute('data-v'); S.picked = []; render(); });
+      document.getElementById('f-kind').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S.kind = b.getAttribute('data-v'); S.period = ''; render(); });
+      fPeriod.addEventListener('change', function () { S.period = fPeriod.value; render(); });
+      fRegion.addEventListener('change', function () { S.region = fRegion.value; S.picked = []; if (S.region) S.level = 'city'; render(); });
+      fType.addEventListener('change', function () { S.type = fType.value; render(); });
+      document.getElementById('rows').addEventListener('change', function (e) {
+        var id = e.target.getAttribute('data-pick'); if (!id) return;
+        var i = S.picked.indexOf(id);
+        if (e.target.checked && i < 0 && S.picked.length < 4) S.picked.push(id);
+        if (!e.target.checked && i >= 0) S.picked.splice(i, 1);
+        render();
+        var el = document.querySelector('[data-pick="' + id + '"]'); if (el) el.focus();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
